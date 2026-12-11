@@ -67,7 +67,8 @@ print('archny entries on page',n_all,'inside NYC',len(rows))
 t=open('raw/directories/bk_parishes.html',encoding='utf-8',errors='ignore').read()
 seg=t[t.find('All Parishes</h2>'):]
 nb=0
-for p in re.findall(r'<p>(.*?)</p>',seg,flags=re.S):
+# a paragraph can hold two parishes separated by a blank line (two <br> in a row): split those before reading
+for p in [q for para in re.findall(r'<p>(.*?)</p>',seg,flags=re.S) for q in re.split(r'(?:<br ?/?>\s*){2,}',para)]:
     lines=[re.sub(r'\s+',' ',U(re.sub(r'<[^>]+>','',x))).strip() for x in re.split(r'<br ?/?>',p)]
     lines=[x for x in lines if x]
     z=[i for i,x in enumerate(lines) if re.search(r'\bNY,? 1\d{4}\b',x)]

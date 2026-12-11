@@ -19,7 +19,7 @@ def dist(a,b):
 cath=R('phase2/catholic_v0.csv');epi=[r for r in R('phase2/episcopal_v0.csv') if r['place_type']=='Church']
 ownname=lambda r:(r['exempt_name']+' '+r['pluto_owner']).upper()
 isC=lambda r:r['bldg_class']=='M1' and re.search(r'\bR\.? ?C\.?\b|CATHOLIC|\bCATH\b',ownname(r))
-isE=lambda r:r['bldg_class']=='M1' and re.search(r'EPISC|\bP\.? ?E\.?\b|RECTOR|VESTRY',ownname(r)) and not re.search(r'METH|\bA\.? ?M\.? ?E|\bM\.? ?E\b|C\.? ?M\.? ?E|\bR\.? ?C\b',ownname(r))
+isE=lambda r:r['bldg_class']=='M1' and re.search(r'EPISC|\bP\.? ?E\.?\b|RECTOR|VESTRY',ownname(r)) and not re.search(r'PENTE|METH|\bA\.? ?M\.? ?E|\bM\.? ?E\b|C\.? ?M\.? ?E|\bR\.? ?C\b',ownname(r))
 # ---- 1. give Brooklyn entries without a lot a church lot in the same ZIP whose owner name shares a distinctive word
 claimed={r['bbl'] for r in cath+epi if r['bbl']}
 fixed=0
@@ -28,6 +28,28 @@ for r in cath:
     c=[s for s in S if isC(s) and s['zip']==r['zip'][:5] and s['bbl'] not in claimed and share(r['name'],ownname(s))]
     if len(c)==1:
         s=c[0];r.update(bbl=s['bbl'],lat=s['lat'],lon=s['lon'],nta2020=s['nta2020'],nta_name=s['nta_name'],borough=s['borough'],lot_class='M1',match_rule='church lot in the same ZIP whose owner name shares a distinctive word');claimed.add(s['bbl']);fixed+=1
+# ---- 1b. still no lot: (i) the only unclaimed Catholic church lot on the same street in the same ZIP;
+#          (ii) Queens corner lots: a Queens address '157-10 83rd Street' stands on 83rd Street at 157th Avenue, so a lot addressed
+#               '82-02 157 AVENUE' is the same corner; also the same hyphenated house number on the crossing street (140-10 ... / 140-10 ...)
+def street(a):
+    a=re.sub(r"[^A-Z0-9 -]"," ",a.upper().split(',')[0]);w=a.split()
+    num=w[0] if w and re.match(r'^\d',w[0]) else ''
+    st=' '.join(w[1:] if num else w)
+    st=re.sub(r'\b(\d+)(ST|ND|RD|TH)\b',r'\1',st)
+    st=re.sub(r'\bAVE?\b\.?','AVENUE',st);st=re.sub(r'\bST\b\.?$','STREET',st);st=re.sub(r'\bBLVD\b','BOULEVARD',st);st=re.sub(r'\bPL\b','PLACE',st)
+    return num,re.sub(r'\s+',' ',st).strip()
+fixed2=0
+for r in cath:
+    if r['bbl']:continue
+    num,st=street(r['address']);pool=[s for s in S if isC(s) and s['zip']==r['zip'][:5] and s['bbl'] not in claimed]
+    c=[s for s in pool if street(s['address'])[1]==st];rule='the only unclaimed Catholic church lot on the same street in the same ZIP'
+    if len(c)!=1 and '-' in num:
+        a,b=num.split('-')[0],re.match(r'\d+',st)
+        c=[s for s in pool if '-' in street(s['address'])[0] and (street(s['address'])[0]==num or (b and street(s['address'])[1].split()[0]==a and abs(int(street(s['address'])[0].split('-')[0])-int(b.group()))<=1))]
+        rule='Queens corner lot: house number and crossing street agree'
+    if len(c)==1:
+        s=c[0];r.update(bbl=s['bbl'],lat=s['lat'],lon=s['lon'],nta2020=s['nta2020'],nta_name=s['nta_name'],borough=s['borough'],lot_class='M1',match_rule=rule);claimed.add(s['bbl']);fixed2+=1
+print('given a lot by street rules',fixed2)
 print('Brooklyn entries given a church lot by name and ZIP',fixed,'still without a lot',sum(1 for r in cath if not r['bbl']))
 # ---- 2. congregation table
 out=[];n=0
@@ -40,6 +62,12 @@ def add(r,group,denom,src):
         phone=r['phone'],website=r.get('website',''),verification='official_list',source=src,source_url=r['source_url']))
 for r in cath:add(r,'Catholic','Roman Catholic – '+r['diocese'],'directory:'+r['diocese'])
 for r in epi:add(r,'Episcopal','Episcopal Church – '+r['diocese'],'directory:Episcopal Asset Map')
+# one church named on the Diocese of Long Island's own deanery list (raw/directories/edli_parishes.html) but absent from the Asset Map;
+# its lot is the one ACRIS shows deeded to 'The Church of St. Luke and St. Matthew' in 2019 (see phase3/lot_review_v1.csv)
+_s=lot['3020100010'];claimed.add('3020100010')
+add(dict(name='St. Luke & St. Matthew',address='520 Clinton Avenue',zip=_s['zip'],borough=_s['borough'],nta2020=_s['nta2020'],nta_name=_s['nta_name'],lat=_s['lat'],lon=_s['lon'],
+    bbl=_s['bbl'],lot_class='M1',match_rule='owner name on the ACRIS deed and the lot address',phone='',source_url='https://www.dioceseli.org/'),
+    'Episcopal','Episcopal Church – Diocese of Long Island','directory:Diocese of Long Island deanery list')
 for r in R('phase2/presbyterian_v0.csv'):add(r,'Presbyterian & Reformed','Presbyterian Church (U.S.A.) – Presbytery of New York City','directory:Presbytery of New York City')
 with open('phase3/congregations_v1.csv','w',newline='',encoding='utf-8') as fh:
     w=csv.DictWriter(fh,fieldnames=list(out[0]));w.writeheader();w.writerows(out)

@@ -43,3 +43,46 @@ Directories tried and not read:
 - Assemblies of God (ag.org): refused the request (403). Spanish Eastern District (sedag.org): could not be reached.
 
 The 43 unclaimed lots with no listed congregation nearby have not been researched: doing so needs each parish's own website or a diocesan merger notice, and none of those hosts is reachable from this session.
+
+## Update, 11 December 2026 (evening): gaps repaired and the "no listed congregation nearby" lots reviewed
+The figures above this heading are superseded where they differ.
+
+**Three reading errors found and fixed**
+- Diocese of Brooklyn: the page puts two parishes in one paragraph in places. The reader now splits them. 172 entries are read, equal to the 172 the page states. The entry that had been lost is St. Frances de Chantal, Brooklyn.
+- Presbytery of New York City: four congregations ran name and address together on one line and were skipped (Avenue Church NYC, The Ridgewood Presbyterian Church, Mawuli Presbyterian Church, Trinity Presbyterian Church at Ft. Washington Heights). 97 are now read. The page has 98 address lines; the other one is the presbytery office.
+- PLUTO: 76 religious-exempt lots that an earlier batch failed to fetch are now in `raw/pluto_exempt_lots.json`. 298 exempt lots remain outside PLUTO: 272 are condominium unit lots, 2 have non-numeric lot numbers, 24 are not found.
+
+**`congregations_v1.csv` now has 553 rows**: Catholic 324, Episcopal 132, Presbyterian Church (U.S.A.) 97. Location: 355 on a house-of-worship lot, 154 at an address or neighbouring lot, 44 by ZIP only.
+- Two new linking rules gave 8 more Brooklyn-diocese entries a lot: the only unclaimed Catholic church lot on the same street in the same ZIP, and Queens corner lots where house number and crossing street agree. Neither rule has been checked on a hand sample.
+- One Episcopal church was added from the Diocese of Long Island's own deanery list: St. Luke & St. Matthew, Brooklyn. It is absent from the Episcopal Asset Map. Its lot is confirmed by a 2019 ACRIS deed. A name comparison of that deanery list with the Asset Map for Brooklyn and Queens found no other church on the list missing from the map; St. Stephen's, Jamaica is on the map and not on the list.
+
+**`unclaimed_lots_v1.csv` now has 145 lots** (Catholic 138, Episcopal 7). The work list "no listed congregation nearby" fell from 43 to 35.
+
+**`lot_review_v1.csv`: the 35 lots, one row each, with evidence** (built by `../build/make_lot_review_v1.py`)
+Sources read: ACRIS deeds and other recorded documents for each lot (NYC Open Data `8h5j-fqxa`, `bnx9-e6tj`, `636b-3b5g`; 123 documents on 25 lots, none on the other 18 of the original 43), Buildings Department job filings (`ic3t-wcy2`; demolition, new building, major alteration), owner names, and the directory pages.
+
+| Evidence level | Lots | Meaning |
+|---|---|---|
+| record | 22 | rests on a record read in this build |
+| recollection | 8 | rests on the analyst's memory of a parish merger; not checked against any source |
+| none | 5 | nothing found; goes to the street audit |
+
+What the 22 record-based rows say: 8 are churches or second lots of a parish that is listed (the name rule missed them through spelling or distance); 3 are probably so and need a map or address check; 2 belong to bodies outside the two Latin dioceses; 1 is a Pentecostal church wrongly sorted as Episcopal by a truncated name; 1 was sold in 1989 and is not a church; 1 belongs to Catholic Charities; 1 passed to the diocese in 2020 when its parish closed; 1 is a listed Episcopal congregation at a different address from the directory; 1 is an Episcopal church whose congregation is no longer listed under its name; 3 stay unresolved (one had a demolition signed off in 1995; one parish corporation signed a deed in August 2026 but is not in the parish list; one is a small chapel).
+
+Finding from ACRIS: on the 25 lots that have recorded documents, one (66 Park Place) passed wholly out of church hands. Four others show a sale of part of the land or of building rights, with the church lot still held by the parish corporation. On the remaining lots the last deed is to a parish corporation or the diocese. The 18 lots with no document have had no recorded transaction since ACRIS coverage begins (1966). So far the differences between the tax roll and the directories look like parish mergers more than sales. This is a reading of 43 lots, not a tested result.
+
+Limits
+- ACRIS shows who holds title. It does not show whether worship takes place. "Second church of a listed parish" means the parish is listed, not that Mass is said in this building.
+- Individuals named as parties in ACRIS are not copied into `lot_review_v1.csv`. The raw parties file is kept out of the repository for the same reason; it can be fetched again from `636b-3b5g` with the document ids in `raw/acris/legals_43.json`.
+- The 8 recollection rows must not be used until confirmed.
+- The acceptance test "equal to the directory, or each difference explained" is still not met: 13 of the 35 lots lack record-based evidence, and the 110 lots in the other rule-based groups have had no review of this kind.
+
+File hashes after this update
+- `phase3/congregations_v1.csv` sha256 a01a65232c942c5b… 236754 bytes
+- `phase3/unclaimed_lots_v1.csv` sha256 6e2100f181af4323… 31136 bytes
+- `phase3/lot_review_v1.csv` sha256 68888b91c34ff29d… 12003 bytes
+- `phase2/sites_v0.csv` sha256 ba340cfb4b95192c… 1928487 bytes
+- `phase2/catholic_v0.csv` sha256 c5a00f6992b3f084… 110867 bytes
+- `phase2/presbyterian_v0.csv` sha256 145f6cd0046587d6… 27608 bytes
+- `raw/pluto_exempt_lots.json` sha256 52d54f325fee1670… 3070516 bytes
+- `raw/acris/legals_43.json` sha256 bbbeeaa03dbd572c… 40817 bytes, `master_43.json` 7f1587c806505781…, `dob_jobs_43.json` 0eefe9c0bd43b282…; data.cityofnewyork.us, retrieved 2026-12-11

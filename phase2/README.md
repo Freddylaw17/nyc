@@ -69,3 +69,6 @@ Source: Episcopal Asset Map (www.episcopalassetmap.org), the directory both dioc
 - The other 47 places are schools, offices, charities, religious communities and chapels; they are kept in the file with their type and are not counted as congregations.
 - Reverse check: 52 house-of-worship lots have an Episcopal-style owner name ("P E", "Episcopal", "Rector, Wardens"); 10 are not claimed by an Asset Map church. They are listed by the build script and need reading one by one (closed or sold churches, a second building, or a name rule error: one is a Catholic church whose abbreviated name ends in "PE").
 - Not done: the Asset Map gives no language of worship in the block read; "church" entries have not been checked against the scope rule for chapels inside institutions.
+
+## Update, 11 December 2026 (evening)
+Three reading errors were fixed; see `../phase3/README.md` for detail. Figures that change: Diocese of Brooklyn 172 entries (Brooklyn 85, Queens 87), equal to the page's stated 172; Presbytery of New York City 97 congregations; exempt lots outside PLUTO 298 (was 374); names withheld in `sites_v0.csv` 368.

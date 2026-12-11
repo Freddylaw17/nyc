@@ -10,7 +10,9 @@ t=open('raw/directories/nycpresbytery_congregations.html',encoding='utf-8',error
 rows=[]
 for p in re.findall(r'<p[^>]*>(.*?)</p>',t,flags=re.S):
     if '<strong>' not in p:continue
-    L=[re.sub(r'\s+',' ',html.unescape(re.sub(r'<[^>]+>','',x))).strip() for x in re.split(r'<br ?/?>',p)];L=[x for x in L if x]
+    # two entries run name, street and city together on one line: break after the bold name and at long runs of spaces
+    p2=re.sub(r'</strong>','</strong><br>',p);p2=re.sub(r'(&nbsp;| ){6,}','<br>',p2)
+    L=[re.sub(r'\s+',' ',html.unescape(re.sub(r'<[^>]+>','',x))).strip() for x in re.split(r'<br ?/?>',p2)];L=[x for x in L if x]
     # one entry puts street and city on one line
     L=[y for x in L for y in (re.split(r'\s{2,}',x) if False else [x])]
     z=[i for i,x in enumerate(L) if re.search(r'N\.?Y\.?,? +1[01]\d{3}',x)]
@@ -19,6 +21,8 @@ for p in re.findall(r'<p[^>]*>(.*?)</p>',t,flags=re.S):
     if i==1 and m: name,street,city=L[0],m.group(1),m.group(2)
     elif i>=2: name,street,city=' '.join(L[:i-1]),L[i-1],L[i]
     else: continue
+    mm=re.match(r'^(\([^)]*\))\s*(.+)$',street)
+    if mm: name,street=name+' '+mm.group(1),mm.group(2)
     zp=re.search(r'1[01]\d{3}',city).group();web=(re.findall(r'href="([^"]+)"',p) or [''])[0]
     cand=sorted(A.get((c.norm(street),zp),[]),key=lambda r:(r['bldg_class']!='M1',r['religious_exempt']!='1'));r=cand[0] if cand else None
     rule='same street address and ZIP as a religious or exempt lot'
