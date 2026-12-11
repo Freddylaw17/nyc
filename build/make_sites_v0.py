@@ -49,6 +49,24 @@ for b in sorted(set(pl)|set(ex)):
         religious_exempt=int(bool(rel)),clergy_residence_exempt=int(bool(cl)),
         bldg_floor_area=p.get('bldgarea',''),bldg_year=p.get('yearbuilt',''),
         nta2020=n.get('ntacode',''),nta_name=n.get('ntaname',''),cd=p.get('cd',''),tract2020=p.get('bct2020',''),in_pluto=int(bool(p))))
+# Privacy (scope_rules.md section 7): names of individuals are not published. A name is withheld when it carries
+# no religious, company or public-body word, or is a personal or family trust. The rule errs towards withholding:
+# some organisations with unusual names are withheld too. Full names remain in the City's own files under raw/.
+ORG=r"\bLLC\b|L\.L\.C|\bCORP|REALTY|\bLP\b|L\.P\.|\bINC\b|\bLTD\b|ASSOCIAT|\bASSN\b|CITY|NYC |PORT AUTH|UNIVERSITY|SCHOOL|SOCIETY|\bSOC\b|FOUNDATION|FUND\b|CENTER|CENTRE|COMMUNIT|MUSEUM|CLUB|\bETC\b|ET ?AL|COMPANY|\bCO\b|BANK|HOUSING|DEVELOP|PROPERT|HOLDING|ORGANIZ|GROUP|COMMITTEE|SEMINARY|CONFER|\bMEM\b|MEMORIAL|OUTREACH|MALL|ESTATES|PARTNERS|MANOR|SERVICE|PROJECT|LEAGUE|\bLEA\b|TRUSTEES|UNAVAILABLE|NEW YORK|AMERICA|CHINESE|SPANISH|TURKISH|CONGREG|CONSER|NEIGHBOR|HISTORICAL|DEPARTMENT|SECY OF"
+def withhold(nm):
+    if not nm: return nm
+    out=[]
+    for part in nm.split('; '):
+        f=faith(part)
+        person=(f in('unclear from name','owner is a company, public body or individual')) and (re.search(r'REVOCABLE|IRREVOCABLE|LIVING TRUST|LAND TRUST|/TR\b',part.upper()) or not re.search(ORG,part.upper()))
+        sure=re.search(r"REVOCABLE|IRREVOCABLE|LIVING TRUST|LAND TRUST|/TR\b|AS TRUSTEE|^[A-Z'\- ]+, ?[A-Z]",part.upper())
+        out.append(('(individual or family trust, name withheld)' if sure else '(name withheld: not recognised as an organisation)') if person else part)
+    return '; '.join(out)
+wh=0
+for r in rows:
+    for k in ('exempt_name','pluto_owner'):
+        v=withhold(r[k]); wh+=v!=r[k]; r[k]=v
+print('names withheld',wh)
 with open('phase2/sites_v0.csv','w',newline='',encoding='utf-8') as fh:
     w=csv.DictWriter(fh,fieldnames=list(rows[0]));w.writeheader();w.writerows(rows)
 c=collections.Counter

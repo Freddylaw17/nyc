@@ -40,3 +40,6 @@ These are owned church **buildings** per 10,000 residents, not churches. They ca
 - `tract_nta_equiv.json` sha256 69142972dcbca263… 753302 bytes, data.cityofnewyork.us, retrieved 2026-12-11
 - `nta2020.geojson` sha256 989ecb9a8dd794ce… 4586006 bytes, data.cityofnewyork.us, retrieved 2026-12-11
 - `ny2020.pl.zip` sha256 9d046014bee6b61a… 72608321 bytes, www2.census.gov, retrieved 2026-12-11
+
+## Privacy
+In `sites_v0.csv`, 366 owner or exemption names are withheld: those that are an individual or family trust, and those not recognised as an organisation (the rule errs towards withholding, so some organisations with unusual names are withheld too). The sort by faith was done before withholding. The City's own files under `raw/` are unchanged and still carry the names as the City publishes them.
