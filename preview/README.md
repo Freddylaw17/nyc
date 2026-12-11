@@ -1,10 +1,25 @@
-# Preview page — 11 December 2026
+# Preview page
 
-`index.html` is one self-contained file (no map tiles, no outside scripts; about 610 KB). Open it in any browser.
-Built by `../build/make_preview_v0.py` from `../build/preview_template.html`.
+`index.html` is a single self-contained file (no network requests unless the
+optional satellite layer is switched on). It follows the layout of the London
+map on churchmaps.org: top bar with Map / Findings / Compare table / Method
+views, side panel with Churches / Areas / Layers tabs, Leaflet map without
+tiles, legend card, church and neighbourhood cards, shareable link state.
 
-It shows the 553 congregations of `phase3/congregations_v1.csv` (509 with a map point, 44 known by ZIP only) over four neighbourhood measures from `phase4/`.
+It is a **preview**, not the New York church map: it holds 553 congregations
+of three denominations out of at least 3,144 counted in 2020, and says so in a
+permanent notice. It carries `noindex` and is not meant to go live on
+churchmaps.org in this state.
 
-It is not the New York church map and must not be published as one. It covers three denominations, and says so in a banner that cannot be dismissed. The page carries `noindex`. It is not on churchmaps.org.
+Build: `python3 build/make_preview_v1.py` (template
+`build/preview_v1_template.html`; Leaflet 1.9.4 in `preview/vendor/`, BSD-2).
+The earlier SVG version is `build/make_preview_v0.py`.
 
-Checked in a headless browser: page loads with no script errors; selecting a dot, a neighbourhood and a search result fills the detail panel; shading, zoom, drag and the denomination switches work; layout holds at 390 px wide. Not checked: screen readers, Safari, real touch devices.
+Differences from London, all stated on the page: no ranking, finances,
+attendance or religion figures; no Gap Index; no transport/housing layers; no
+"Export image".
+
+Tested in headless Chromium at 1400x880 and 390x820: no script errors; search,
+filters, church card, neighbourhood card, area colouring, borough mode, legend
+highlight, table, panel hide, link state. Not tested: the satellite layer (tile
+host unreachable from the build machine), Safari, screen readers, real touch.
