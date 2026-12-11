@@ -1,0 +1,46 @@
+# Phase 4, step 1: neighbourhood measures from the American Community Survey — 11 December 2026
+
+Built by `../build/make_nta_acs_v0.py`. Output: `nta_acs_v0.csv`, one row for each of the 262 NTAs (197 residential).
+
+## Source
+Census Bureau, American Community Survey 2020–2024 5-year estimates, table-based summary file (www2.census.gov, no key needed). Tables B05002 (place of birth), B17001 (poverty), C16001 (language spoken at home, age 5 and over), B19025 (aggregate household income), B11001 (households). The national files were cut down to New York City's 2,327 tracts and five counties and saved in `../raw/acs2024/`. Tracts are added up to NTAs with the city's own equivalency file.
+
+## Measures
+Each has an estimate, a 90% margin of error, and a reliability grade.
+- Foreign-born share of residents
+- Share below the poverty line
+- Language at home: English only, Spanish, Chinese, Korean, Russian/Polish/other Slavic, French/Haitian Creole, Arabic
+- Share who speak English less than "very well"
+- Mean household income (aggregate income divided by households)
+
+Reliability grade: from the coefficient of variation (margin ÷ 1.645 ÷ estimate). Below 12% high, 12–30% medium, above 30% low. A low grade means the figure should not be mapped or ranked.
+
+| Measure, 197 residential NTAs | high | medium | low | no estimate |
+|---|---|---|---|---|
+| Foreign-born | 194 | 3 | 0 | 0 |
+| Below poverty | 126 | 71 | 0 | 0 |
+| English only at home | 197 | 0 | 0 | 0 |
+| Spanish at home | 119 | 75 | 3 | 0 |
+| Limited English | 156 | 39 | 2 | 0 |
+| Mean household income | 189 | 8 | 0 | 0 |
+| Chinese at home | 40 | 84 | 66 | 7 |
+| Russian/Polish/Slavic at home | 16 | 80 | 97 | 4 |
+| French/Haitian Creole at home | 7 | 75 | 112 | 3 |
+| Korean at home | 1 | 29 | 135 | 32 |
+| Arabic at home | 1 | 18 | 167 | 11 |
+
+So the six broad measures are usable for nearly every neighbourhood. The single-language shares are usable only where that language community is large; elsewhere they are too uncertain to publish.
+
+## Check against the Bureau's own figures
+Borough totals built from tracts were compared with the county rows in the same files, for foreign-born, below poverty and Spanish at home: 15 comparisons, all 15 estimates equal to the published figure. The script prints this check on every run.
+
+Margins of error: ours follow the Bureau's approximation rules for adding estimates and for shares. Compared with the published county margins, ours are larger in 14 of 15 cases (up to 2.5 times for Spanish at home) and smaller in one (Queens, below poverty: 7,896 against 8,517). The NTA margins are therefore approximate, mostly on the cautious side. Exact margins would need the Bureau's replicate-weight tables.
+
+## Limits
+- Mean, not median, household income: a median cannot be added up from tracts. The mean is pulled up by very high incomes, so it overstates the typical household in wealthy areas.
+- The Bureau withholds aggregate income for some tracts (110 tract-values missing). For an affected NTA the mean covers the remaining tracts only; the column `income_tracts_missing` says how many were left out.
+- ACS 2020–2024 population (8,483,844) is a five-year survey average and differs from the 2020 census count (8,804,190) used in `phase2/nta_v0.csv`. Rates per person in later steps must say which one they use.
+- C16001 groups languages. Chinese covers Mandarin and Cantonese together; Russian, Polish and other Slavic languages are one line; French includes Haitian Creole and Cajun.
+- No religion measure: the United States census does not ask one. The London index's "not Christian %" has no counterpart here.
+- The Social Vulnerability Index (the planned stand-in for London's deprivation index) is not included; its host is not reachable from this environment. Poverty share is the interim stand-in.
+- `phase4/nta_acs_v0.csv` sha256 dddefed751dc0ba2… 48699 bytes
