@@ -72,3 +72,29 @@ Source: Episcopal Asset Map (www.episcopalassetmap.org), the directory both dioc
 
 ## Update, 11 December 2026 (evening)
 Three reading errors were fixed; see `../phase3/README.md` for detail. Figures that change: Diocese of Brooklyn 172 entries (Brooklyn 85, Queens 87), equal to the page's stated 172; Presbytery of New York City 97 congregations; exempt lots outside PLUTO 298 (was 374); names withheld in `sites_v0.csv` 368.
+
+## Update, 11 December 2026 (late): OpenStreetMap places of worship
+Built by `../build/make_osm_v0.py` → `osm_pofw_v0.csv` (2,322 rows).
+Source: Geofabrik New York State extract, layers `gis_osm_pofw_free_1` (points) and `gis_osm_pofw_a_free_1` (areas), downloaded by the project owner on 11 December 2026 and passed in through Google Drive; the four files are in `../raw/osm/`. © OpenStreetMap contributors, Open Database Licence 1.0. Any published table that contains these rows must carry that credit and the same licence.
+
+| | Count |
+|---|---|
+| Places of worship in the state extract | 9,178 |
+| Inside New York City, all faiths | 2,798 |
+| Christian, inside New York City | 2,322 (1,481 areas, 841 points) |
+| … linked to a religious tax lot within 60 m (points) or 80 m (areas) | 1,988 |
+| … with no religious tax lot in reach | 334 |
+| … matched to a directory congregation | 472 |
+
+Coverage, each way
+- Of the 2,602 Christian-named church lots, 1,417 (54%) have an OpenStreetMap Christian feature: Staten Island 79%, Queens 61%, Manhattan 58%, Brooklyn 51%, Bronx 40%.
+- Of the directory congregations, OpenStreetMap has 88% of the Catholic, 81% of the Episcopal and 52% of the Presbyterian.
+
+What this shows: OpenStreetMap is good for the historic denominations and thin elsewhere, and thinnest in the Bronx. It cannot serve as the base list. The tax roll finds 1,185 church lots OpenStreetMap lacks; OpenStreetMap offers 334 places the tax roll does not class as religious, which are candidates for congregations in rented or mixed-use buildings.
+
+Limits
+- OpenStreetMap's "christian" class includes bodies our scope rules leave out (for example Kingdom Halls); 88 features sit on lots already sorted as left out. The scope rules have not yet been applied to the 334 unlinked features.
+- An area is placed at the centre of its bounding box, not its true centroid.
+- 104 features have no name.
+- A feature in OpenStreetMap is not evidence that a congregation meets there today.
+- The link distances (60 m, 80 m, 150 m) have not been checked on a hand sample.

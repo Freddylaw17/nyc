@@ -1,0 +1,263 @@
+nta2020,nta_name,borough,residential,tracts,svi_overall,tracts_ranked,svi_overall_min,svi_overall_max,svi_socioeconomic,svi_household,svi_minority_language,svi_housing_transport
+BK0101,Greenpoint,Brooklyn,1,15,0.355,13,0.2368,0.6763,0.462,0.099,0.426,0.566
+BK0102,Williamsburg,Brooklyn,1,13,0.497,13,0.0802,0.8918,0.491,0.221,0.548,0.78
+BK0103,South Williamsburg,Brooklyn,1,10,0.743,10,0.4649,0.8888,0.832,0.467,0.204,0.77
+BK0104,East Williamsburg,Brooklyn,1,16,0.689,15,0.176,0.9736,0.703,0.455,0.67,0.743
+BK0201,Brooklyn Heights,Brooklyn,1,6,0.298,6,0.1173,0.5265,0.101,0.238,0.4,0.838
+BK0202,Downtown Brooklyn-DUMBO-Boerum Hill,Brooklyn,1,11,0.43,11,0.1264,0.9835,0.333,0.224,0.589,0.834
+BK0203,Fort Greene,Brooklyn,1,11,0.609,10,0.1015,0.9958,0.531,0.409,0.685,0.855
+BK0204,Clinton Hill,Brooklyn,1,7,0.427,7,0.2587,0.6626,0.383,0.104,0.611,0.757
+BK0261,Brooklyn Navy Yard,Brooklyn,0,1,,0,,,,,,
+BK0301,Bedford-Stuyvesant (West),Brooklyn,1,21,0.678,21,0.3594,0.9302,0.71,0.316,0.632,0.75
+BK0302,Bedford-Stuyvesant (East),Brooklyn,1,23,0.74,23,0.4322,0.9435,0.725,0.502,0.785,0.724
+BK0401,Bushwick (West),Brooklyn,1,13,0.743,13,0.5725,0.8728,0.824,0.279,0.713,0.723
+BK0402,Bushwick (East),Brooklyn,1,16,0.774,16,0.5723,0.9557,0.825,0.465,0.777,0.677
+BK0471,The Evergreens Cemetery,Brooklyn,0,1,,0,,,,,,
+BK0501,Cypress Hills,Brooklyn,1,14,0.766,14,0.568,0.896,0.683,0.696,0.902,0.644
+BK0502,East New York (North),Brooklyn,1,13,0.86,13,0.7713,0.9844,0.832,0.719,0.931,0.764
+BK0503,East New York-New Lots,Brooklyn,1,14,0.844,14,0.6845,0.9515,0.799,0.681,0.955,0.762
+BK0504,Spring Creek-Starrett City,Brooklyn,1,4,0.905,3,0.7803,0.9719,0.706,0.887,0.805,0.888
+BK0505,East New York-City Line,Brooklyn,1,12,0.795,12,0.3743,0.9597,0.71,0.621,0.944,0.761
+BK0571,Highland Park-Cypress Hills Cemeteries (South),Brooklyn,0,1,,0,,,,,,
+BK0601,Carroll Gardens-Cobble Hill-Gowanus-Red Hook,Brooklyn,1,21,0.413,19,0.084,0.9588,0.377,0.32,0.524,0.625
+BK0602,Park Slope,Brooklyn,1,16,0.195,16,0.0679,0.4794,0.158,0.081,0.449,0.588
+BK0701,Windsor Terrace-South Slope,Brooklyn,1,8,0.36,8,0.1783,0.7071,0.265,0.356,0.421,0.574
+BK0702,Sunset Park (West),Brooklyn,1,18,0.784,14,0.2942,0.9586,0.767,0.561,0.744,0.828
+BK0703,Sunset Park (Central),Brooklyn,1,14,0.871,13,0.7101,0.9654,0.924,0.619,0.856,0.742
+BK0771,Green-Wood Cemetery,Brooklyn,0,1,,0,,,,,,
+BK0801,Prospect Heights,Brooklyn,1,6,0.313,6,0.0933,0.5742,0.255,0.068,0.53,0.704
+BK0802,Crown Heights (North),Brooklyn,1,22,0.722,22,0.3433,0.9612,0.723,0.395,0.762,0.809
+BK0891,Lincoln Terrace Park,Brooklyn,0,1,,0,,,,,,
+BK0901,Crown Heights (South),Brooklyn,1,13,0.797,13,0.544,0.9816,0.762,0.484,0.691,0.847
+BK0902,Prospect Lefferts Gardens-Wingate,Brooklyn,1,14,0.672,14,0.5318,0.9833,0.662,0.327,0.743,0.739
+BK1001,Bay Ridge,Brooklyn,1,28,0.639,28,0.2053,0.9454,0.576,0.572,0.527,0.683
+BK1002,Dyker Heights,Brooklyn,1,17,0.73,17,0.0865,0.9027,0.745,0.698,0.641,0.578
+BK1061,Fort Hamilton,Brooklyn,0,1,0.21,1,0.2102,0.2102,0.122,0.285,0.562,0.37
+BK1091,Dyker Beach Park,Brooklyn,0,1,,0,,,,,,
+BK1101,Bensonhurst,Brooklyn,1,28,0.824,28,0.5769,0.955,0.856,0.697,0.666,0.665
+BK1102,Bath Beach,Brooklyn,1,11,0.715,11,0.275,0.923,0.738,0.699,0.631,0.525
+BK1103,Gravesend (West),Brooklyn,1,16,0.818,16,0.7046,0.9397,0.846,0.727,0.661,0.646
+BK1201,Sunset Park (East)-Borough Park (West),Brooklyn,1,10,0.868,10,0.6917,0.9542,0.891,0.656,0.764,0.783
+BK1202,Borough Park,Brooklyn,1,21,0.725,21,0.4341,0.9128,0.794,0.393,0.289,0.798
+BK1203,Kensington,Brooklyn,1,10,0.704,10,0.2357,0.9036,0.603,0.519,0.601,0.791
+BK1204,Mapleton-Midwood (West),Brooklyn,1,16,0.685,16,0.1791,0.9122,0.684,0.596,0.358,0.694
+BK1301,Gravesend (South),Brooklyn,1,7,0.842,7,0.7067,0.9981,0.79,0.836,0.605,0.758
+BK1302,Coney Island-Sea Gate,Brooklyn,1,13,0.822,12,0.5906,0.9951,0.734,0.914,0.511,0.746
+BK1303,Brighton Beach,Brooklyn,1,8,0.821,8,0.698,0.9088,0.747,0.857,0.372,0.8
+BK1391,Calvert Vaux Park,Brooklyn,0,1,,0,,,,,,
+BK1401,Flatbush,Brooklyn,1,18,0.747,18,0.54,0.9325,0.692,0.401,0.798,0.835
+BK1402,Flatbush (West)-Ditmas Park-Parkville,Brooklyn,1,11,0.752,11,0.2093,0.9854,0.683,0.559,0.657,0.842
+BK1403,Midwood,Brooklyn,1,16,0.76,16,0.0399,0.9671,0.678,0.75,0.453,0.784
+BK1501,Gravesend (East)-Homecrest,Brooklyn,1,18,0.725,18,0.4351,0.9046,0.722,0.645,0.449,0.67
+BK1502,Madison,Brooklyn,1,15,0.691,15,0.2136,0.889,0.633,0.678,0.511,0.656
+BK1503,Sheepshead Bay-Manhattan Beach-Gerritsen Beach,Brooklyn,1,20,0.652,20,0.249,0.9373,0.538,0.767,0.49,0.639
+BK1601,Ocean Hill,Brooklyn,1,10,0.822,10,0.6024,0.9749,0.801,0.593,0.862,0.79
+BK1602,Brownsville,Brooklyn,1,14,0.901,14,0.5799,0.9989,0.901,0.767,0.929,0.783
+BK1701,East Flatbush-Erasmus,Brooklyn,1,11,0.773,11,0.6427,0.9084,0.731,0.372,0.86,0.813
+BK1702,East Flatbush-Farragut,Brooklyn,1,14,0.712,14,0.3625,0.8873,0.645,0.616,0.947,0.61
+BK1703,East Flatbush-Rugby,Brooklyn,1,16,0.708,16,0.3786,0.8285,0.684,0.529,0.916,0.578
+BK1704,East Flatbush-Remsen Village,Brooklyn,1,9,0.82,9,0.3971,0.9321,0.801,0.581,0.92,0.75
+BK1771,Holy Cross Cemetery,Brooklyn,0,1,0.006,1,0.0059,0.0059,0.095,0.019,0.991,0.0
+BK1801,Flatlands,Brooklyn,1,27,0.642,27,0.3269,0.9259,0.602,0.586,0.801,0.518
+BK1802,Marine Park-Mill Basin-Bergen Beach,Brooklyn,1,19,0.376,19,0.042,0.6554,0.365,0.619,0.465,0.256
+BK1803,Canarsie,Brooklyn,1,34,0.61,33,0.3146,0.9297,0.629,0.563,0.897,0.384
+BK1891,Marine Park-Plumb Island,Brooklyn,0,1,,0,,,,,,
+BK1892,McGuire Fields,Brooklyn,0,1,,0,,,,,,
+BK1893,Canarsie Park & Pier,Brooklyn,0,2,,0,,,,,,
+BK5591,Prospect Park,Brooklyn,0,1,,0,,,,,,
+BK5691,Barren Island-Floyd Bennett Field,Brooklyn,0,1,0.0,1,0.0004,0.0004,0.0,0.0,0.487,0.083
+BK5692,Jamaica Bay (West),Brooklyn,0,1,,0,,,,,,
+BK5693,Shirley Chisholm State Park,Brooklyn,0,1,,0,,,,,,
+BX0101,Mott Haven-Port Morris,Bronx,1,15,0.98,14,0.7871,0.9998,0.971,0.943,0.933,0.931
+BX0102,Melrose,Bronx,1,8,0.98,8,0.9378,0.9968,0.949,0.942,0.96,0.942
+BX0201,Hunts Point,Bronx,1,6,0.983,4,0.9688,0.9924,0.952,0.953,0.943,0.949
+BX0202,Longwood,Bronx,1,9,0.976,9,0.9067,0.9964,0.959,0.936,0.929,0.931
+BX0291,North & South Brother Islands,Bronx,0,1,,0,,,,,,
+BX0301,Morrisania,Bronx,1,7,0.97,7,0.9462,0.992,0.945,0.932,0.933,0.922
+BX0302,Claremont Village-Claremont (East),Bronx,1,6,0.981,6,0.9506,0.9985,0.95,0.945,0.955,0.91
+BX0303,Crotona Park East,Bronx,1,7,0.963,7,0.919,0.9992,0.931,0.922,0.955,0.919
+BX0391,Crotona Park,Bronx,0,1,,0,,,,,,
+BX0401,Concourse-Concourse Village,Bronx,1,14,0.948,14,0.7052,0.9973,0.916,0.878,0.902,0.898
+BX0402,Highbridge,Bronx,1,5,0.974,5,0.9639,0.9895,0.924,0.944,0.914,0.959
+BX0403,Mount Eden-Claremont (West),Bronx,1,12,0.971,12,0.934,0.9954,0.946,0.923,0.928,0.926
+BX0491,Yankee Stadium-Macombs Dam Park,Bronx,0,1,,0,,,,,,
+BX0492,Claremont Park,Bronx,0,1,,0,,,,,,
+BX0501,University Heights (South)-Morris Heights,Bronx,1,13,0.973,12,0.8706,0.9962,0.96,0.876,0.93,0.938
+BX0502,Mount Hope,Bronx,1,10,0.978,10,0.9274,0.9956,0.981,0.893,0.948,0.945
+BX0503,Fordham Heights,Bronx,1,7,0.979,7,0.9396,0.9977,0.973,0.91,0.963,0.945
+BX0601,West Farms,Bronx,1,5,0.982,5,0.9093,1.0,0.95,0.979,0.943,0.9
+BX0602,Tremont,Bronx,1,9,0.989,9,0.9578,0.9994,0.939,0.977,0.953,0.969
+BX0603,Belmont,Bronx,1,7,0.959,7,0.8075,0.9926,0.98,0.798,0.845,0.945
+BX0701,University Heights (North)-Fordham,Bronx,1,9,0.964,9,0.6866,0.9987,0.937,0.87,0.933,0.958
+BX0702,Bedford Park,Bronx,1,11,0.956,11,0.8538,0.9918,0.948,0.889,0.884,0.897
+BX0703,Norwood,Bronx,1,8,0.94,8,0.8215,0.989,0.936,0.801,0.842,0.91
+BX0801,Kingsbridge Heights-Van Cortlandt Village,Bronx,1,6,0.932,6,0.7577,0.9812,0.869,0.873,0.832,0.915
+BX0802,Kingsbridge-Marble Hill,Manhattan,1,5,0.912,5,0.613,0.9886,0.84,0.902,0.825,0.843
+BX0803,Riverdale-Spuyten Duyvil,Bronx,1,14,0.54,13,0.3275,0.8375,0.287,0.621,0.561,0.736
+BX0901,Soundview-Bruckner-Bronx River,Bronx,1,15,0.937,15,0.662,0.9983,0.903,0.887,0.944,0.856
+BX0902,Soundview-Clason Point,Bronx,1,8,0.838,8,0.6206,0.9793,0.788,0.898,0.946,0.588
+BX0903,Castle Hill-Unionport,Bronx,1,9,0.876,9,0.6016,0.9734,0.843,0.856,0.9,0.669
+BX0904,Parkchester,Bronx,1,5,0.878,5,0.8105,0.9741,0.832,0.791,0.944,0.789
+BX0991,Soundview Park,Bronx,0,1,,0,,,,,,
+BX1001,Westchester Square,Bronx,1,5,0.94,5,0.9004,0.9626,0.907,0.865,0.887,0.897
+BX1002,Throgs Neck-Schuylerville,Bronx,1,14,0.646,14,0.426,0.9897,0.585,0.788,0.707,0.434
+BX1003,Pelham Bay-Country Club-City Island,Bronx,1,6,0.669,6,0.3539,0.8772,0.641,0.725,0.622,0.511
+BX1004,Co-op City,Bronx,1,7,0.77,7,0.5647,0.9171,0.617,0.719,0.893,0.746
+BX1071,Hart Island,Bronx,0,1,,0,,,,,,
+BX1091,Ferry Point Park-St. Raymond Cemetery,Bronx,0,1,,0,,,,,,
+BX1101,Pelham Parkway-Van Nest,Bronx,1,9,0.822,9,0.6046,0.9692,0.762,0.814,0.785,0.704
+BX1102,Morris Park,Bronx,1,10,0.692,10,0.3513,0.8502,0.661,0.646,0.654,0.576
+BX1103,Pelham Gardens,Bronx,1,10,0.639,10,0.3511,0.8403,0.573,0.672,0.78,0.494
+BX1104,Allerton,Bronx,1,9,0.927,9,0.5948,0.9761,0.882,0.899,0.823,0.847
+BX1161,Hutchinson Metro Center,Bronx,0,1,,0,,,,,0.687,
+BX1201,Williamsbridge-Olinville,Bronx,1,20,0.874,20,0.6187,0.9707,0.865,0.829,0.918,0.701
+BX1202,Eastchester-Edenwald-Baychester,Bronx,1,12,0.761,11,0.2501,0.9531,0.715,0.734,0.935,0.578
+BX1203,Wakefield-Woodlawn,Bronx,1,16,0.765,16,0.1429,0.9943,0.713,0.669,0.84,0.728
+BX1271,Woodlawn Cemetery,Bronx,0,1,,0,,,,,,
+BX2691,Van Cortlandt Park,Bronx,0,1,0.075,1,0.0753,0.0753,0.023,0.201,0.633,0.181
+BX2791,Bronx Park,Bronx,0,1,0.621,1,0.621,0.621,0.713,0.3,0.914,0.388
+BX2891,Pelham Bay Park,Bronx,0,2,0.765,1,0.7647,0.7647,0.558,0.782,0.726,0.829
+MN0101,Financial District-Battery Park City,Manhattan,1,7,0.25,7,0.0973,0.6563,0.113,0.143,0.498,0.812
+MN0102,Tribeca-Civic Center,Manhattan,1,5,0.262,5,0.0559,0.8939,0.151,0.263,0.505,0.645
+MN0191,The Battery-Governors Island-Ellis Island-Liberty Island,Manhattan,0,3,,0,,,,,,
+MN0201,SoHo-Little Italy-Hudson Square,Manhattan,1,6,0.459,6,0.0948,0.7763,0.385,0.159,0.481,0.81
+MN0202,Greenwich Village,Manhattan,1,7,0.274,7,0.1256,0.3923,0.171,0.029,0.406,0.937
+MN0203,West Village,Manhattan,1,7,0.184,7,0.1454,0.2408,0.187,0.024,0.359,0.791
+MN0301,Chinatown-Two Bridges,Manhattan,1,7,0.939,7,0.8785,0.9939,0.928,0.786,0.819,0.918
+MN0302,Lower East Side,Manhattan,1,10,0.785,10,0.1764,0.9837,0.66,0.682,0.688,0.898
+MN0303,East Village,Manhattan,1,14,0.603,14,0.214,0.966,0.55,0.324,0.607,0.875
+MN0401,Chelsea-Hudson Yards,Manhattan,1,13,0.446,13,0.0846,0.7789,0.336,0.207,0.52,0.842
+MN0402,Hell's Kitchen,Manhattan,1,10,0.558,10,0.2648,0.8757,0.442,0.259,0.577,0.882
+MN0501,Midtown South-Flatiron-Union Square,Manhattan,1,8,0.339,8,0.1534,0.6499,0.249,0.044,0.516,0.889
+MN0502,Midtown-Times Square,Manhattan,1,14,0.446,14,0.0449,0.9059,0.262,0.174,0.558,0.871
+MN0601,Stuyvesant Town-Peter Cooper Village,Manhattan,1,2,0.173,2,0.0852,0.4214,0.074,0.236,0.389,0.613
+MN0602,Gramercy,Manhattan,1,4,0.298,4,0.1675,0.4482,0.174,0.055,0.459,0.885
+MN0603,Murray Hill-Kips Bay,Manhattan,1,9,0.254,9,0.0867,0.7584,0.19,0.035,0.534,0.839
+MN0604,East Midtown-Turtle Bay,Manhattan,1,10,0.289,10,0.0787,0.5201,0.19,0.112,0.389,0.746
+MN0661,United Nations,Manhattan,0,1,,0,,,,,,
+MN0701,Upper West Side-Lincoln Square,Manhattan,1,11,0.362,11,0.1161,0.7848,0.229,0.23,0.459,0.757
+MN0702,Upper West Side (Central),Manhattan,1,12,0.442,12,0.115,0.6706,0.216,0.401,0.405,0.823
+MN0703,Upper West Side-Manhattan Valley,Manhattan,1,6,0.672,6,0.269,0.973,0.545,0.398,0.612,0.919
+MN0801,Upper East Side-Lenox Hill-Roosevelt Island,Manhattan,1,14,0.339,14,0.0985,0.7267,0.188,0.183,0.397,0.783
+MN0802,Upper East Side-Carnegie Hill,Manhattan,1,14,0.253,14,0.0578,0.4533,0.127,0.225,0.302,0.67
+MN0803,Upper East Side-Yorkville,Manhattan,1,14,0.35,14,0.0711,0.709,0.265,0.246,0.394,0.717
+MN0901,Morningside Heights,Manhattan,1,8,0.589,8,0.3378,0.9496,0.56,0.159,0.624,0.905
+MN0902,Manhattanville-West Harlem,Manhattan,1,5,0.935,4,0.9103,0.9563,0.929,0.741,0.8,0.919
+MN0903,Hamilton Heights-Sugar Hill,Manhattan,1,7,0.861,7,0.8227,0.9226,0.842,0.531,0.779,0.905
+MN1001,Harlem (South),Manhattan,1,10,0.73,10,0.571,0.9348,0.669,0.334,0.742,0.876
+MN1002,Harlem (North),Manhattan,1,15,0.854,15,0.2414,0.9781,0.822,0.662,0.842,0.865
+MN1101,East Harlem (South),Manhattan,1,11,0.881,11,0.6179,0.969,0.837,0.722,0.773,0.89
+MN1102,East Harlem (North),Manhattan,1,12,0.925,12,0.6854,0.9903,0.883,0.816,0.83,0.91
+MN1191,Randall's Island,Manhattan,0,1,,0,,,,,0.799,
+MN1201,Washington Heights (South),Manhattan,1,11,0.933,11,0.8274,0.9899,0.92,0.826,0.808,0.902
+MN1202,Washington Heights (North),Manhattan,1,12,0.801,12,0.3258,0.9935,0.747,0.64,0.728,0.859
+MN1203,Inwood,Manhattan,1,6,0.827,6,0.2519,0.9759,0.798,0.732,0.785,0.778
+MN1291,Highbridge Park,Manhattan,0,1,,0,,,,,,
+MN1292,Inwood Hill Park,Manhattan,0,1,,0,,,,,0.742,
+MN6491,Central Park,Manhattan,0,1,,0,,,,,,
+QN0101,Astoria (North)-Ditmars-Steinway,Queens,1,17,0.507,16,0.107,0.8308,0.611,0.275,0.51,0.535
+QN0102,Old Astoria-Hallets Point,Queens,1,6,0.646,6,0.2528,0.9447,0.655,0.344,0.691,0.741
+QN0103,Astoria (Central),Queens,1,11,0.488,11,0.2465,0.7225,0.575,0.096,0.59,0.673
+QN0104,Astoria (East)-Woodside (North),Queens,1,14,0.597,14,0.2614,0.8546,0.706,0.248,0.617,0.596
+QN0105,Queensbridge-Ravenswood-Dutch Kills,Queens,1,12,0.71,11,0.165,0.9979,0.631,0.545,0.751,0.809
+QN0151,Rikers Island,Bronx,0,1,,0,,,,,0.733,
+QN0161,Sunnyside Yards (North),Queens,0,1,0.412,1,0.4119,0.4119,0.639,0.001,0.991,0.832
+QN0171,St. Michael's Cemetery,Queens,0,1,,0,,,,,,
+QN0191,Astoria Park,Queens,0,1,,0,,,,,,
+QN0201,Long Island City-Hunters Point,Queens,1,9,0.27,8,0.1251,0.639,0.232,0.056,0.619,0.728
+QN0202,Sunnyside,Queens,1,18,0.638,17,0.003,0.87,0.681,0.268,0.704,0.687
+QN0203,Woodside,Queens,1,14,0.688,14,0.464,0.8346,0.653,0.424,0.779,0.704
+QN0261,Sunnyside Yards (South),Queens,0,1,,0,,,,,,
+QN0271,Calvary & Mount Zion Cemeteries,Queens,0,1,,0,,,,,,
+QN0301,Jackson Heights,Queens,1,20,0.807,20,0.545,0.9498,0.802,0.615,0.791,0.725
+QN0302,East Elmhurst,Queens,1,10,0.781,10,0.6115,0.8907,0.814,0.532,0.893,0.606
+QN0303,North Corona,Queens,1,10,0.841,10,0.7421,0.9548,0.806,0.699,0.949,0.716
+QN0401,Elmhurst,Queens,1,23,0.838,23,0.6679,0.9453,0.824,0.569,0.887,0.777
+QN0402,Corona,Queens,1,17,0.857,17,0.6041,0.9945,0.871,0.692,0.884,0.704
+QN0501,Maspeth,Queens,1,20,0.549,18,0.2178,0.8244,0.629,0.542,0.603,0.337
+QN0502,Ridgewood,Queens,1,19,0.637,19,0.1665,0.7865,0.74,0.311,0.647,0.543
+QN0503,Glendale,Queens,1,13,0.537,13,0.3307,0.6944,0.582,0.53,0.586,0.383
+QN0504,Middle Village,Queens,1,14,0.493,13,0.138,0.8913,0.484,0.626,0.498,0.392
+QN0571,Mount Olivet & All Faiths Cemeteries,Queens,0,1,0.0,1,0.0,0.0,0.0,0.0,0.0,0.083
+QN0572,Middle Village Cemetery,Queens,0,1,,0,,,,,,
+QN0573,St. John Cemetery,Queens,0,1,,0,,,,,,
+QN0574,Highland Park-Cypress Hills Cemeteries (North),Queens,0,1,0.104,1,0.1044,0.1044,0.061,0.208,0.519,0.218
+QN0601,Rego Park,Queens,1,8,0.679,8,0.4275,0.8253,0.548,0.64,0.678,0.702
+QN0602,Forest Hills,Queens,1,24,0.496,24,0.0355,0.7957,0.36,0.501,0.62,0.598
+QN0701,College Point,Queens,1,7,0.703,7,0.5628,0.9072,0.761,0.642,0.729,0.422
+QN0702,Whitestone-Beechhurst,Queens,1,7,0.49,7,0.3032,0.6446,0.57,0.627,0.51,0.221
+QN0703,Bay Terrace-Clearview,Queens,1,5,0.415,5,0.3036,0.4799,0.385,0.664,0.571,0.245
+QN0704,Murray Hill-Broadway Flushing,Queens,1,15,0.712,15,0.2462,0.8711,0.709,0.506,0.762,0.66
+QN0705,East Flushing,Queens,1,14,0.78,13,0.5501,0.98,0.843,0.585,0.802,0.601
+QN0706,Queensboro Hill,Queens,1,5,0.687,5,0.5837,0.9301,0.773,0.548,0.805,0.406
+QN0707,Flushing-Willets Point,Queens,1,14,0.867,13,0.7012,0.9519,0.882,0.538,0.862,0.839
+QN0761,Fort Totten,Queens,0,1,,0,,,,,,
+QN0791,Kissena Park,Queens,0,1,,0,,,,,,
+QN0801,Kew Gardens Hills,Queens,1,8,0.722,8,0.5246,0.9339,0.586,0.676,0.605,0.776
+QN0802,Pomonok-Electchester-Hillcrest,Queens,1,8,0.647,8,0.4328,0.9219,0.636,0.577,0.734,0.523
+QN0803,Fresh Meadows-Utopia,Queens,1,6,0.548,6,0.3509,0.7086,0.495,0.669,0.717,0.382
+QN0804,Jamaica Estates-Holliswood,Queens,1,8,0.643,8,0.2547,0.9185,0.582,0.499,0.743,0.661
+QN0805,Jamaica Hills-Briarwood,Queens,1,10,0.732,10,0.386,0.9726,0.674,0.526,0.773,0.738
+QN0871,Mount Hebron & Cedar Grove Cemeteries,Queens,0,1,,0,,,,,,
+QN0891,Cunningham Park,Queens,0,1,,0,,,,,,
+QN0901,Kew Gardens,Queens,1,9,0.651,8,0.3323,0.8856,0.525,0.521,0.626,0.783
+QN0902,Richmond Hill,Queens,1,13,0.746,13,0.5752,0.9264,0.739,0.633,0.805,0.564
+QN0903,South Richmond Hill,Queens,1,9,0.68,9,0.4927,0.8649,0.807,0.424,0.907,0.361
+QN0904,Ozone Park (North),Queens,1,10,0.707,10,0.6489,0.7877,0.763,0.572,0.815,0.43
+QN0905,Woodhaven,Queens,1,13,0.702,13,0.5028,0.8831,0.746,0.595,0.81,0.437
+QN1001,South Ozone Park,Queens,1,25,0.635,25,0.3919,0.8531,0.743,0.379,0.903,0.396
+QN1002,Ozone Park,Queens,1,7,0.653,6,0.5419,0.8017,0.705,0.686,0.778,0.313
+QN1003,Howard Beach-Lindenwood,Queens,1,4,0.476,4,0.333,0.59,0.498,0.815,0.466,0.185
+QN1091,Spring Creek Park,Queens,0,1,,0,,,,,,
+QN1101,Auburndale,Queens,1,13,0.581,13,0.1443,0.8614,0.595,0.637,0.689,0.351
+QN1102,Bayside,Queens,1,13,0.503,13,0.3064,0.7928,0.471,0.567,0.684,0.391
+QN1103,Douglaston-Little Neck,Queens,1,6,0.386,6,0.1545,0.6202,0.353,0.521,0.643,0.314
+QN1104,Oakland Gardens-Hollis Hills,Queens,1,5,0.46,5,0.4218,0.5075,0.397,0.6,0.671,0.344
+QN1191,Alley Pond Park,Queens,0,1,,0,,,,,0.188,
+QN1201,Jamaica,Queens,1,15,0.925,14,0.743,0.9913,0.905,0.738,0.894,0.897
+QN1202,South Jamaica,Queens,1,14,0.757,14,0.628,0.9422,0.828,0.68,0.94,0.398
+QN1203,Baisley Park,Queens,1,20,0.644,19,0.4929,0.8736,0.724,0.5,0.948,0.314
+QN1204,Springfield Gardens (North)-Rochdale Village,Queens,1,6,0.66,6,0.2302,0.8793,0.561,0.652,0.943,0.506
+QN1205,St. Albans,Queens,1,23,0.511,22,0.1656,0.7347,0.533,0.491,0.954,0.261
+QN1206,Hollis,Queens,1,10,0.705,10,0.299,0.8827,0.659,0.684,0.914,0.517
+QN1301,Glen Oaks-Floral Park-New Hyde Park,Queens,1,6,0.453,6,0.0521,0.6683,0.307,0.616,0.667,0.447
+QN1302,Bellerose,Queens,1,6,0.506,6,0.2952,0.8837,0.461,0.521,0.763,0.397
+QN1303,Queens Village,Queens,1,20,0.614,20,0.3056,0.9095,0.641,0.599,0.896,0.341
+QN1304,Cambria Heights,Queens,1,13,0.304,13,0.1063,0.6389,0.333,0.413,0.938,0.135
+QN1305,Laurelton,Queens,1,11,0.382,11,0.1045,0.6628,0.388,0.426,0.963,0.21
+QN1306,Springfield Gardens (South)-Brookville,Queens,1,7,0.569,5,0.3131,0.7784,0.506,0.494,0.916,0.48
+QN1307,Rosedale,Queens,1,8,0.515,8,0.1517,0.6227,0.555,0.576,0.868,0.216
+QN1371,Montefiore Cemetery,Queens,0,1,,0,,,,,,
+QN1401,Far Rockaway-Bayswater,Queens,1,11,0.857,11,0.391,0.9774,0.809,0.829,0.739,0.776
+QN1402,Rockaway Beach-Arverne-Edgemere,Queens,1,9,0.822,9,0.6761,0.9605,0.716,0.828,0.778,0.741
+QN1403,Breezy Point-Belle Harbor-Rockaway Park-Broad Channel,Queens,1,7,0.451,7,0.0395,0.836,0.41,0.545,0.283,0.491
+QN1491,Rockaway Community Park,Queens,0,1,,0,,,,,,
+QN8081,LaGuardia Airport,Queens,0,1,,0,,,,,,
+QN8191,Flushing Meadows-Corona Park,Queens,0,1,,0,,,,,,
+QN8291,Forest Park,Queens,0,1,,0,,,,,,
+QN8381,John F. Kennedy International Airport,Queens,0,1,,0,,,,,,
+QN8491,Jamaica Bay (East),Queens,0,1,,0,,,,,,
+QN8492,Jacob Riis Park-Fort Tilden-Breezy Point Tip,Queens,0,4,0.027,1,0.027,0.027,0.276,0.219,0.0,0.0
+SI0101,St. George-New Brighton,Staten Island,1,6,0.835,6,0.5773,0.9424,0.814,0.662,0.733,0.8
+SI0102,Tompkinsville-Stapleton-Clifton-Fox Hills,Staten Island,1,5,0.825,5,0.6552,0.9283,0.772,0.656,0.762,0.766
+SI0103,Rosebank-Shore Acres-Park Hill,Staten Island,1,7,0.598,7,0.177,0.9221,0.607,0.577,0.717,0.462
+SI0104,West New Brighton-Silver Lake-Grymes Hill,Staten Island,1,12,0.476,11,0.008,0.9247,0.373,0.432,0.579,0.559
+SI0105,Westerleigh-Castleton Corners,Staten Island,1,8,0.284,8,0.1737,0.4186,0.307,0.341,0.476,0.326
+SI0106,Port Richmond,Staten Island,1,6,0.743,6,0.6043,0.8474,0.743,0.604,0.765,0.598
+SI0107,Mariner's Harbor-Arlington-Graniteville,Staten Island,1,8,0.622,8,0.2511,0.8816,0.619,0.552,0.756,0.487
+SI0191,Snug Harbor,Staten Island,0,1,0.001,1,0.0006,0.0006,0.002,0.02,0.0,0.021
+SI0201,Grasmere-Arrochar-South Beach-Dongan Hills,Staten Island,1,9,0.626,9,0.341,0.7681,0.529,0.71,0.504,0.588
+SI0202,New Dorp-Midland Beach,Staten Island,1,6,0.545,6,0.4047,0.6968,0.517,0.684,0.539,0.381
+SI0203,Todt Hill-Emerson Hill-Lighthouse Hill-Manor Heights,Staten Island,1,9,0.454,9,0.1433,0.8679,0.367,0.602,0.438,0.467
+SI0204,New Springville-Willowbrook-Bulls Head-Travis,Staten Island,1,9,0.431,9,0.1228,0.6888,0.495,0.451,0.53,0.285
+SI0291,Freshkills Park (North),Staten Island,0,1,,0,,,,,,
+SI0301,Oakwood-Richmondtown,Staten Island,1,5,0.403,5,0.2304,0.6782,0.456,0.447,0.413,0.348
+SI0302,Great Kills-Eltingville,Staten Island,1,11,0.213,11,0.0967,0.4001,0.27,0.394,0.339,0.204
+SI0303,Arden Heights-Rossville,Staten Island,1,7,0.181,7,0.0298,0.3182,0.312,0.35,0.377,0.127
+SI0304,Annadale-Huguenot-Prince's Bay-Woodrow,Staten Island,1,7,0.207,7,0.0694,0.3032,0.242,0.518,0.252,0.167
+SI0305,Tottenville-Charleston,Staten Island,1,4,0.17,4,0.0956,0.5516,0.214,0.293,0.223,0.231
+SI0391,Freshkills Park (South),Staten Island,0,1,0.036,1,0.0363,0.0363,0.065,0.014,0.335,0.334
+SI9561,Fort Wadsworth,Staten Island,0,1,0.089,1,0.0891,0.0891,0.103,0.075,0.628,0.207
+SI9591,Hoffman & Swinburne Islands,Staten Island,0,1,,0,,,,,,
+SI9592,Miller Field,Staten Island,0,1,0.05,1,0.05,0.05,0.0,0.155,0.805,0.222
+SI9593,Great Kills Park,Staten Island,0,1,,0,,,,,,

@@ -44,3 +44,13 @@ Margins of error: ours follow the Bureau's approximation rules for adding estima
 - No religion measure: the United States census does not ask one. The London index's "not Christian %" has no counterpart here.
 - The Social Vulnerability Index (the planned stand-in for London's deprivation index) is not included; its host is not reachable from this environment. Poverty share is the interim stand-in.
 - `phase4/nta_acs_v0.csv` sha256 dddefed751dc0ba2… 48699 bytes
+
+## Step 2: Social Vulnerability Index — added later on 11 December 2026
+Built by `../build/make_nta_svi_v0.py` → `nta_svi_v0.csv`.
+Source: CDC/ATSDR Social Vulnerability Index 2022, New York State tract file (svi.cdc.gov; a United States government work, free to reuse). The NYC tracts and rank columns are in `../raw/svi/`.
+- The index ranks each tract among New York State tracts, 0 (least vulnerable) to 1 (most), overall and on four themes.
+- A rank cannot be added up. The NTA figure is the population-weighted mean of its tracts' ranks. The lowest and highest tract rank are given beside it.
+- 2,324 of the city's 2,327 tracts are in the file. All 197 residential NTAs have a value.
+- Check: across the 197 residential NTAs the index and the ACS poverty share (built separately) have a Spearman rank correlation of 0.89. The two agree on the order of neighbourhoods but are not the same measure.
+- Limit: in 78 NTAs the tracts span more than half the rank scale. One number hides a mixed neighbourhood there.
+- Limit: the ranks are relative to New York State, not to the city.
