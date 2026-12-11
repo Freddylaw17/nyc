@@ -57,4 +57,15 @@ Pages saved under `raw/directories/`. Both sites' robots.txt allow reading. Fact
 - Reverse check: 257 house-of-worship lots carry "Catholic" or "R C" in the owner name; 177 are not claimed by a directory entry (Brooklyn 80, Queens 67, Manhattan 17, Bronx 7, Staten Island 6). Causes not yet separated: Brooklyn entries that give a rectory or office address, second churches of merged parishes, Eastern Catholic churches outside these two dioceses, and closed churches.
 - Not done: Brooklyn entries without a lot have no coordinates (no geocoder was reachable); the acceptance test "equal to the directory, or each difference explained" is therefore not yet met.
 
-Episcopal directories: the Diocese of Long Island page lists parish names by deanery without addresses; the Diocese of New York page embeds the Episcopal Asset Map (www.episcopalassetmap.org), which this session cannot reach. Neither is parsed yet.
+## Step 3: Episcopal places (`episcopal_v0.csv`, built by `../build/make_episcopal_v0.py`), 11 December 2026
+Source: Episcopal Asset Map (www.episcopalassetmap.org), the directory both dioceses point to. The 383 place pages for the two dioceses were taken from the site's own sitemap (`raw/directories/eam_place_urls.txt`) and read one at a time; only the schema.org block (type, name, address, phone, coordinates) is used. The saved pages are not stored in this repository because they carry descriptive text and contact names. The site's robots.txt disallows `/search/`; one test request was made to a `/search/` address before that rule was read, its result was deleted and nothing from it is used.
+
+| Diocese | Pages | Inside the five boroughs | Of which churches |
+|---|---|---|---|
+| New York (Manhattan, Bronx, Staten Island and upstate) | 249 | 121 | 75 |
+| Long Island (Brooklyn, Queens, Nassau, Suffolk) | 134 | 57 | 56 |
+
+- 131 churches: Manhattan 46, Brooklyn 32, Queens 23, Bronx 22, Staten Island 8. 127 are linked to a religious tax lot within 120 m (116 to a class M1 lot).
+- The other 47 places are schools, offices, charities, religious communities and chapels; they are kept in the file with their type and are not counted as congregations.
+- Reverse check: 52 house-of-worship lots have an Episcopal-style owner name ("P E", "Episcopal", "Rector, Wardens"); 10 are not claimed by an Asset Map church. They are listed by the build script and need reading one by one (closed or sold churches, a second building, or a name rule error: one is a Catholic church whose abbreviated name ends in "PE").
+- Not done: the Asset Map gives no language of worship in the block read; "church" entries have not been checked against the scope rule for chapels inside institutions.
