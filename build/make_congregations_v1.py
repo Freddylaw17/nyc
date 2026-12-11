@@ -1,6 +1,6 @@
-"""Phase 3, first pass: one congregation table from the three official directories, and an account of every
+"""Phase 3, first pass: one congregation table from the four official directories, and an account of every
 house-of-worship lot with a Catholic- or Episcopal-style owner name that no directory entry claims.
-Inputs: phase2/catholic_v0.csv, phase2/episcopal_v0.csv, phase2/sites_v0.csv.
+Inputs: phase2/catholic_v0.csv, phase2/presbyterian_v0.csv, phase2/episcopal_v0.csv, phase2/sites_v0.csv.
 Outputs: phase3/congregations_v1.csv, phase3/unclaimed_lots_v1.csv."""
 import csv,re,math,collections,os
 os.makedirs('phase3',exist_ok=True)
@@ -40,6 +40,7 @@ def add(r,group,denom,src):
         phone=r['phone'],website=r.get('website',''),verification='official_list',source=src,source_url=r['source_url']))
 for r in cath:add(r,'Catholic','Roman Catholic – '+r['diocese'],'directory:'+r['diocese'])
 for r in epi:add(r,'Episcopal','Episcopal Church – '+r['diocese'],'directory:Episcopal Asset Map')
+for r in R('phase2/presbyterian_v0.csv'):add(r,'Presbyterian & Reformed','Presbyterian Church (U.S.A.) – Presbytery of New York City','directory:Presbytery of New York City')
 with open('phase3/congregations_v1.csv','w',newline='',encoding='utf-8') as fh:
     w=csv.DictWriter(fh,fieldnames=list(out[0]));w.writeheader();w.writerows(out)
 C=collections.Counter
