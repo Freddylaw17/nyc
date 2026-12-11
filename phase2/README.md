@@ -43,3 +43,18 @@ These are owned church **buildings** per 10,000 residents, not churches. They ca
 
 ## Privacy
 In `sites_v0.csv`, 366 owner or exemption names are withheld: those that are an individual or family trust, and those not recognised as an organisation (the rule errs towards withholding, so some organisations with unusual names are withheld too). The sort by faith was done before withholding. The City's own files under `raw/` are unchanged and still carry the names as the City publishes them.
+
+## Step 2: Catholic directories (`catholic_v0.csv`, built by `../build/make_catholic_v0.py`), 11 December 2026
+Pages saved under `raw/directories/`. Both sites' robots.txt allow reading. Facts only (name, address, phone, website, Mass languages and times); no descriptive text or images.
+
+| Directory | Entries inside the five boroughs | Linked to a tax lot |
+|---|---|---|
+| Archdiocese of New York (www.archny.org/map/parishes; 326 entries on the page, the rest are upstate) | 152: Manhattan 71, Bronx 52, Staten Island 29 | 145 (nearest religious lot within 120 m) |
+| Diocese of Brooklyn (www.dioceseofbrooklyn.org/directories/parishes/) | 171: Queens 87, Brooklyn 84 | 111 (same street address and ZIP) |
+
+- The Brooklyn page states "172 parishes and 211 churches"; 171 entries were parsed, so one entry is missing and about 40 further church buildings of merged parishes are not listed on that page.
+- Archdiocese entries: 147 of 152 list Mass. Languages of Mass: English 145, Spanish 86, bilingual 14, Italian 6, French 6, Vietnamese 3, Polish 3, Mandarin 2, Latin 2, and one each of Cantonese, Korean, Haitian Creole, Portuguese, Hungarian, Croatian, Slovak. The Brooklyn page gives no languages.
+- Reverse check: 257 house-of-worship lots carry "Catholic" or "R C" in the owner name; 177 are not claimed by a directory entry (Brooklyn 80, Queens 67, Manhattan 17, Bronx 7, Staten Island 6). Causes not yet separated: Brooklyn entries that give a rectory or office address, second churches of merged parishes, Eastern Catholic churches outside these two dioceses, and closed churches.
+- Not done: Brooklyn entries without a lot have no coordinates (no geocoder was reachable); the acceptance test "equal to the directory, or each difference explained" is therefore not yet met.
+
+Episcopal directories: the Diocese of Long Island page lists parish names by deanery without addresses; the Diocese of New York page embeds the Episcopal Asset Map (www.episcopalassetmap.org), which this session cannot reach. Neither is parsed yet.
