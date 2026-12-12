@@ -130,3 +130,22 @@ Thresholds proposed on 12 December (the 60% and 50% figures are a judgement, not
 | Every point has an official directory or two sources | Met; the build stops otherwise |
 | 100 rows checked against the churches' own websites, error under 5% | **Not met: not done.** Websites cannot be reached from the build machine; only names were read |
 | Ethics rules enforced by the build | Partly; see `../ETHICS.md` section 4 |
+
+## Website check of the record-based rows (12 December 2026)
+`phase3/website_check_sample_v2.csv` (100 rows, seed 20261216) → `phase5/website_check_v2.csv`. Each row was searched on the web by an
+automated reader working from search results; church websites themselves could not be opened from the build machine.
+
+| Result | Rows of 100 | 95% interval |
+|---|---|---|
+| Place or name wrong (closed, moved, another congregation, or an owner that is not a congregation) | 9 | 4–16% |
+| Family label wrong (12 of the 17 were shown as "not stated", "independent" or "other" and belong to a named family) | 17 | 10–25% |
+| Either of the two | 24 | 16–33% |
+| Nothing online ties the name to the address ("cannot tell") | 15 | |
+
+Evidence behind the verdicts: listing sites only 55, news or official record 26, denomination page 9, own website 1, none 9. So the check is weak
+in both directions: a "yes" resting on a listing site can be stale, and "cannot tell" is common for small churches with no web presence.
+**Launch threshold 3 (under 5% error) is not met.** The four rows found closed, moved or not a congregation are removed through
+`phase3/corrections_v2.csv`; the other errors are left in so the table still describes the published data. Street-number differences
+(about 20 rows, usually the next door on the same lot) were not counted as errors.
+Place ids (P…) are now derived from lot, ZIP and name, so they no longer change when directories are added; the sample file keeps the ids of the
+build it was drawn from.

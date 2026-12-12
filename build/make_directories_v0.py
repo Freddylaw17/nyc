@@ -14,6 +14,8 @@ NYCZIP=lambda z:re.match(r'^(10[0-4]\d\d|1100[45]|11[1-4]\d\d|116\d\d)',z or '')
 BORO=lambda z:{'100':'Manhattan','101':'Manhattan','102':'Manhattan','103':'Staten Island','104':'Bronx','112':'Brooklyn'}.get(z[:3],'Queens')
 NOTCONG=r'\b(SCHOOL|ACADEMY|CAMP|OFFICE|CONFERENCE CENT|COMMUNITY SERVICE|BOOK CENT|SEMINARY|NURSING|DAY ?CARE|HEADQUARTERS)\b'
 rows=[];skipped=collections.Counter()
+LOOK=json.load(open('raw/pluto_directory_lookup.json')) if os.path.exists('raw/pluto_directory_lookup.json') else {}
+EXEMPT={r['bbl'] for r in c.S if r['religious_exempt']=='1'}
 def add(body,group,trad,src_name,src_url,name,street,city,zp,lat,lon,phone='',web='',langs='',times=''):
     name=re.sub(r'\s+',' ',html.unescape(re.sub(r'<[^>]+>','',name or ''))).strip();zp=(zp or '').strip()[:5]
     street=re.sub(r'\s+',' ',street or '').strip()
@@ -35,6 +37,19 @@ def add(body,group,trad,src_name,src_url,name,street,city,zp,lat,lon,phone='',we
         if cand:
             lot=cand[0];rule='same street address and ZIP as a religious or exempt lot'
             if lat is None:lat,lon=float(lot['lat']),float(lot['lon']);pr=c.nta(lon,lat)
+    cls=lot['bldg_class'] if lot else '';withheld=''
+    if not lot and street:
+        k=LOOK.get(c.norm(street.split(',')[0])+'|'+zp) or {}
+        if k:
+            cls=k['bldgclass'];bbl2=k['bbl']
+            if lat is None and k.get('lat'):
+                lat,lon=float(k['lat']),float(k['lon']);pr=c.nta(lon,lat);rule='tax lot with the same house number and street (point only)'
+            if re.match(r'^(A|B|C[0-3])',cls) and bbl2 not in EXEMPT and k['how'].startswith('same house number'):   # a nearest-lot match can be the house next door: not used for this rule
+                withheld='address on a residential lot with no religious exemption (ETHICS rule 2)'
+        if re.search(r'(#|\bAPT\b|\bUNIT\b)\s*\d*[A-Z]?\b',street.upper()) and re.match(r'^(A|B|C|D|R|S)',cls or 'x') and not withheld and (k.get('bbl') not in EXEMPT):
+            withheld='apartment or unit number in a residential building (ETHICS rule 2)'
+    if withheld:
+        skipped[body+': address withheld, '+withheld.split(' (')[0]]+=1;street='';lat=lon=None
     web=(web or '').strip()
     if web and not web.startswith('http'):web='http://'+web
     if re.search(r'facebook\.com|instagram\.com',web):web=''
@@ -42,7 +57,7 @@ def add(body,group,trad,src_name,src_url,name,street,city,zp,lat,lon,phone='',we
         lat='%.7f'%lat if lat is not None else '',lon='%.7f'%lon if lon is not None else '',
         borough=pr['boroname'] if pr else BORO(zp),nta2020=pr['nta2020'] if pr else '',nta_name=pr['ntaname'] if pr else '',
         phone=(phone or '').strip(),website=web,languages=langs,services=times,source=src_name,source_url=src_url,
-        bbl=lot['bbl'] if lot else '',lot_class=lot['bldg_class'] if lot else '',match_rule=rule))
+        bbl=lot['bbl'] if lot else '',lot_class=cls,match_rule=rule,address_withheld=withheld))
 D='raw/directories/'
 # ---- Evangelical Lutheran Church in America, Metropolitan New York Synod (www.mnys.org/locations/)
 for x in json.load(open(D+'mnys/locations.json'))['data']:
@@ -97,6 +112,17 @@ for x in json.load(open(D+'gnyc/churches.json')):
     nm=re.sub(r'\bSDA\b','Seventh-day Adventist',x['name']);nm=re.sub(r'\bCh\.?$','Church',nm);nm=re.sub(r'\bCo\.?$','Company',nm)
     add('Seventh-day Adventist Church – Greater New York Conference','Adventist','Evangelical Protestant','directory:Greater New York Conference of Seventh-day Adventists','https://gnyc.org/locator/',
         nm,x.get('street'),x.get('city'),x.get('zip'),x.get('lat'),x.get('lng'),x.get('phone'),x.get('website'))
+# ---- Church of the Nazarene, Metro New York District (findachurch.nazarene.org, district list)
+for x in json.load(open(D+'nazarene/district_metro_new_york.json')):
+    L=[l.strip() for l in (x.get('location_address') or '').split('\n') if l.strip()];m=re.match(r'(.*?)\s+NY\s+(\d{5})',L[-1]) if L else None
+    if not m or len(L)<2:skipped['Church of the Nazarene: outside the city or no street address']+=1;continue
+    nm=x['church'] if re.search(r'(?i)church|iglesia|nazaren|eglise|église',x['church']) else x['church']+' Church of the Nazarene'
+    add('Church of the Nazarene – Metro New York District','Holiness & Alliance','Evangelical Protestant','directory:Church of the Nazarene church finder','https://findachurch.nazarene.org/?advanced=1&tab=list&district=metro-new-york&districtid=33',
+        nm,L[0],m.group(1),m.group(2),None,None,x.get('phone1'),x.get('website'),'; '.join(l.strip() for l in (x.get('languages') or '').split(',') if l.strip()))
+# ---- Presbyterian Church in America (presbyteryportal.pcanet.org/ac/directory, New York list, then each church's page)
+for x in json.load(open(D+'pca/nyc_churches.json')):
+    add('Presbyterian Church in America – '+x['presbytery']+' Presbytery','Presbyterian & Reformed','Evangelical Protestant','directory:Presbyterian Church in America church directory','https://presbyteryportal.pcanet.org/ac/directory',
+        x['name'],x['street'],x['city'],x['zip'],None,None,x.get('phone'),x.get('web'))
 with open('phase2/directories_v0.csv','w',newline='',encoding='utf-8') as fh:
     w=csv.DictWriter(fh,fieldnames=list(rows[0]));w.writeheader();w.writerows(rows)
 C=collections.Counter

@@ -5,7 +5,7 @@ Tier 2 "two independent sources": a place of worship that no directory lists but
     IRS church registration (name match within the ZIP, build/linkname.py), Buildings filings that state worship use.
 Everything seen in one list only is written to unconfirmed_places_v2.csv and is never shown as a point.
 Outputs: phase3/congregations_v2.csv, phase3/unconfirmed_places_v2.csv, phase5/coverage_v2.csv."""
-import csv,collections,math,re,sys
+import os,csv,collections,math,re,sys
 sys.path.insert(0,'build');import linkname as N,tradition as T
 C=collections.Counter;rd=lambda f:list(csv.DictReader(open(f,encoding='utf-8')))
 dist=lambda a,b,c,d:math.hypot((float(a)-float(c))*111320,(float(b)-float(d))*84400)
@@ -168,8 +168,29 @@ for d in Dnew:
     if not pr:continue
     why[place(nice(d['church_owner_name']),'Buildings filing owner name',d['borough'],pr['nta2020'],pr['ntaname'],d['lat'],d['lon'],d['zip'],re.sub(r'\s+',' ',d['address']).title(),d['bbl'],'address',ev,ir)]+=1
 print('Buildings new lots since 2015',len(Dnew),dict(why))
+import hashlib                                                # place ids are stable across rebuilds: they do not depend on how many rows come before
+seen_id=set()
 for p in places:
-    n+=1;p['cong_id']='P%05d'%n
+    h=hashlib.sha1(('%s|%s|%s'%(p['site_bbl'],p['zip'],N.key(p['name']))).encode()).hexdigest()
+    i=6
+    while 'P'+h[:i].upper() in seen_id:i+=1
+    p['cong_id']='P'+h[:i].upper();seen_id.add(p['cong_id'])
+# ---- private suppression list (ETHICS.md section 3). The file lives outside the repository; its path is given in NYC_SUPPRESSION_FILE.
+# Columns: cong_id (or name + zip), action = remove | neighbourhood. "neighbourhood" keeps the row but drops address, point, phone and website.
+SUP=os.environ.get('NYC_SUPPRESSION_FILE');nsup=collections.Counter()
+sup=rd('phase3/corrections_v2.csv')+(rd(SUP) if SUP and os.path.exists(SUP) else [])   # public corrections (checked errors) and the private list work the same way
+if sup:
+    byid={x['cong_id']:x['action'] for x in sup if x.get('cong_id')};bynz={(x['name'].strip().lower(),x['zip']):x for x in sup if x.get('name')}
+    def act(r):
+        x=bynz.get((r['name'].strip().lower(),r['zip']))     # exact name and ZIP; a row may limit itself to one tier
+        return byid.get(r['cong_id']) or (x['action'] if x and x.get('tier','') in ('',r['tier']) else None)
+    for L in (out,places):
+        for r in list(L):
+            a=act(r)
+            if a=='remove':L.remove(r);nsup['removed']+=1
+            elif a=='neighbourhood':
+                r.update(address='',lat='',lon='',phone='',website='',site_bbl='',location_precision='neighbourhood');nsup['moved to neighbourhood level']+=1
+print('corrections and suppression list:',dict(nsup),'private list given' if SUP else 'no private list given')
 cols=list(out[0])
 with open('phase3/congregations_v2.csv','w',newline='',encoding='utf-8') as fh:
     w=csv.DictWriter(fh,fieldnames=cols);w.writeheader();w.writerows(out+places)

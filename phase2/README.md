@@ -186,3 +186,16 @@ Tried and not read:
   script or a third-party host that has not been read yet.
 
 Not checked: whether each body's list is complete (no body states its own NYC total on the page read); the two missing Orthodox parishes.
+
+## Step 9 (12 December 2026): two more directories, and the home-address check
+- **Church of the Nazarene** (Metro New York District list in `findachurch.nazarene.org`; 39 inside the city) and **Presbyterian Church in America**
+  (New York list in `presbyteryportal.pcanet.org/ac/directory`, then each church's page for its meeting address; 25 inside the city) are added to
+  `directories_v0.csv` (543 rows). E-mail addresses, clergy names and mailing addresses are dropped before anything is saved.
+- **Not read, and why.** United Church of Christ (`engage.suran.com`) and the Adventist Northeastern Conference (`www.eadventist.net`): their
+  `robots.txt` turns away Anthropic's readers by name, so this project does not read them. Salvation Army and the Metropolitan New York Baptist
+  Association: the finders load from hosts the build cannot reach. American Baptist Churches of Metropolitan New York: no church list is published.
+- **Home-address check** (`build/lookup_directory_lots.py`, cache in `raw/pluto_directory_lookup.json`). Each directory address that is not on a known
+  religious lot is looked up in the City's tax-lot table. Address found on a one- to three-family or small walk-up lot (classes A, B, C0–C3) with no
+  religious exemption, or carrying an apartment or unit number in a residential building: the address and point are withheld
+  (`address_withheld` column) and the church is counted in its ZIP only. 29 rows are withheld. 86 of 127 addresses were found; the rest
+  (and rows with no street address) could not be checked. A nearest-lot match is never used to withhold, because it can be the house next door.

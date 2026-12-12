@@ -45,7 +45,7 @@ It extends `phase1/scope_rules.md` section 7. Where the two differ, the stricter
 | Check | State |
 |---|---|
 | Rules 1 to 6 enforced in code, with a test that fails the build if a withheld field appears in the page | Partly, since 12 December 2026. `build/make_preview_v2.py` stops the build on: a row with neither an official directory nor two records (rule 10); a name the scope rules leave out; an e-mail address; a clergy title followed by a personal name; a point outside the city. Clergy names and e-mail addresses are stripped from saved directory files. Rule 2 is enforced for rows built from Buildings filings (residential classes are dropped); it is **not** checked for directory rows whose address is not a known religious lot, because the building class of those addresses has not been looked up |
-| Suppression list mechanism | Not built |
+| Suppression list mechanism | Built 12 December 2026: `build/make_congregations_v2.py` reads a private file named in `NYC_SUPPRESSION_FILE` (columns cong_id or name + zip, action remove / neighbourhood). No private file or private contact address exists yet: the owner must set these up. Rule 2 is now also applied to directory addresses (`phase2/README.md` step 9). |
 | Review of this document by at least one New York pastor or church network from an immigrant community | Not done |
 | Decision on rule 11 | Open |
 | Decision on whether language of worship is shown at neighbourhood level only for congregations under 12 months old or without a building | Open |

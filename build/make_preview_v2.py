@@ -81,7 +81,10 @@ DIRS=[('Roman Catholic (Archdiocese of New York, Diocese of Brooklyn)','complete
  ('Assemblies of God','not collected',0,'Its site refuses automated reading.'),
  ('Greek Orthodox Archdiocese','not collected',0,'Its site refuses automated reading.'),
  ('Church of God in Christ; National Baptist conventions; AME, AME Zion, CME','not collected',0,'No public list of local churches found.'),
- ('American Baptist; United Church of Christ; Nazarene; Salvation Army; Presbyterian Church in America','not collected',0,'Public finders exist but are not yet read.'),
+ ('Church of the Nazarene','complete',nb['Church of the Nazarene'],'Metro New York District list from the denomination\'s church finder. The list gives no coordinates: a point is shown only where the address matches a tax lot.'),
+ ('Presbyterian Church in America','complete',nb['Presbyterian Church in America'],'New York State list in the denomination\'s directory, then each church\'s page for its meeting address.'),
+ ('United Church of Christ; Seventh-day Adventist Northeastern Conference','not collected',0,'Their finders run on services whose rules for automated readers exclude this project\'s tools. Not read.'),
+ ('American Baptist; Salvation Army; Metropolitan New York Baptist Association','not collected',0,'No readable public list: the American Baptist region publishes none, and the other two finders load from hosts this project cannot reach.'),
  ('Hispanic Pentecostal councils; independent and immigrant churches','not collected',0,'No directory exists. These are the churches the page shows least well.')]
 data=json.dumps(dict(nta={'type':'FeatureCollection','features':feats},boro=boro,cong=C,fam=FAM,cov=cov,recall=recall,stale=stale,dirs=DIRS,single=len(single)),ensure_ascii=False,separators=(',',':')).replace('</','<\\/')
 t=open('build/preview_v2_template.html',encoding='utf-8').read()
