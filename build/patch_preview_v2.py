@@ -75,4 +75,10 @@ rep('''if(DEN[p.get('d')])S.den=p.get('d');''','''if(DEN[p.get('d')])S.den=p.get
 rep('''$('#abouthead').textContent='About this list: '+D.cong.length+' New York congregations';''','''$('#abouthead').textContent='About this list: '+D.cong.length.toLocaleString()+' New York churches with a source';''')
 rep('''<option disabled>Church Presence Gap Index (not built yet)</option>''','''<option disabled>Church Presence Gap Index (not built: list incomplete)</option>''')
 rep('three denominations so far · 11 December 2026','a sourced directory with stated gaps · 12 December 2026')
+# ---- release, 12 December 2026 (owner's decision): the page is published with both tiers; the accuracy statement stays on the page
+rep('''<meta name="robots" content="noindex">\n''','''<meta name="description" content="A sourced directory of Christian churches in New York City: official denominational lists plus places confirmed by two independent public records, with stated gaps.">\n<link rel="canonical" href="https://churchmaps.org/nyc/">\n''')
+rep('''<title>New York churches and New York data: preview | Church Maps</title>''','''<title>New York Churches and New York Data | Church Maps</title>''')
+rep('''<span class="pv">Preview</span>''','''<span class="pv">Version 1</span>''')
+rep('''nyc_congregations_preview.csv''','''nyc_churches.csv''')
+rep('''https://github.com/Freddylaw17/nyc/issues/new?title='+encodeURIComponent('Correction: '+c.id+' '+c.n)+'"''','''https://docs.google.com/forms/d/e/1FAIpQLSdaLDKCJtkuvz92Xxd69RItHqAGXkJtExk556lm7zQhsX7q_A/viewform?usp=pp_url&entry.548406283='+encodeURIComponent('New York '+c.id+' '+c.n)+'"''')
 open('build/preview_v2_template.html','w',encoding='utf-8').write(t);print('template written',len(t))

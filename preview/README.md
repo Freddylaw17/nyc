@@ -28,3 +28,13 @@ v2, 12 December 2026, tested in headless Chromium at 1400x880 and 390x820: no sc
 search, church card (both tiers), neighbourhood card with the "one record only" count, findings, coverage table (16 bodies),
 compare table (2,375 rows), legend, no sideways scroll on the phone size. Not tested: satellite layer, Safari, screen
 readers, real touch, the "Report a correction" link (needs the repository's issue tracker to be open to the public).
+
+## Release, 12 December 2026 (owner's decision)
+The owner decided to publish the page with both tiers (2,424 churches: 1,093 from official directories, 1,331 confirmed by two
+records), knowing that launch threshold 3 is not met (see `phase5/README.md`: about one record-based row in four has a wrong
+place, name or family) and that ETHICS.md section 4 is not complete. The accuracy statement stays on the page's Method view.
+Changes for release: `noindex` removed; title and badge no longer say "preview"; the correction link on each card opens the
+Church Maps correction form (private) instead of a public issue; the build also writes `index.html` at the repository root,
+which GitHub Pages serves at churchmaps.org/nyc/ once Pages is switched on for this repository (Settings → Pages → main, root).
+Tested in headless Chromium at 1400x880 and 390x820: no script errors; count 2,424; Findings, Compare table, Method text,
+search ("Nazarene": 43). Not tested: the live URL, the form link's prefilled field, satellite layer, Safari, screen readers.

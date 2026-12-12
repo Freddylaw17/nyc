@@ -92,5 +92,6 @@ js=open('preview/vendor/leaflet-1.9.4.js',encoding='utf-8').read().replace('</sc
 for k in ('/*LEAFLET_CSS*/','/*LEAFLET_JS*/','/*DATA*/'):assert k in t,k
 out=t.replace('/*LEAFLET_CSS*/',css).replace('/*LEAFLET_JS*/',js).replace('/*DATA*/',data)
 open('preview/index.html','w',encoding='utf-8').write(out)
+open('index.html','w',encoding='utf-8').write(out)          # the published copy: GitHub Pages serves the repository root at churchmaps.org/nyc/
 print('ntas',len(feats),'boroughs',[b['properties']['n'] for b in boro],'congregations',len(C),'with point',sum(1 for c in C if c['la']),'page bytes',len(out.encode()))
 print('tiers',collections.Counter(c['ti'] for c in C),'families',collections.Counter(c['g'] for c in C).most_common())

@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="robots" content="noindex">
-<title>New York churches and New York data: preview | Church Maps</title>
+<meta name="description" content="A sourced directory of Christian churches in New York City: official denominational lists plus places confirmed by two independent public records, with stated gaps.">
+<link rel="canonical" href="https://churchmaps.org/nyc/">
+<title>New York Churches and New York Data | Church Maps</title>
 <style>/*LEAFLET_CSS*/</style>
 <style>
 :root{--ink:#17192a;--muted:#5d6278;--line:#d9dce6;--bg:#eef0f4;--panel:#fff;--accent:#3b2a8c;--water:#c9d6e6;--warn:#7a4d00;--warnbg:#fff3d1;
@@ -129,7 +130,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 <body>
 <div class="shell" id="shell">
 <header class="topbar">
-  <div class="brand"><h1 class="title">New York Churches and <em>New York Data</em><span class="pv">Preview</span></h1>
+  <div class="brand"><h1 class="title">New York Churches and <em>New York Data</em><span class="pv">Version 1</span></h1>
   <div class="byline">Made by <a href="https://linktr.ee/freddylaw" target="_blank" rel="noopener">Freddy Law</a> · a sourced directory with stated gaps · 12 December 2026</div></div>
   <div class="uxhdr">
     <nav class="views" aria-label="View">
@@ -293,7 +294,7 @@ function openCong(c,fly){S.sel=c.id;const n=ntaByName[c.nt];const nr=near(c);
   '<div class="acts">'+(c.w?'<a class="p" href="'+esc(c.w)+'" target="_blank" rel="noopener">Website</a>':'')+(c.u?'<a href="'+esc(c.u)+'" target="_blank" rel="noopener">Directory page</a>':'')+(c.la!=null?'<a href="https://www.google.com/maps/dir/?api=1&destination='+c.la+','+c.lo+'" target="_blank" rel="noopener">Directions</a>':'')+'</div>'+
   '<dl><dt>Body</dt><dd>'+esc(c.dn||'not on any directory collected so far')+(c.al?'; also listed by '+esc(c.al):'')+'</dd><dt>Tradition</dt><dd>'+esc(c.t)+(c.tb=='directory'?'':' (from the '+(c.tb=='name'?'name only':esc(c.tb))+')')+'</dd><dt>Address</dt><dd>'+esc(c.a||'not given in the records')+'</dd><dt>Area</dt><dd>'+esc(c.nt||'not placed')+', '+esc(c.b)+'</dd>'+(c.L.length?'<dt>Languages</dt><dd>'+esc(c.L.join(', '))+'</dd>':'')+
   '<dt>Placed</dt><dd>'+({building:'on the church\'s own tax lot',address:'at the directory address or a neighbouring religious lot',zip:'by ZIP code only; no map point yet'}[c.p])+'</dd><dt>Evidence</dt><dd>'+(c.ti=='d'?'on the body\'s own public list; not checked on the street':'no directory collected so far lists it. Shown because independent records agree: '+esc(c.ev)+'. Name as written in '+esc(c.ns)+'. It may be a second building, or a congregation that has moved or closed')+'</dd></dl>'+
-  '<div class="acts"><a href="https://github.com/Freddylaw17/nyc/issues/new?title='+encodeURIComponent('Correction: '+c.id+' '+c.n)+'" target="_blank" rel="noopener">Report a correction</a></div>'+
+  '<div class="acts"><a href="https://docs.google.com/forms/d/e/1FAIpQLSdaLDKCJtkuvz92Xxd69RItHqAGXkJtExk556lm7zQhsX7q_A/viewform?usp=pp_url&entry.548406283='+encodeURIComponent('New York '+c.id+' '+c.n)+'" target="_blank" rel="noopener">Report a correction</a></div>'+
   (n?'<h3>Its neighbourhood: '+esc(n.n)+'</h3><dl>'+ntaRows(n)+'</dl>':'')+
   (nr.length?'<h3>Nearest churches shown</h3><ul>'+nr.map(([d,o])=>'<li><button data-c="'+o.id+'">'+esc(o.n)+' <small>'+esc(o.fm)+' · '+(d<1000?Math.round(d/10)*10+' m':(d/1000).toFixed(1)+' km')+'</small></button></li>').join('')+'</ul>':'')+
   '<div class="ednote">Attendance, founding year and finances are not shown: no public source gives them for New York churches, and this map does not estimate them.</div>';
@@ -318,7 +319,7 @@ function drawTable(){const cols=[['n','Church'],['g','Family'],['t','Tradition']
 $('#tbl').addEventListener('click',e=>{const th=e.target.closest('th');if(th){tsort=[th.dataset.k,tsort[0]==th.dataset.k?-tsort[1]:1];drawTable();return}const tr=e.target.closest('tr[data-c]');if(tr)openCong(D.cong.find(o=>o.id==tr.dataset.c),true)});
 function csv(){const h=['name','family','body','tradition','tradition_basis','address','zip','borough','neighbourhood','languages','placed','evidence','website','source'];const q=s=>'"'+String(s??'').replace(/"/g,'""')+'"';
   return [h.join(',')].concat(sorted().map(c=>[c.n,c.fm,c.dn,c.t,c.tb,c.a,c.z,c.b,c.nt,c.L.join('; '),c.p,c.ti=='d'?'official directory':c.ev,c.w,c.u].map(q).join(','))).join('\n')}
-function dl(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv()],{type:'text/csv'}));a.download='nyc_congregations_preview.csv';a.click()}
+function dl(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv()],{type:'text/csv'}));a.download='nyc_churches.csv';a.click()}
 $('#xcsv').onclick=dl;$('#tcsv').onclick=dl;
 $('#xcopy').onclick=async()=>{const t=csv().split('\n').map(r=>r.replace(/","/g,'\t').replace(/^"|"$/g,'')).join('\n');try{await navigator.clipboard.writeText(t);$('#xcopy').textContent='Copied'}catch(e){$('#xcopy').textContent='Copy failed'}setTimeout(()=>$('#xcopy').textContent='Copy list',1500)};
 

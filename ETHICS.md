@@ -55,3 +55,8 @@ United States and New York State law (defamation, data protection, charitable-so
 checked. The repository itself is public: files such as `phase3/osm_only_review_v0.csv` and `phase2/irs_bmf_v0.csv`
 already name small congregations, drawn from sources that are themselves public. If the owner wants rule 10 to apply to
 the repository as well as to the page, those files must move to a private store.
+
+## 6. Release decision (12 December 2026)
+The owner chose to publish with the record-based tier included, with the website check failing its threshold and with the pastor
+review in section 4 not done. What is in force at release: rules 1 to 6 and 10 as enforced by the build; home-address withholding
+for directory rows; corrections go to the private Church Maps form; the private suppression file is supported but does not exist yet.
