@@ -35,17 +35,19 @@ merged=[];n=len(out)
 for r in DIR:
     k=KEY(r['name']);dup=None
     for o in out:
-        if o['denom_group']!=r['denom_group'] and not({o['denom_group'],r['denom_group']}<={'Presbyterian & Reformed','Lutheran','Baptist','Methodist','Episcopal & Anglican'}):continue
+        if o['denom_group']!=r['denom_group'] and not({o['denom_group'],r['denom_group']}<={'Presbyterian & Reformed','Lutheran','Baptist','Methodist','Episcopal & Anglican'}) and 'community-kept' not in r['body']:continue   # a community list gives no family, so the name and place decide
         if not N.same(k,KEY(o['name'])):continue
         if (r['bbl'] and o['site_bbl']==r['bbl']) or (r['lat'] and o['lat'] and dist(r['lat'],r['lon'],o['lat'],o['lon'])<=100) or (not r['lat'] and o['zip']==r['zip']):dup=o;break
     if dup:
+        if r.get('name_local') and not dup.get('name_local'):dup['name_local']=r['name_local']
+        if r['languages']:dup['languages']='; '.join(dict.fromkeys([x for x in (dup['languages']+'; '+r['languages']).split('; ') if x]))
         if r['body'] not in dup['denomination']:dup['also_listed_by']='; '.join(x for x in (dup['also_listed_by'],r['body']) if x)
         merged.append((r['name'],r['body'],dup['name'],dup['denomination']));continue
     n+=1
     out.append(dict(cong_id='C%05d'%n,name=r['name'],denom_group=r['denom_group'],denomination=r['body'],denom_basis='directory',address=r['address'],zip=r['zip'],borough=r['borough'],
         nta2020=r['nta2020'],nta_name=r['nta_name'],lat=r['lat'],lon=r['lon'],location_precision='building' if r['lot_class']=='M1' else 'address' if r['lat'] else 'zip',
         site_bbl=r['bbl'],site_match_rule=r['match_rule'],languages=r['languages'],services=r['services'],phone=r['phone'],website=r['website'],verification='official_list',
-        source=r['source'],source_url=r['source_url'],tradition=r['tradition'],tradition_basis='directory',tier='official directory',evidence=r['source'],n_sources=1,also_listed_by='',name_source='directory'))
+        source=r['source'],source_url=r['source_url'],tradition=r['tradition'],tradition_basis='directory' if 'community-kept' not in r['body'] else 'name',tier='official directory',evidence=r['source'],n_sources=1,also_listed_by='',name_source='directory',name_local=r.get('name_local','')))
 print('official directory rows',len(out),'merged as repeats',len(merged))
 for m in merged:print('   repeat:',m)
 claimed={o['site_bbl'] for o in out if o['site_bbl']};G1=grid(out)
@@ -191,7 +193,10 @@ if sup:
             elif a=='neighbourhood':
                 r.update(address='',lat='',lon='',phone='',website='',site_bbl='',location_precision='neighbourhood');nsup['moved to neighbourhood level']+=1
 print('corrections and suppression list:',dict(nsup),'private list given' if SUP else 'no private list given')
-cols=list(out[0])
+import language as LG
+for r in out+places:
+    r.setdefault('name_local','');t,b=LG.tags(r['name']+' '+r['name_local'],r['languages']);r['language_community']='; '.join(t);r['language_basis']=b
+cols=list(dict.fromkeys(k for r in out+places for k in r))
 with open('phase3/congregations_v2.csv','w',newline='',encoding='utf-8') as fh:
     w=csv.DictWriter(fh,fieldnames=cols);w.writeheader();w.writerows(out+places)
 with open('phase3/unconfirmed_places_v2.csv','w',newline='',encoding='utf-8') as fh:

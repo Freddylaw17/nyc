@@ -16,7 +16,7 @@ NOTCONG=r'\b(SCHOOL|ACADEMY|CAMP|OFFICE|CONFERENCE CENT|COMMUNITY SERVICE|BOOK C
 rows=[];skipped=collections.Counter()
 LOOK=json.load(open('raw/pluto_directory_lookup.json')) if os.path.exists('raw/pluto_directory_lookup.json') else {}
 EXEMPT={r['bbl'] for r in c.S if r['religious_exempt']=='1'}
-def add(body,group,trad,src_name,src_url,name,street,city,zp,lat,lon,phone='',web='',langs='',times=''):
+def add(body,group,trad,src_name,src_url,name,street,city,zp,lat,lon,phone='',web='',langs='',times='',local=''):
     name=re.sub(r'\s+',' ',html.unescape(re.sub(r'<[^>]+>','',name or ''))).strip();zp=(zp or '').strip()[:5]
     street=re.sub(r'\s+',' ',street or '').strip()
     try:lat,lon=float(lat),float(lon)
@@ -57,7 +57,7 @@ def add(body,group,trad,src_name,src_url,name,street,city,zp,lat,lon,phone='',we
         lat='%.7f'%lat if lat is not None else '',lon='%.7f'%lon if lon is not None else '',
         borough=pr['boroname'] if pr else BORO(zp),nta2020=pr['nta2020'] if pr else '',nta_name=pr['ntaname'] if pr else '',
         phone=(phone or '').strip(),website=web,languages=langs,services=times,source=src_name,source_url=src_url,
-        bbl=lot['bbl'] if lot else '',lot_class=cls,match_rule=rule,address_withheld=withheld))
+        bbl=lot['bbl'] if lot else '',lot_class=cls,match_rule=rule,address_withheld=withheld,name_local=local))
 D='raw/directories/'
 # ---- Evangelical Lutheran Church in America, Metropolitan New York Synod (www.mnys.org/locations/)
 for x in json.load(open(D+'mnys/locations.json'))['data']:
@@ -123,6 +123,22 @@ for x in json.load(open(D+'nazarene/district_metro_new_york.json')):
 for x in json.load(open(D+'pca/nyc_churches.json')):
     add('Presbyterian Church in America – '+x['presbytery']+' Presbytery','Presbyterian & Reformed','Evangelical Protestant','directory:Presbyterian Church in America church directory','https://presbyteryportal.pcanet.org/ac/directory',
         x['name'],x['street'],x['city'],x['zip'],None,None,x.get('phone'),x.get('web'))
+# ---- Chinese church directory (church.oursweb.net, Chinese Christian Network Development Association): a community-kept list, not a denomination's own
+FAMBYNAME=[(r'BAPTIST|浸信|浸會','Baptist','Evangelical Protestant'),(r'PRESBYTERIAN|REFORMED|長老|改革宗|歸正','Presbyterian & Reformed','Cannot tell from name'),(r'LUTHERAN|信義|路德','Lutheran','Cannot tell from name'),
+ (r'METHODIST|衛理|循道','Methodist','Mainline Protestant'),(r'ALLIANCE|宣道','Holiness & Alliance','Evangelical Protestant'),(r'EPISCOPAL|ANGLICAN|聖公','Episcopal & Anglican','Mainline Protestant'),
+ (r'CATHOLIC|天主','Catholic','Catholic'),(r'ADVENTIST|安息日','Adventist','Evangelical Protestant'),(r'ASSEMBL(Y|IES) OF GOD|PENTECOSTAL|神召|五旬節|FULL GOSPEL|全備福音|純福音','Pentecostal','Pentecostal & Charismatic'),
+ (r'NAZARENE|拿撒勒|FREE METHODIST|循理|WESLEYAN','Holiness & Alliance','Evangelical Protestant'),(r'EVANGELICAL FREE|播道','Independent evangelical','Evangelical Protestant')]
+if os.path.exists(D+'oursweb/ny.json'):
+    for k,x in json.load(open(D+'oursweb/ny.json',encoding='utf-8')).items():
+        if x['category']!='教會':skipped['Chinese church directory: not a church (school, agency, bookshop)']+=1;continue
+        if x['status']:skipped['Chinese church directory: record marked as not current']+=1;continue
+        m=re.match(r'(.*?),\s*([^,]+),\s*(?:NY|New York)\.?\s+(\d{5})',x['address'] or '')
+        if not m:skipped['Chinese church directory: no usable street address']+=1;continue
+        en=x['name_en'].strip();zh=x['name_zh'].strip();nm=en or zh
+        if re.search(r'真耶穌|TRUE JESUS|召會|LOCAL CHURCH|耶和華見證|摩門|JEHOVAH|LATTER.DAY',(en+' '+zh).upper()):skipped['Chinese church directory: left out under the scope rules']+=1;continue
+        g,tr=next(((g,t) for pat,g,t in FAMBYNAME if re.search(pat,(en+' '+zh).upper())),('Family not stated','Cannot tell from name'))
+        add('Chinese church directory (community-kept list; denomination not stated by the list)',g,tr,'directory:Chinese church directory (church.oursweb.net)','https://church.oursweb.net/church.php?pkey='+k,
+            nm,m.group(1),m.group(2),m.group(3),x['lat'] or None,x['lon'] or None,x['phone'].split(',')[0],'','; '.join(x['languages'].split()),'',zh if en else '')
 with open('phase2/directories_v0.csv','w',newline='',encoding='utf-8') as fh:
     w=csv.DictWriter(fh,fieldnames=list(rows[0]));w.writeheader();w.writerows(rows)
 C=collections.Counter

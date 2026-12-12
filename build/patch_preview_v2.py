@@ -6,7 +6,7 @@ def rep(a,b,n=1):
     global t
     assert t.count(a)==n,(t.count(a),a[:70]);t=t.replace(a,b)
 rep('''<b>Not a full list of churches.</b> Only Catholic, Episcopal and Presbyterian (PCUSA) congregations are collected so far: <span id="ntot"></span> of at least 3,144 Christian congregations counted in the city in 2020. An area with no dots means "not yet collected", not "no church".''',
- '''<b>A sourced directory, not a census.</b> <span id="ntot"></span> churches are shown: <span id="nd"></span> from official denominational directories and <span id="ns"></span> confirmed by two independent public records. The 2020 U.S. Religion Census counted at least 3,144 congregations in the city. Few dots in an area means "not collected", not "no church".''')
+ '''<b>A sourced directory, not a census.</b> <span id="ntot"></span> churches are shown: <span id="nd"></span> from denominational directories and one Chinese community directory, and <span id="ns"></span> confirmed by two independent public records. The 2020 U.S. Religion Census counted at least 3,144 congregations in the city. Few dots in an area means "not collected", not "no church".''')
 rep('''<div class="seg2" id="dseg"></div>''','''<div class="fgrid" style="grid-template-columns:1fr 1fr"><div><label class="lbl" for="fd">Family</label><select id="fd"></select></div><div><label class="lbl" for="ft">Evidence</label><select id="ft"><option value="">Any</option><option value="d">Official directory</option><option value="s">Two independent records</option></select></div></div>''')
 rep('''<option value="g">Sort: denomination</option>''','''<option value="g">Sort: family</option>''')
 rep('''On each row: the congregation, its body and neighbourhood, and how it was placed on the map.''','''On each row: the church, its family and neighbourhood, and the evidence for it (an official directory, or two independent records).''')
@@ -87,4 +87,11 @@ rep('''<span class="count" id="count"></span>''','''<span class="count" id="coun
 rep('''if(c.la!=null)S.force=true;render()}''','''if(c.la!=null)S.force=true;render();$('#card').focus({preventScroll:true})}''')
 rep('''map.fitBounds(l.getBounds(),{padding:[30,30]});render()}''','''map.fitBounds(l.getBounds(),{padding:[30,30]});render();$('#card').focus({preventScroll:true})}''')
 rep('''if(b.classList.contains('x')){$('#card').hidden=true;S.sel=null;render();return}''','''if(b.classList.contains('x')){$('#card').hidden=true;S.sel=null;render();const q=$('#q');if(q)q.focus({preventScroll:true});return}''')
+# ---- language or community tags and local-script names (13 December 2026)
+rep('''const langs=c=>c.l?c.l.split('; ').map(x=>{x=x.split('-').pop();return x.charAt(0).toUpperCase()+x.slice(1)}):[];''','''''')
+rep('''D.cong.forEach(c=>{c.L=[...new Set(langs(c).map(x=>({Español:'Spanish',Chinese:'Mandarin',Creole:'Haitian Creole'}[x]||x)))]});''','''D.cong.forEach(c=>{c.L=c.lt||[]});''')
+rep('''<label class="lbl" for="fl">Language</label>''','''<label class="lbl" for="fl">Language or community</label>''')
+rep('''if(!(c.n+' '+c.a+' '+c.nt+' '+c.b+' '+c.z+' '+c.dn+' '+c.fm).toLowerCase()''','''if(!(c.n+' '+(c.nl||'')+' '+c.a+' '+c.nt+' '+c.b+' '+c.z+' '+c.dn+' '+c.fm+' '+c.L.join(' ')).toLowerCase()''')
+rep('''</div><h2>'+esc(c.n)+'</h2>'+''','''</div><h2>'+esc(c.n)+(c.nl?'<br><span lang="zh-Hant" style="font-weight:600">'+esc(c.nl)+'</span>':'')+'</h2>'+''')
+rep('''(c.L.length?'<dt>Languages</dt><dd>'+esc(c.L.join(', '))+'</dd>':'')''','''(c.L.length?'<dt>Language or community</dt><dd>'+esc(c.L.join(', '))+'<br><small>'+esc(c.lb)+'. A name shows which community a church names itself for, not the language of every service.</small></dd>':'')''')
 open('build/preview_v2_template.html','w',encoding='utf-8').write(t);print('template written',len(t))

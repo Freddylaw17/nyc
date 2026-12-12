@@ -199,3 +199,17 @@ Not checked: whether each body's list is complete (no body states its own NYC to
   religious exemption, or carrying an apartment or unit number in a residential building: the address and point are withheld
   (`address_withheld` column) and the church is counted in its ZIP only. 14 rows are withheld. 86 of 127 addresses were found; the rest
   (and rows with no street address) could not be checked. A nearest-lot match is never used to withhold, because it can be the house next door.
+
+## Step 10 (13 December 2026): Chinese church directory, and language or community tags
+- **Chinese church directory** (`church.oursweb.net`, kept by the Chinese Christian Network Development Association; `build/fetch_oursweb.py`,
+  `raw/directories/oursweb/ny.json`). 254 New York State entries read; 159 are churches inside the city with a street address (32 schools,
+  agencies and bookshops, 6 bodies outside the scope rules, and entries outside the city are left out). It is a **community-kept list**: churches
+  correct their own entries, the list states no denomination, and nothing was checked here. Family is read from the name; otherwise "Family not
+  stated". It supplies the Chinese name (`name_local`) and the languages used. Entries that match a church already shown are merged into it.
+  Representatives' names and e-mail addresses are not saved.
+- **Language or community tags** (`build/language.py`; columns `language_community`, `language_basis` in `phase3/congregations_v2.csv`).
+  A tag comes either from a directory's own language field or from a word in the church's own public name ("Iglesia", "Korean", "Eglise",
+  "華人"). The basis is stated on every card. A name tag says which community a church names itself for, not the language of every service.
+  698 of 2,530 churches carry a tag: Spanish 279, English 236 (only where a directory states it), Chinese 172, Korean 37, French or Haitian
+  Creole 32, Greek 20, and 30 smaller groups. Churches whose name gives no hint (most English-named immigrant churches) carry none, so
+  every count is a floor. Other language communities have no directory read yet: Korean and Hispanic council lists are the next candidates.

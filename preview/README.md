@@ -50,3 +50,9 @@ search ("Nazarene": 43). Not tested: the live URL, the form link's prefilled fie
   and four views are plain buttons without tab roles; the church list is one Tab stop per church (2,424) with no skip link; map dots cannot
   be reached by keyboard (the list is the keyboard route).
 - **Safari.** Not tested: the build machine has Chromium only.
+
+## 13 December 2026: Chinese churches, language or community filter
+2,530 churches shown (1,229 from directories, of which 136 from the Chinese community directory only; 1,301 by two records). The Language
+filter is now "Language or community" (tags from directory language fields and from church names, basis shown on the card); Chinese names
+are shown and searchable. Tested in headless Chromium at 1400x880 and 390x820: no script errors; filter Chinese 172, Cantonese 47,
+Spanish 279, Korean 37; search "靈糧" 4, "華人" 31; card shows the Chinese name and the basis text.
