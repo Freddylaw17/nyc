@@ -133,3 +133,30 @@ federal names import, so some candidates will have closed. An early version of t
 names containing "Jehová" and names containing "Community Church"; both were found in a 60-row read and fixed.
 
 File hashes: `osm_only_review_v0.csv` 0ee7d0e4fb0b8885…, `lots_tradition_v0.csv` 05d087b9b7a1696a…
+
+## Update, 12 December 2026: a sourced directory (`congregations_v2.csv`)
+The release is now framed as a **sourced directory with stated gaps**, not a census: no letters to church networks and no
+street audit will be done. Built by `../build/make_congregations_v2.py`.
+
+| Tier | Rows | Rule |
+|---|---|---|
+| official directory | 1,029 | The 553 rows of `congregations_v1.csv` (ids unchanged) plus `../phase2/directories_v0.csv`; 3 repeats merged |
+| two independent sources | 1,346 | No collected directory lists it, but at least two of: tax roll (Christian-named class-M1 lot), OpenStreetMap, IRS registration (name match in the ZIP), Buildings filing stating worship use |
+| one source only | 782 | Written to `unconfirmed_places_v2.csv`; counted per neighbourhood, never a point |
+
+A two-source row is a **place of worship on record**, not a confirmed active congregation. Its name comes from OpenStreetMap
+(840 rows), the matched IRS registration (299), the tax-roll owner name (203) or a Buildings filing (18); `name_source` says which.
+
+Left out of the two-source tier: 159 Catholic- or Episcopal-named lots absent from their own complete directories; lots of
+directory congregations (574); scope-rule names (18); churches a Buildings filing shows removed (9); 4 filing-only places in
+residential building classes (ETHICS rule 2).
+
+Checks
+- `two_source_handcheck_sample.csv`: 100 two-source rows (seed 20261215) read by name only. All 100 names are church names.
+  3 had a wrong family; two causes were fixed (an IRS group ruling of a similarly named body overriding a plain "Baptist"
+  name; "Tabernacle" outranking "Baptist"). The fixed rules were not re-tested on a fresh sample. **Not done:** no row was
+  checked against the church's own website, so the share that has closed or moved is unknown.
+- Held-out tests: see `../phase5/README.md`.
+- Known weak spots: one merge ("First Bangla Baptist Church" into "Bangla Bible Church", same body, within 100 m) may join two
+  congregations; family from an IRS group ruling can attach to the wrong similarly named organisation.
+- Rule changes in `../build/tradition.py`: "Methodist Episcopal" now reads as Methodist (was Episcopal); "Reformed Episcopal" added.

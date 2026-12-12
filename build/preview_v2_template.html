@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>New York churches and New York data: preview | Church Maps</title>
+<style>/*LEAFLET_CSS*/</style>
+<style>
+:root{--ink:#17192a;--muted:#5d6278;--line:#d9dce6;--bg:#eef0f4;--panel:#fff;--accent:#3b2a8c;--water:#c9d6e6;--warn:#7a4d00;--warnbg:#fff3d1;
+--shadow:0 6px 24px rgba(23,25,42,.14);--fs-1:12px;--fs-2:14px;--fs-3:16px;--fs-4:26px;
+--f-display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;--f-body:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+--cC:#b23a3a;--cE:#7d3c98;--cP:#0f7c86}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{font-family:var(--f-body);font-size:var(--fs-2);color:var(--ink);background:var(--bg);line-height:1.4}
+button,select,input{font:inherit;color:inherit}
+[hidden]{display:none!important}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.shell{display:flex;flex-direction:column;height:100%}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px 16px;flex-wrap:wrap;padding:10px 18px;background:var(--panel);border-bottom:1px solid var(--line);z-index:900;position:relative}
+.title{font-family:var(--f-display);font-weight:800;font-size:var(--fs-4);line-height:1.05;letter-spacing:-.02em;margin:0}
+.title em{font-style:normal;color:var(--accent)}
+.title .pv{font:600 11px var(--f-body);letter-spacing:.06em;text-transform:uppercase;background:var(--ink);color:#fff;border-radius:5px;padding:3px 7px;vertical-align:middle;margin-left:8px}
+.byline{font-size:var(--fs-1);color:var(--muted);margin-top:3px}.byline a{color:var(--muted)}
+.uxhdr{display:flex;gap:10px;align-items:center}
+.views{display:flex;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:4px;gap:2px}
+.views button{border:0;background:transparent;padding:8px 14px;border-radius:9px;cursor:pointer;font-weight:600;color:var(--muted);white-space:nowrap}
+.views button[aria-pressed=true]{background:var(--accent);color:#fff}
+.uxcopy{border:1.5px solid var(--accent);color:var(--accent);background:var(--panel);border-radius:10px;padding:8px 12px;font-weight:600;cursor:pointer;white-space:nowrap}
+.notice{background:var(--warnbg);color:#402a00;border-bottom:1px solid #ecd28a;padding:7px 18px;font-size:13px}
+.notice b{color:var(--warn)}
+.app{display:grid;grid-template-columns:var(--sidew,350px) 1fr;flex:1;min-height:0}
+.app.noside{grid-template-columns:0 1fr}.app.noside .side{display:none}
+.side{background:var(--panel);border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0;min-width:0}
+.uxtabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:8px 18px;border-bottom:1px solid var(--line)}
+.uxtab{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:8px 6px;min-height:40px;font-weight:600;color:var(--muted);cursor:pointer}
+.uxtab[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+.pane{display:flex;flex-direction:column;min-height:0;flex:1}
+.pad{padding:14px 18px}
+.pane h2{font:700 15px var(--f-body);margin:0 0 12px}
+.seg2{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.seg2 button{border:0;border-left:1px solid var(--line);background:var(--panel);padding:8px 4px;cursor:pointer;font-weight:600;font-size:var(--fs-1);line-height:1.25}
+.seg2 button:first-child{border-left:0}.seg2 button small{display:block;font-weight:500;color:var(--muted)}
+.seg2 button[aria-pressed=true]{background:var(--ink);color:#fff}.seg2 button[aria-pressed=true] small{color:#cfd2e2}
+.fgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.lbl{display:block;margin-bottom:3px;font-size:var(--fs-1);font-weight:600;color:var(--muted)}
+select{width:100%;border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:7px 8px}
+.fld{margin-bottom:12px}
+.chk{display:flex;gap:8px;align-items:flex-start;margin:8px 0;cursor:pointer}
+.hint{font-size:var(--fs-1);color:var(--muted);margin-top:4px}
+.findbox{padding:10px 18px;border-top:1px solid var(--line)}
+.search{width:100%;border:2px solid var(--line);background:var(--bg);border-radius:12px;padding:10px 12px 10px 38px;font-size:var(--fs-3);
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' fill='none' stroke='%235d6278' stroke-width='2'%3E%3Ccircle cx='8' cy='8' r='5.5'/%3E%3Cpath d='M12.5 12.5 17 17'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:12px 50%}
+.listhead{padding:4px 18px 8px;display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}
+.count{font-weight:700;font-size:15px;flex:1 0 100%}
+.xbtn{font-size:var(--fs-1);font-weight:600;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--panel);cursor:pointer}
+.xbtn:hover,.uxtab:hover,.pill:hover{border-color:var(--ink)}
+.listhead select{width:auto;flex:1;min-width:120px}
+.listkey{font-size:var(--fs-1);color:var(--muted);flex:1 0 100%}
+.list{overflow:auto;flex:1;min-height:120px;border-top:1px solid var(--line)}
+.rowb{display:grid;grid-template-columns:14px 1fr auto;gap:10px;align-items:start;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:var(--panel);padding:12px 18px;cursor:pointer}
+.rowb:hover,.rowb.sel{background:var(--bg)}
+.rowb .dt{width:9px;height:9px;border-radius:50%;margin-top:6px}
+.rowb b{font-size:15px;font-weight:600;display:block}.rowb span{color:var(--muted);font-size:13px}
+.rowb .r{font-size:11.5px;color:var(--muted);text-align:right;white-space:nowrap}
+.more{display:block;margin:10px auto;}
+.main{position:relative;min-width:0;min-height:0;background:var(--water)}
+#map{position:absolute;inset:0;background:var(--water);font-family:var(--f-body)}
+.blabel{font:700 13px var(--f-body);color:var(--ink);text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff,0 0 2px #fff;white-space:nowrap;background:none;border:0;box-shadow:none}
+.blabel:before{display:none}
+.zoomhint{position:absolute;top:14px;left:50%;transform:translateX(-50%);z-index:600;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px 4px 4px 16px;box-shadow:var(--shadow);font-weight:600;display:flex;gap:10px;align-items:center;white-space:nowrap}
+.zoomhint button{background:var(--accent);color:#fff;border:0;border-radius:999px;padding:8px 12px;font-weight:600;cursor:pointer}
+.sidetog{position:absolute;left:0;top:50%;transform:translateY(-50%);z-index:650;background:var(--panel);border:1px solid var(--line);border-left:0;border-radius:0 10px 10px 0;padding:14px 5px;font-weight:600;font-size:var(--fs-1);cursor:pointer;box-shadow:var(--shadow);writing-mode:vertical-rl}
+.wlegend{position:absolute;left:14px;bottom:60px;z-index:500;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px;box-shadow:var(--shadow);width:min(320px,calc(100% - 28px));font-size:13px}
+.wlegend h3{font:600 14px var(--f-body);margin:0;display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.wlegend h3 button{border:1.5px solid var(--accent);color:var(--accent);background:var(--panel);border-radius:999px;padding:2px 10px;font-size:12px;font-weight:600;cursor:pointer}
+.wlegend .sub{color:var(--muted);font-size:12px;margin-bottom:8px}
+.ramp{display:flex;height:24px;border:1px solid var(--line);border-radius:3px;overflow:hidden;margin:8px 0 4px}
+.ramp button{flex:1;border:0;padding:0;cursor:pointer}.ramp button.off{opacity:.25}
+.ends{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}.ends b{color:var(--ink)}
+.keys{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:6px;font-size:12px;color:var(--muted)}
+.keys i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:-1px;border:1px solid rgba(0,0,0,.15)}.keys i.sq{border-radius:2px}
+.mapbtns{position:absolute;left:14px;bottom:14px;z-index:500;display:flex;gap:8px;flex-wrap:wrap}
+.pill{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-weight:600;cursor:pointer;box-shadow:var(--shadow)}
+.card{position:absolute;top:12px;right:12px;bottom:12px;width:min(400px,calc(100% - 24px));z-index:700;background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);overflow:auto;padding:18px 20px}
+.card .x{position:sticky;top:0;float:right;border:1px solid var(--line);background:var(--panel);border-radius:999px;width:34px;height:34px;cursor:pointer;font-size:18px;line-height:1}
+.card .tag{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:6px}
+.card .tag i{width:9px;height:9px;border-radius:50%}
+.card h2{font:800 22px/1.15 var(--f-display);margin:6px 0 10px;letter-spacing:-.01em}
+.card dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0 0 14px}.card dt{color:var(--muted)}.card dd{margin:0;font-variant-numeric:tabular-nums}
+.card h3{font:700 13px var(--f-body);margin:16px 0 6px;padding-top:12px;border-top:1px solid var(--line)}
+.card .acts{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.card .acts a,.card .acts button{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:7px 10px;font-weight:600;font-size:13px;text-decoration:none;color:var(--ink);cursor:pointer}
+.card .acts a.p{background:var(--accent);border-color:var(--accent);color:#fff}
+.card ul{list-style:none;margin:0;padding:0}.card li button{border:0;background:none;padding:5px 0;text-align:left;cursor:pointer;color:var(--accent);font-weight:600}
+.card li small{color:var(--muted);font-weight:400}
+.ednote{background:var(--warnbg);border-radius:8px;padding:8px 10px;font-size:12.5px;color:#402a00;margin-top:12px}
+.view{flex:1;overflow:auto;background:var(--panel)}
+.view-in{max-width:1000px;margin:0 auto;padding:24px 22px 60px}
+.view h2{font:800 24px var(--f-display);margin:0 0 6px;letter-spacing:-.01em}
+.view h3{font:700 16px var(--f-body);margin:28px 0 8px}
+.view p,.view li{max-width:72ch}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:16px 0}
+.tile{border:1px solid var(--line);border-radius:12px;padding:14px}.tile b{font:800 28px var(--f-display);display:block}.tile span{color:var(--muted);font-size:13px}
+.bars{display:grid;grid-template-columns:minmax(120px,auto) 1fr auto;gap:6px 10px;align-items:center;max-width:680px}
+.bars .bar{height:14px;background:var(--bg);border-radius:3px;overflow:hidden;display:flex}.bars .bar i{display:block;height:100%}
+.bars .v{font-variant-numeric:tabular-nums;font-size:13px;color:var(--muted)}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{position:sticky;top:0;background:var(--panel);font-size:12px;color:var(--muted);cursor:pointer;white-space:nowrap}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+#tbl tbody tr{cursor:pointer}#tbl tbody tr:hover{background:var(--bg)}
+.tbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 0}
+.tscroll{overflow:auto;border:1px solid var(--line);border-radius:10px;max-height:calc(100vh - 230px)}
+.leaflet-container{background:var(--water);font-family:var(--f-body)}
+.leaflet-bar a{color:var(--ink)}
+@media (max-width:860px){
+ html,body{height:auto}.shell{height:auto}
+ :root{--fs-4:18px}
+ .topbar{padding:8px 12px}.uxhdr{width:100%}.views{flex:1}.views button{flex:1;padding:8px 4px;font-size:13px}.views .lg{display:none}
+ .app,.app.noside{display:flex;flex-direction:column}.main{height:58vh;order:1}.side{order:2;border-right:0;display:flex!important}
+ .sidetog{display:none}.wlegend{bottom:86px;left:8px}.mapbtns{left:8px;bottom:40px}.leaflet-control-attribution{font-size:9px}.zoomhint{top:8px;font-size:13px}.list{max-height:60vh}
+ .card{inset:auto 0 0 0;width:auto;max-height:80%;border-radius:16px 16px 0 0}.fgrid{grid-template-columns:repeat(2,1fr)}
+ .notice{padding:7px 12px}
+}
+</style>
+</head>
+<body>
+<div class="shell" id="shell">
+<header class="topbar">
+  <div class="brand"><h1 class="title">New York Churches and <em>New York Data</em><span class="pv">Preview</span></h1>
+  <div class="byline">Made by <a href="https://linktr.ee/freddylaw" target="_blank" rel="noopener">Freddy Law</a> · a sourced directory with stated gaps · 12 December 2026</div></div>
+  <div class="uxhdr">
+    <nav class="views" aria-label="View">
+      <button data-v="map" aria-pressed="true">Map</button><button data-v="find" aria-pressed="false">Findings</button>
+      <button data-v="table" aria-pressed="false">Compare<span class="lg"> table</span></button><button data-v="about" aria-pressed="false">Method<span class="lg"> and sources</span></button>
+    </nav>
+    <button type="button" class="uxcopy" id="uxcopy">Copy link</button>
+  </div>
+</header>
+<div class="notice" role="note"><b>A sourced directory, not a census.</b> <span id="ntot"></span> churches are shown: <span id="nd"></span> from official denominational directories and <span id="ns"></span> confirmed by two independent public records. The 2020 U.S. Religion Census counted at least 3,144 congregations in the city. Few dots in an area means "not collected", not "no church".</div>
+
+<div class="app" id="app">
+  <aside class="side" id="side">
+    <div class="uxtabs" role="group" aria-label="Side panel"><button class="uxtab" data-p="c" aria-pressed="true">Churches</button><button class="uxtab" data-p="w" aria-pressed="false">Areas</button><button class="uxtab" data-p="x" aria-pressed="false">Layers</button></div>
+
+    <div class="pane" id="pane-c">
+      <div class="pad">
+        <h2 id="abouthead"></h2>
+        <div class="fgrid" style="grid-template-columns:1fr 1fr"><div><label class="lbl" for="fd">Family</label><select id="fd"></select></div><div><label class="lbl" for="ft">Evidence</label><select id="ft"><option value="">Any</option><option value="d">Official directory</option><option value="s">Two independent records</option></select></div></div>
+        <div class="fgrid">
+          <div><label class="lbl" for="fb">Borough</label><select id="fb"></select></div>
+          <div><label class="lbl" for="fl">Language</label><select id="fl"></select></div>
+          <div><label class="lbl" for="fp">Placed</label><select id="fp"><option value="">Any</option><option value="building">On church lot</option><option value="address">At address</option><option value="zip">ZIP only</option></select></div>
+        </div>
+      </div>
+      <div class="findbox"><input class="search" id="q" type="search" autocomplete="off" placeholder="Church or place" aria-label="Find a church"></div>
+      <div class="listhead"><span class="count" id="count"></span>
+        <button class="xbtn" id="xcopy" title="Copy the churches in this list to paste into a spreadsheet">Copy list</button><button class="xbtn" id="xcsv" title="Download the churches in this list as a CSV file">CSV</button>
+        <select id="sort" aria-label="Sort list"><option value="n">Sort: name</option><option value="b">Sort: borough</option><option value="nt">Sort: neighbourhood</option><option value="g">Sort: family</option></select>
+        <span class="listkey">On each row: the church, its family and neighbourhood, and the evidence for it (an official directory, or two independent records). There is no ranking: American churches do not file public accounts.</span></div>
+      <div class="list" id="list" role="list"></div>
+    </div>
+
+    <div class="pane" id="pane-w" hidden><div class="pad" style="overflow:auto">
+      <h2>New York data: colour the neighbourhoods</h2>
+      <div class="fld"><label class="lbl" for="wm">Colour the 197 residential neighbourhoods by</label><select id="wm"></select><div class="hint" id="wmnote"></div></div>
+      <div class="fld"><label class="lbl" for="wsch">Colour scale</label><select id="wsch"><option value="cb">Colour-blind friendly: dark red (highest) to pale yellow</option><option value="mono">One colour, light to dark</option></select></div>
+      <div class="fld"><label class="lbl" for="wunit">Show figures for</label><select id="wunit"><option value="nta">262 neighbourhoods (NTAs)</option><option value="bor">5 boroughs (residents-weighted)</option></select></div>
+      <div class="fld"><label class="lbl" for="wpts">Church points</label><select id="wpts"><option value="auto">Automatic: shown when zoomed in</option><option value="all">Always show</option><option value="none">Hide church points</option></select></div>
+      <div class="fld"><label class="lbl" for="wdot">Church dot style</label><select id="wdot"><option value="auto">Automatic: small dark dots when areas are coloured</option><option value="colour">Coloured by denomination</option><option value="dark">Small dark dots</option></select></div>
+      <div class="hint">Point at a neighbourhood to see its name. Tap it for its numbers. The Church Presence Gap Index used for London is not built for New York: with an incomplete list it would measure gaps in the data, not gaps in church presence. <a href="#" data-go="about">How the data is built</a></div>
+    </div></div>
+
+    <div class="pane" id="pane-x" hidden><div class="pad" style="overflow:auto">
+      <h2>Map layers</h2>
+      <div class="fld"><label class="lbl" for="xbase">Base map</label><select id="xbase"><option value="plain">Plain</option><option value="sat">Satellite photo</option></select><div class="hint">Satellite: Esri World Imagery (Maxar, Earthstar Geographics). Neighbourhood colours turn half see-through.</div></div>
+      <label class="chk"><input type="checkbox" id="xbor" checked> Borough outlines</label>
+      <label class="chk"><input type="checkbox" id="xlab" checked> Borough names</label>
+      <label class="chk"><input type="checkbox" id="xnp"> Fade parks, airports and cemeteries</label>
+      <div class="hint">Transport, housing and school layers shown on the London map are not collected for New York yet.</div>
+    </div></div>
+  </aside>
+
+  <main class="main" id="mainmap">
+    <div id="map" aria-label="Map of New York City neighbourhoods and churches"></div>
+    <div class="zoomhint" id="zoomhint" hidden>Zoom in to see church points <button id="shownow">Show them now</button></div>
+    <button type="button" class="sidetog" id="sidetog" aria-expanded="true">◀ Hide panel</button>
+    <div class="wlegend" id="wlegend"></div>
+    <div class="mapbtns"><button class="pill" id="blegend">Hide legend ▾</button><button class="pill" id="bpts"></button></div>
+    <div class="card" id="card" hidden></div>
+  </main>
+</div>
+
+<section class="view" id="view-find" hidden><div class="view-in" id="findIn"></div></section>
+<section class="view" id="view-table" hidden><div class="view-in" style="max-width:1200px"><div class="tbar"><b id="tcount"></b><button class="xbtn" id="tcsv">CSV</button><span class="hint" style="margin:0">Search and filters from the map apply here too. Tap a column heading to sort, or a row to open the church.</span></div><div class="tscroll"><table id="tbl"></table></div></div></section>
+<section class="view" id="view-about" hidden><div class="view-in" id="aboutIn"></div></section>
+</div>
+
+<script>/*LEAFLET_JS*/</script>
+<script>
+const D=/*DATA*/;
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const DEN=Object.fromEntries(D.fam.map(f=>[f[0],[f[1],f[2]]]));
+const BORO=['Manhattan','Bronx','Brooklyn','Queens','Staten Island'];
+const RAMPS={cb:['#ffffcc','#ffeda0','#fed976','#feb24c','#fd8d3c','#fc4e2a','#bd0026','#800026'],mono:['#f2f0f7','#dadaeb','#bcbddc','#9e9ac8','#807dba','#6a51a3','#54278f','#3f007d']};
+const MEAS={none:['No colour (plain map)'],
+ fb:['Born outside the United States','%','ACS 2020–2024'],pov:['Below the poverty line','%','ACS 2020–2024'],lep:['Speak English less than "very well"','%','ACS 2020–2024'],
+ svi:['Social Vulnerability Index (0–1)','','CDC/ATSDR 2022; mean of tract ranks, 1 is most vulnerable'],inc:['Mean household income','$','ACS 2020–2024; a mean, pulled up by very high incomes'],
+ sp:['Spanish spoken at home','%','ACS 2020–2024'],zh:['Chinese spoken at home','%','ACS 2020–2024; Mandarin and Cantonese together'],ru:['Russian, Polish or other Slavic at home','%','ACS 2020–2024'],
+ ko:['Korean spoken at home','%','ACS 2020–2024'],ht:['French or Haitian Creole at home','%','ACS 2020–2024'],ar:['Arabic spoken at home','%','ACS 2020–2024'],
+ lots:['Church buildings per 10,000 residents','','Tax lots classed as house of worship with a Christian-style owner name. Buildings, not congregations.'],
+ pop:['Residents (2020 census)','','Census 2020']};
+const S={view:'map',tier:'',den:'',bor:'',lang:'',prec:'',q:'',sort:'n',m:'fb',sch:'cb',unit:'nta',pts:'auto',dot:'auto',force:false,cls:null,sel:null,limit:60};
+const fmt=(k,v)=>v==null?'no figure':k=='svi'?v.toFixed(2):k=='inc'?'$'+Math.round(v).toLocaleString():k=='pop'?Math.round(v).toLocaleString():k=='lots'?v.toFixed(1):v.toFixed(1)+'%';
+const NT=D.nta.features.map(f=>f.properties);const ntaByName=Object.fromEntries(NT.map(n=>[n.n,n]));
+const langs=c=>c.l?c.l.split('; ').map(x=>{x=x.split('-').pop();return x.charAt(0).toUpperCase()+x.slice(1)}):[];
+D.cong.forEach(c=>{c.L=[...new Set(langs(c).map(x=>({Español:'Spanish',Chinese:'Mandarin',Creole:'Haitian Creole'}[x]||x)))]});
+$('#ntot').textContent=D.cong.length.toLocaleString();$('#nd').textContent=D.cong.filter(c=>c.ti=='d').length.toLocaleString();$('#ns').textContent=D.cong.filter(c=>c.ti=='s').length.toLocaleString();
+
+/* ---------- borough figures (residents-weighted mean of neighbourhood values) */
+const BV={};BORO.forEach(b=>{BV[b]={};Object.keys(MEAS).forEach(k=>{if(k=='none')return;let s=0,w=0;NT.forEach(n=>{if(n.b!=b||!n.res)return;const a=n.m[k],p=n.m.pop[0];if(a&&a[0]!=null&&a[2]&&p){if(k=='pop'){s+=a[0];w=1}else{s+=a[0]*p;w+=p}}});BV[b][k]=w?s/w:null})});
+
+/* ---------- map */
+const NYC=[[40.49,-74.27],[40.92,-73.69]];
+const map=L.map('map',{zoomControl:false,minZoom:9,maxZoom:18,zoomSnap:.25,attributionControl:true,maxBounds:[[40.2,-74.7],[41.2,-73.3]]});
+L.control.zoom({position:'bottomright'}).addTo(map);map.attributionControl.setPrefix('');
+map.attributionControl.addAttribution('Boundaries: NYC Dept of City Planning · Data: U.S. Census Bureau, CDC/ATSDR, church directories, NYC Finance and Buildings, IRS, © OpenStreetMap contributors (ODbL)');
+['psat','pnta','pbor','ppts'].forEach((p,i)=>{map.createPane(p).style.zIndex=300+i*20});map.getPane('pbor').style.pointerEvents='none';
+const sat=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{pane:'psat',maxZoom:19,attribution:'Imagery © Esri, Maxar, Earthstar Geographics'});
+let breaks=[],vals=[];
+function cols(){const r=RAMPS[S.sch];return S.unit=='bor'?[r[0],r[2],r[4],r[6],r[7]].slice(0,breaks.length+1):r}
+function valOf(n){if(S.m=='none')return null;if(S.unit=='bor')return BV[n.b][S.m];const a=n.m[S.m];return a&&a[2]&&a[0]!=null?a[0]:null}
+function classOf(v){let c=0;for(const b of breaks)if(v>=b)c++;return c}
+function ntaStyle(f){const n=f.properties,satOn=$('#xbase').value=='sat';let fill='#f4f2ec',op=satOn?.45:1;
+  if(!n.res){fill='#d4d7de';if($('#xnp').checked)op=.35}
+  else if(S.m!='none'){const v=valOf(n);if(v==null)fill='#f4f2ec';else{const c=classOf(v);fill=cols()[c];if(S.cls!=null&&S.cls!=c)op=.15}}
+  return {pane:'pnta',fillColor:fill,fillOpacity:op,color:'#fff',weight:.7,opacity:.9}}
+const ntaLayer=L.geoJSON(D.nta,{style:ntaStyle,onEachFeature:(f,l)=>{l.bindTooltip(()=>{const n=f.properties,v=valOf(n);return '<b>'+esc(n.n)+'</b>'+(S.m!='none'&&n.res?'<br>'+esc(MEAS[S.m][0])+': '+(v==null?'too uncertain to show':fmt(S.m,v)):'')},{sticky:true,direction:'top',opacity:.95});
+  l.on('click',()=>openNta(f.properties,l));l.on('mouseover',()=>l.setStyle({color:'#17192a',weight:2}));l.on('mouseout',()=>ntaLayer.resetStyle(l));f.properties._l=l}}).addTo(map);
+const borLayer=L.geoJSON({type:'FeatureCollection',features:D.boro},{pane:'pbor',style:{fill:false,color:'#17192a',weight:1.6,opacity:.85},interactive:false}).addTo(map);
+const labLayer=L.layerGroup().addTo(map);
+borLayer.eachLayer(l=>{const n=l.feature.properties.n,c={Manhattan:[40.783,-73.966],Bronx:[40.85,-73.866],Brooklyn:[40.645,-73.95],Queens:[40.71,-73.80],'Staten Island':[40.58,-74.15]}[n]||l.getBounds().getCenter();
+  L.marker(c,{pane:'pbor',interactive:false,icon:L.divIcon({className:'blabel',html:esc(n),iconSize:[0,0]})}).addTo(labLayer)});
+const ptLayer=L.layerGroup();
+D.cong.forEach(c=>{if(c.la==null)return;c.mk=L.circleMarker([c.la,c.lo],{pane:'ppts'});c.mk.bindTooltip(esc(c.n),{direction:'top',offset:[0,-4]});c.mk.on('click',e=>{L.DomEvent.stopPropagation(e);openCong(c)})});
+const SMALL=matchMedia('(max-width:860px)').matches;
+function fit(){map.fitBounds(NYC,{paddingTopLeft:[SMALL?8:230,8],paddingBottomRight:[8,SMALL?40:8]})}fit();
+
+/* ---------- filters */
+function pass(c){if(S.den&&c.g!=S.den)return false;if(S.tier&&c.ti!=S.tier)return false;if(S.bor&&c.b!=S.bor)return false;if(S.prec&&c.p!=S.prec)return false;if(S.lang&&!c.L.includes(S.lang))return false;
+  if(S.q){const q=S.q.toLowerCase();if(!(c.n+' '+c.a+' '+c.nt+' '+c.b+' '+c.z+' '+c.dn+' '+c.fm).toLowerCase().includes(q))return false}return true}
+let F=[];
+function sorted(){const k=S.sort;return F.slice().sort((a,b)=>(k=='g'?a.fm.localeCompare(b.fm):String(a[k]).localeCompare(String(b[k])))||a.n.localeCompare(b.n))}
+function ptsVisible(){return S.pts=='none'?false:S.pts=='all'||S.force||S.m=='none'||map.getZoom()>=12}
+function drawPts(){ptLayer.clearLayers();const vis=ptsVisible();const dark=S.dot=='dark'||(S.dot=='auto'&&S.m!='none');const z=map.getZoom();
+  if(vis){F.forEach(c=>{if(!c.mk)return;const sel=S.sel==c.id;c.mk.setStyle({radius:sel?8:dark?(z>=13?4.5:3):(z>=13?6:4.5),fillColor:dark?'#17192a':DEN[c.g][1],fillOpacity:1,color:sel?'#17192a':'#fff',weight:sel?3:1});ptLayer.addLayer(c.mk)});if(!map.hasLayer(ptLayer))map.addLayer(ptLayer)}
+  else if(map.hasLayer(ptLayer))map.removeLayer(ptLayer);
+  $('#zoomhint').hidden=vis||S.pts=='none';$('#bpts').textContent=S.pts=='none'?'Show churches':'Hide churches'}
+function render(){F=D.cong.filter(pass);const any=S.den||S.tier||S.bor||S.lang||S.prec||S.q;
+  $('#count').textContent=(any?F.length.toLocaleString()+' of '+D.cong.length.toLocaleString():'All '+D.cong.length.toLocaleString())+' churches shown';
+  const L2=$('#list');L2.innerHTML='';const rows=sorted();
+  rows.slice(0,S.limit).forEach(c=>{const b=document.createElement('button');b.className='rowb'+(S.sel==c.id?' sel':'');b.setAttribute('role','listitem');
+    b.innerHTML='<i class="dt" style="background:'+DEN[c.g][1]+'"></i><span><b>'+esc(c.n)+'</b><span>'+esc(c.fm)+' · '+esc(c.nt||('ZIP '+c.z))+', '+esc(c.b)+'</span></span><span class="r">'+(c.ti=='d'?'directory':'two records')+'</span>';
+    b.onclick=()=>openCong(c,true);L2.appendChild(b)});
+  if(rows.length>S.limit){const m=document.createElement('button');m.className='xbtn more';m.textContent='Show '+Math.min(60,rows.length-S.limit)+' more';m.onclick=()=>{S.limit+=60;render()};L2.appendChild(m)}
+  if(!rows.length)L2.innerHTML='<p class="pad hint">No church shown here matches. It may simply not be collected yet.</p>';
+  drawPts();if(S.view=='table')drawTable();hash()}
+
+/* ---------- area colours + legend */
+function recolour(){vals=[];if(S.m!='none'){if(S.unit=='bor')vals=BORO.map(b=>BV[b][S.m]).filter(v=>v!=null);else NT.forEach(n=>{if(n.res){const v=valOf(n);if(v!=null)vals.push(v)}});vals.sort((a,b)=>a-b)}
+  const k=S.unit=='bor'?Math.min(5,vals.length):8;breaks=[];for(let i=1;i<k;i++)breaks.push(vals[Math.floor(i*vals.length/k)]);
+  breaks=breaks.filter((b,i,a)=>a.indexOf(b)==i);
+  ntaLayer.setStyle(ntaStyle);legend();drawPts();
+  $('#wmnote').textContent=S.m=='none'?'':MEAS[S.m][2]+(S.m!='svi'&&S.m!='lots'&&S.m!='pop'?'. Survey estimates: tap an area for the margin of error.':'')}
+function legend(){const el=$('#wlegend');const dark=S.dot=='dark'||(S.dot=='auto'&&S.m!='none');
+  const keys='<div class="keys">'+(dark?'<span><i style="background:#17192a"></i>church shown</span>':Object.keys(DEN).map(k=>'<span><i style="background:'+DEN[k][1]+'"></i>'+DEN[k][0]+'</span>').join(''))+'<span><i class="sq" style="background:#d4d7de"></i>park, airport, cemetery</span>'+(S.m!='none'?'<span><i class="sq" style="background:#f4f2ec"></i>too uncertain to show</span>':'')+'</div>';
+  if(S.m=='none'){el.innerHTML='<h3><span>Churches shown, by family</span><button data-go="w">Change</button></h3><div class="sub">No area colours</div>'+keys;return}
+  const n=breaks.length+1,cl=cols();
+  el.innerHTML='<h3><span>'+esc(MEAS[S.m][0])+'</span><button data-go="w">Change</button></h3><div class="sub">Area colours</div>'+
+   '<div class="seg2"><button data-u="nta" aria-pressed="'+(S.unit=='nta')+'">197 neighbourhoods</button><button data-u="bor" aria-pressed="'+(S.unit=='bor')+'">5 boroughs</button></div>'+
+   '<div style="margin-top:8px">Darker areas have a <b>higher</b> figure.</div><div class="ramp">'+cl.map((c,i)=>'<button style="background:'+c+'" class="'+(S.cls!=null&&S.cls!=i?'off':'')+'" data-c="'+i+'" aria-label="Highlight group '+(i+1)+' of '+n+'"></button>').join('')+'</div>'+
+   '<div class="ends"><span><b>Lowest</b> · under '+fmt(S.m,breaks[0]??vals[0])+'</span><span>'+fmt(S.m,breaks[breaks.length-1]??vals[vals.length-1])+' or more · <b>Highest</b></span></div>'+
+   '<div class="hint">Click a colour to highlight areas. '+(S.unit=='nta'?'Eight equal groups of neighbourhoods.':'Borough figures are residents-weighted means.')+'</div>'+keys}
+
+/* ---------- cards */
+function near(c){if(c.la==null)return[];return D.cong.filter(o=>o!==c&&o.la!=null).map(o=>[Math.hypot((o.la-c.la)*111320,(o.lo-c.lo)*84400),o]).sort((a,b)=>a[0]-b[0]).slice(0,5)}
+function ntaRows(n){return ['fb','pov','lep','svi','inc'].map(k=>{const a=n.m[k];if(!a||a[0]==null)return'';return '<dt>'+esc(MEAS[k][0])+'</dt><dd>'+fmt(k,a[0])+(a[1]!=null?' ± '+(k=='inc'?'$'+Math.round(a[1]).toLocaleString():a[1].toFixed(1)):'')+(a[2]?'':' (too uncertain)')+'</dd>'}).join('')}
+function openCong(c,fly){S.sel=c.id;const n=ntaByName[c.nt];const nr=near(c);
+  $('#card').innerHTML='<button class="x" aria-label="Close">×</button><div class="tag"><i style="background:'+DEN[c.g][1]+'"></i>'+esc(c.fm)+'</div><h2>'+esc(c.n)+'</h2>'+
+  '<div class="acts">'+(c.w?'<a class="p" href="'+esc(c.w)+'" target="_blank" rel="noopener">Website</a>':'')+(c.u?'<a href="'+esc(c.u)+'" target="_blank" rel="noopener">Directory page</a>':'')+(c.la!=null?'<a href="https://www.google.com/maps/dir/?api=1&destination='+c.la+','+c.lo+'" target="_blank" rel="noopener">Directions</a>':'')+'</div>'+
+  '<dl><dt>Body</dt><dd>'+esc(c.dn||'not on any directory collected so far')+(c.al?'; also listed by '+esc(c.al):'')+'</dd><dt>Tradition</dt><dd>'+esc(c.t)+(c.tb=='directory'?'':' (from the '+(c.tb=='name'?'name only':esc(c.tb))+')')+'</dd><dt>Address</dt><dd>'+esc(c.a||'not given in the records')+'</dd><dt>Area</dt><dd>'+esc(c.nt||'not placed')+', '+esc(c.b)+'</dd>'+(c.L.length?'<dt>Languages</dt><dd>'+esc(c.L.join(', '))+'</dd>':'')+
+  '<dt>Placed</dt><dd>'+({building:'on the church\'s own tax lot',address:'at the directory address or a neighbouring religious lot',zip:'by ZIP code only; no map point yet'}[c.p])+'</dd><dt>Evidence</dt><dd>'+(c.ti=='d'?'on the body\'s own public list; not checked on the street':'no directory collected so far lists it. Shown because independent records agree: '+esc(c.ev)+'. Name as written in '+esc(c.ns)+'. It may be a second building, or a congregation that has moved or closed')+'</dd></dl>'+
+  '<div class="acts"><a href="https://github.com/Freddylaw17/nyc/issues/new?title='+encodeURIComponent('Correction: '+c.id+' '+c.n)+'" target="_blank" rel="noopener">Report a correction</a></div>'+
+  (n?'<h3>Its neighbourhood: '+esc(n.n)+'</h3><dl>'+ntaRows(n)+'</dl>':'')+
+  (nr.length?'<h3>Nearest churches shown</h3><ul>'+nr.map(([d,o])=>'<li><button data-c="'+o.id+'">'+esc(o.n)+' <small>'+esc(o.fm)+' · '+(d<1000?Math.round(d/10)*10+' m':(d/1000).toFixed(1)+' km')+'</small></button></li>').join('')+'</ul>':'')+
+  '<div class="ednote">Attendance, founding year and finances are not shown: no public source gives them for New York churches, and this map does not estimate them.</div>';
+  $('#card').hidden=false;if(S.view!='map')setView('map');if(fly&&c.la!=null)map.flyTo([c.la,c.lo],Math.max(map.getZoom(),15),{duration:.6});if(c.la!=null)S.force=true;render()}
+function openNta(n,l){S.sel=null;const here=D.cong.filter(c=>c.nt==n.n);
+  $('#card').innerHTML='<button class="x" aria-label="Close">×</button><div class="tag">Neighbourhood · '+esc(n.b)+'</div><h2>'+esc(n.n)+'</h2>'+
+  (n.res?'<dl><dt>Residents, 2020</dt><dd>'+fmt('pop',n.m.pop[0])+'</dd>'+ntaRows(n)+'<dt>Church buildings per 10,000</dt><dd>'+fmt('lots',n.m.lots[0])+'</dd></dl>'+
+   '<div class="acts"><button id="zoomnta">Zoom to this neighbourhood</button></div>'+
+   '<h3>Shown here: '+here.length+' ('+here.filter(o=>o.ti=='d').length+' from official directories, '+here.filter(o=>o.ti=='s').length+' by two records)</h3>'+(n.u?'<p class="hint">'+n.u+' more place'+(n.u>1?'s':'')+' of worship appear'+(n.u>1?'':'s')+' in one record only and '+(n.u>1?'are':'is')+' not shown as '+(n.u>1?'points':'a point')+'.</p>':'')+(here.length?'<ul>'+here.map(o=>'<li><button data-c="'+o.id+'">'+esc(o.n)+' <small>'+esc(o.fm)+'</small></button></li>').join('')+'</ul>':'<p class="hint">Nothing collected here yet. That does not mean there is no church.</p>')+
+   '<div class="ednote">Percentages are survey estimates with a 90% margin of error (±). "Church buildings" are tax lots, not congregations.</div>':'<p>Not a residential area: a park, airport or cemetery.</p>');
+  $('#card').hidden=false;const z=$('#zoomnta');if(z)z.onclick=()=>map.fitBounds(l.getBounds(),{padding:[30,30]});render()}
+$('#card').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.classList.contains('x')){$('#card').hidden=true;S.sel=null;render();return}
+  if(b.dataset.c){const c=D.cong.find(o=>o.id==b.dataset.c);if(c)openCong(c,true)}});
+
+/* ---------- table */
+let tsort=['n',1];
+function drawTable(){const cols=[['n','Church'],['g','Family'],['t','Tradition'],['b','Borough'],['nt','Neighbourhood'],['a','Address'],['ti','Evidence'],['p','Placed']];
+  const v=(c,k)=>k=='g'?c.fm:k=='ti'?(c.ti=='d'?'official directory':'two records: '+c.ev):c[k]||'';
+  const rows=F.slice().sort((a,b)=>tsort[1]*String(v(a,tsort[0])).localeCompare(String(v(b,tsort[0]))));
+  $('#tcount').textContent=rows.length.toLocaleString()+' churches';
+  $('#tbl').innerHTML='<thead><tr>'+cols.map(c=>'<th data-k="'+c[0]+'">'+c[1]+(tsort[0]==c[0]?(tsort[1]>0?' ▲':' ▼'):'')+'</th>').join('')+'</tr></thead><tbody>'+rows.map(c=>'<tr data-c="'+c.id+'">'+cols.map(k=>'<td>'+esc(v(c,k[0]))+'</td>').join('')+'</tr>').join('')+'</tbody>'}
+$('#tbl').addEventListener('click',e=>{const th=e.target.closest('th');if(th){tsort=[th.dataset.k,tsort[0]==th.dataset.k?-tsort[1]:1];drawTable();return}const tr=e.target.closest('tr[data-c]');if(tr)openCong(D.cong.find(o=>o.id==tr.dataset.c),true)});
+function csv(){const h=['name','family','body','tradition','tradition_basis','address','zip','borough','neighbourhood','languages','placed','evidence','website','source'];const q=s=>'"'+String(s??'').replace(/"/g,'""')+'"';
+  return [h.join(',')].concat(sorted().map(c=>[c.n,c.fm,c.dn,c.t,c.tb,c.a,c.z,c.b,c.nt,c.L.join('; '),c.p,c.ti=='d'?'official directory':c.ev,c.w,c.u].map(q).join(','))).join('\n')}
+function dl(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv()],{type:'text/csv'}));a.download='nyc_congregations_preview.csv';a.click()}
+$('#xcsv').onclick=dl;$('#tcsv').onclick=dl;
+$('#xcopy').onclick=async()=>{const t=csv().split('\n').map(r=>r.replace(/","/g,'\t').replace(/^"|"$/g,'')).join('\n');try{await navigator.clipboard.writeText(t);$('#xcopy').textContent='Copied'}catch(e){$('#xcopy').textContent='Copy failed'}setTimeout(()=>$('#xcopy').textContent='Copy list',1500)};
+
+/* ---------- findings + method */
+function bars(rows,max){return '<div class="bars">'+rows.map(r=>'<span>'+esc(r[0])+'</span><span class="bar">'+r[1].map(([v,c])=>'<i style="width:'+(100*v/max)+'%;background:'+c+'"></i>').join('')+'</span><span class="v">'+esc(r[2])+'</span>').join('')+'</div>'}
+function findings(){const nd=D.cong.filter(c=>c.ti=='d').length,ns=D.cong.length-nd;const lg={};D.cong.forEach(c=>c.L.forEach(l=>lg[l]=(lg[l]||0)+1));const LG=Object.entries(lg).sort((a,b)=>b[1]-a[1]).slice(0,10);
+  const fam={};D.cong.forEach(c=>{fam[c.fm]=fam[c.fm]||[0,0,DEN[c.g][1]];fam[c.fm][c.ti=='d'?0:1]++});const FM=Object.entries(fam).sort((a,b)=>b[1][0]+b[1][1]-a[1][0]-a[1][1]);
+  const tr={};D.cong.forEach(c=>{const k=c.t.split(':')[0];tr[k]=(tr[k]||0)+1});const TR=Object.entries(tr).sort((a,b)=>b[1]-a[1]);
+  $('#findIn').innerHTML='<h2>What the work shows so far</h2><p>These are findings about the records, not a count of New York\'s churches. The page is a sourced directory: every church shown can be traced to a public list or to two public records that agree.</p>'+
+  '<div class="tiles"><div class="tile"><b>'+D.cong.length.toLocaleString()+'</b><span>churches shown</span></div><div class="tile"><b>'+nd.toLocaleString()+'</b><span>from the bodies\' own public directories</span></div><div class="tile"><b>'+ns.toLocaleString()+'</b><span>on no directory collected, but in two or more independent records</span></div><div class="tile"><b>'+D.single.toLocaleString()+'</b><span>more places seen in one record only: counted, not shown</span></div><div class="tile"><b>3,144</b><span>Christian congregations in the 2020 U.S. Religion Census, itself an undercount</span></div></div>'+
+  '<h3>Churches shown, as a share of the 2020 Religion Census count</h3>'+bars(D.cov.map(r=>[r[0],[[100*r[2]/r[1],'#17192a'],[100*r[3]/r[1],'#8a8fa3']],(r[2]+r[3]).toLocaleString()+' of '+r[1].toLocaleString()+' ('+Math.round(100*(r[2]+r[3])/r[1])+'%)']),100)+
+  '<p class="hint">Dark: official directory. Grey: two independent records. The two sides do not count the same thing: the census counts congregations, and a record-based row is a place of worship, which may house more than one congregation or none today.</p>'+
+  '<h3>By family</h3>'+bars(FM.map(([k,v])=>[k,[[v[0],v[2]],[v[1],'#c9ccd6']],v[0]+' + '+v[1]]),FM[0][1][0]+FM[0][1][1])+'<p class="hint">Colour: official directory. Pale grey: two records, family read from the name only.</p>'+
+  '<h3>By tradition</h3>'+bars(TR.map(([k,n])=>[k,[[n,'#3b2a8c']],String(n)]),TR[0][1])+'<p class="hint">"Cannot tell from name" is a finding, not a failure: Baptist, Presbyterian and Lutheran names do not say which body a church belongs to.</p>'+
+  '<h3>How much does the two-record rule miss? A test against the official lists</h3><p>Each official list was set aside in turn and the rule was asked to find its congregations from the tax roll, OpenStreetMap, IRS registrations and Buildings filings alone.</p>'+bars(D.recall.map(r=>[r[0],[[r[2],'#3b2a8c']],r[2]+'% of '+r[1]]),100)+
+  '<p>The rule finds most congregations that own a church building and misses most that rent, share or meet in converted premises. Families with no directory collected (most Pentecostal, Baptist and independent churches) are therefore under-shown, and under-shown most where storefront churches are most common.</p>'+
+  '<h3>How many record-based rows are out of date? A second test</h3><p>'+D.stale[1]+' of '+(D.stale[0]+D.stale[1])+' Catholic and Episcopal church lots that pass the two-record rule ('+Math.round(100*D.stale[1]/(D.stale[0]+D.stale[1]))+'%) are not a parish on the dioceses\' current lists: they are second churches of merged parishes, chapels or closed churches. Those lots are left off this map. The same share cannot be measured for other families, so a record-based row should be read as "a place of worship on record", not as proof of an active congregation.</p>'+
+  '<h3>Languages of worship named in the directories</h3>'+bars(LG.map(([l,n])=>[l,[[n,'#17192a']],String(n)]),LG[0]?LG[0][1]:1)+'<p class="hint">Only the Archdiocese of New York (Manhattan, Bronx, Staten Island) publishes Mass languages. Elsewhere the field is blank, not English-only.</p>'}
+function about(){$('#aboutIn').innerHTML='<h2>Method and sources</h2><p>This page follows the London church map\'s layout. It is a sourced directory with stated gaps, not a census of churches.</p>'+
+  '<h3>When is a church shown?</h3><ul><li><b>Official directory:</b> the body itself lists the congregation on a public page.</li><li><b>Two independent records:</b> no collected directory lists it, but at least two of these agree: the city tax roll (a lot classed as a house of worship with a Christian owner name), OpenStreetMap, an IRS church registration with a matching name in the same ZIP code, a Buildings Department filing that states worship use.</li><li><b>One record only:</b> counted in its neighbourhood, never shown as a point.</li></ul>'+
+  '<h3>Coverage by body</h3><div class="tscroll"><table><thead><tr><th>Body</th><th>Status</th><th>Listed in the city</th><th>Note</th></tr></thead><tbody>'+D.dirs.map(d=>'<tr><td>'+esc(d[0])+'</td><td>'+esc(d[1])+'</td><td>'+(d[2]||'')+'</td><td>'+esc(d[3])+'</td></tr>').join('')+'</tbody></table></div>'+
+  '<h3>What is left out on purpose</h3><ul><li>Bodies outside the Nicene and Trinitarian test (for example Jehovah\'s Witnesses, Latter-day Saints, Christian Science), and churches whose names follow Oneness patterns, pending a check.</li><li>Rectories, convents, schools, cemeteries and chapels inside institutions.</li><li>Names of individuals, e-mail addresses and anything from private listings. Only facts about organisations are stored.</li></ul>'+
+  '<h3>Neighbourhood figures</h3><ul><li>American Community Survey 2020–2024, added up from census tracts to the city\'s 2020 Neighborhood Tabulation Areas. Borough totals equal the Census Bureau\'s published county figures in all 15 checks.</li><li>Each estimate has a margin of error. Figures whose error is too large are left blank on the map.</li><li>CDC/ATSDR Social Vulnerability Index 2022: mean of tract ranks within New York State.</li></ul>'+
+  '<h3>What is missing, compared with London</h3><ul><li>No religion figures: the United States census does not ask.</li><li>No finances or rankings: American churches do not file public accounts.</li><li>No attendance: none is published, and none is estimated.</li><li>No Church Presence Gap Index: the list is incomplete in ways that differ by family and by neighbourhood.</li></ul>'+
+  '<h3>Checks done and not done</h3><ul><li>Done: every row has an official directory or two records (tested when the page is built).</li><li>Done: the two tests on the Findings page.</li><li>Not done: no street audit; no letters to church networks; church websites have not been opened to confirm that each church is still meeting.</li><li>Not done: the record-based rows have not been hand-checked against the churches\' own websites.</li></ul>'+
+  '<h3>Credits</h3><p>Boundaries and tax lots: NYC Department of City Planning and Department of Finance. Filings: NYC Department of Buildings. Registrations: IRS Exempt Organizations Business Master File. Places of worship: © OpenStreetMap contributors, Open Database Licence. Survey data: U.S. Census Bureau. Vulnerability index: CDC/ATSDR. City-wide benchmark: 2020 U.S. Religion Census, © ASARB. Map library: Leaflet. Files and scripts: github.com/Freddylaw17/nyc.</p>'}
+
+/* ---------- views, panels, controls */
+function setView(v){S.view=v;$$('.views button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==v));$('#app').hidden=v!='map';$('#view-find').hidden=v!='find';$('#view-table').hidden=v!='table';$('#view-about').hidden=v!='about';
+  if(v=='map')setTimeout(()=>map.invalidateSize(),0);if(v=='table')drawTable();hash()}
+function setPane(p){$$('.uxtab').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p==p));['c','w','x'].forEach(k=>$('#pane-'+k).hidden=k!=p)}
+$$('.views button').forEach(b=>b.onclick=()=>setView(b.dataset.v));$$('.uxtab').forEach(b=>b.onclick=()=>setPane(b.dataset.p));
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(!g)return;e.preventDefault();const k=g.dataset.go;if(k=='about')setView('about');else{$('#app').classList.remove('noside');setPane(k);map.invalidateSize()}});
+$('#wlegend').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.u){S.unit=b.dataset.u;$('#wunit').value=S.unit;S.cls=null;recolour();hash()}else if(b.dataset.c!=null){const c=+b.dataset.c;S.cls=S.cls===c?null:c;ntaLayer.setStyle(ntaStyle);legend()}});
+function dseg(){$('#fd').innerHTML='<option value="">All families</option>'+Object.keys(DEN).map(k=>'<option value="'+k+'">'+esc(DEN[k][0])+' ('+D.cong.filter(c=>c.g==k).length+')</option>').join('');$('#fd').value=S.den;$('#ft').value=S.tier}
+$('#fb').innerHTML='<option value="">Any</option>'+BORO.map(b=>'<option>'+b+'</option>').join('');
+const allL={};D.cong.forEach(c=>c.L.forEach(l=>allL[l]=(allL[l]||0)+1));$('#fl').innerHTML='<option value="">Any</option>'+Object.entries(allL).sort((a,b)=>b[1]-a[1]).map(([l,n])=>'<option value="'+esc(l)+'">'+esc(l)+' ('+n+')</option>').join('');
+$('#wm').innerHTML=Object.keys(MEAS).map(k=>'<option value="'+k+'">'+esc(MEAS[k][0])+'</option>').join('')+'<option disabled>Church Presence Gap Index (not built: list incomplete)</option>';
+const bind=(id,key,fn)=>$(id).addEventListener(id=='#q'?'input':'change',e=>{S[key]=e.target.value;S.limit=60;fn()});
+bind('#fd','den',render);bind('#ft','tier',render);bind('#fb','bor',render);bind('#fl','lang',render);bind('#fp','prec',render);bind('#q','q',render);bind('#sort','sort',render);
+bind('#wm','m',()=>{S.cls=null;recolour();hash()});bind('#wsch','sch',recolour);bind('#wunit','unit',()=>{S.cls=null;recolour()});bind('#wpts','pts',drawPts);bind('#wdot','dot',()=>{drawPts();legend()});
+$('#xbase').onchange=()=>{if($('#xbase').value=='sat')sat.addTo(map);else map.removeLayer(sat);ntaLayer.setStyle(ntaStyle)};
+$('#xbor').onchange=e=>e.target.checked?borLayer.addTo(map):map.removeLayer(borLayer);$('#xlab').onchange=e=>e.target.checked?labLayer.addTo(map):map.removeLayer(labLayer);$('#xnp').onchange=()=>ntaLayer.setStyle(ntaStyle);
+$('#shownow').onclick=()=>{S.force=true;drawPts()};
+$('#bpts').onclick=()=>{S.pts=S.pts=='none'?'all':'none';$('#wpts').value=S.pts;drawPts()};
+$('#blegend').onclick=()=>{const h=!$('#wlegend').hidden;$('#wlegend').hidden=h;$('#blegend').textContent=h?'Show legend ▴':'Hide legend ▾'};
+$('#sidetog').onclick=()=>{const h=$('#app').classList.toggle('noside');$('#sidetog').textContent=h?'▶ Show panel':'◀ Hide panel';$('#sidetog').setAttribute('aria-expanded',!h);map.invalidateSize()};
+map.on('zoomend',drawPts);
+$('#uxcopy').onclick=async()=>{try{await navigator.clipboard.writeText(location.href);$('#uxcopy').textContent='Link copied'}catch(e){$('#uxcopy').textContent='Copy failed'}setTimeout(()=>$('#uxcopy').textContent='Copy link',1500)};
+function hash(){const p=new URLSearchParams();if(S.view!='map')p.set('v',S.view);if(S.m!='fb')p.set('m',S.m);if(S.unit!='nta')p.set('u',S.unit);if(S.den)p.set('d',S.den);if(S.tier)p.set('t',S.tier);if(S.bor)p.set('b',S.bor);if(S.lang)p.set('l',S.lang);if(S.q)p.set('q',S.q);if(S.sel)p.set('c',S.sel);
+  const h=p.toString();history.replaceState(null,'',h?'#'+h:location.pathname+location.search)}
+(function init(){if(SMALL){$('#wlegend').hidden=true;$('#blegend').textContent='Show legend ▴'}const p=new URLSearchParams(location.hash.slice(1));if(MEAS[p.get('m')])S.m=p.get('m');if(p.get('u')=='bor')S.unit='bor';if(DEN[p.get('d')])S.den=p.get('d');if(['d','s'].includes(p.get('t')))S.tier=p.get('t');if(BORO.includes(p.get('b')))S.bor=p.get('b');S.lang=p.get('l')||'';S.q=p.get('q')||'';
+  $('#wm').value=S.m;$('#wunit').value=S.unit;$('#fb').value=S.bor;$('#fl').value=S.lang;$('#q').value=S.q;
+  $('#abouthead').textContent='About this list: '+D.cong.length.toLocaleString()+' New York churches with a source';dseg();findings();about();recolour();render();
+  const c=p.get('c')&&D.cong.find(o=>o.id==p.get('c'));if(c)openCong(c,true);if(['find','table','about'].includes(p.get('v')))setView(p.get('v'))})();
+</script>
+</body>
+</html>

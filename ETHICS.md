@@ -36,7 +36,7 @@ It extends `phase1/scope_rules.md` section 7. Where the two differ, the stricter
     decide** which applies.)
 
 ## 3. Removal and correction
-- A correction address on every card and in the page footer.
+- A correction address on every card and in the page footer. (12 December 2026: every card has a "Report a correction" link that opens a new issue in the project repository. This is public, so it is not suitable for a removal request; a private address is still needed.)
 - Any congregation is removed or moved to neighbourhood-centre display on request within seven days, no reason asked.
 - Requests are logged privately (date, what was changed), never published, and the removal survives data rebuilds
   through a suppression list kept outside the public repository.
@@ -44,7 +44,7 @@ It extends `phase1/scope_rules.md` section 7. Where the two differ, the stricter
 ## 4. Before the page stops being a "preview"
 | Check | State |
 |---|---|
-| Rules 1 to 6 enforced in code, with a test that fails the build if a withheld field appears in the page | Names: enforced. Home addresses, IRS addresses: enforced by not writing them. No automated test yet |
+| Rules 1 to 6 enforced in code, with a test that fails the build if a withheld field appears in the page | Partly, since 12 December 2026. `build/make_preview_v2.py` stops the build on: a row with neither an official directory nor two records (rule 10); a name the scope rules leave out; an e-mail address; a clergy title followed by a personal name; a point outside the city. Clergy names and e-mail addresses are stripped from saved directory files. Rule 2 is enforced for rows built from Buildings filings (residential classes are dropped); it is **not** checked for directory rows whose address is not a known religious lot, because the building class of those addresses has not been looked up |
 | Suppression list mechanism | Not built |
 | Review of this document by at least one New York pastor or church network from an immigrant community | Not done |
 | Decision on rule 11 | Open |

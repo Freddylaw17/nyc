@@ -5,3 +5,6 @@ raw/directories/eam_*.html
 raw/acris/parties_43.json
 raw/irs/eo_ny.csv
 raw/dob/*.json
+raw/directories/oca/parish_*.html
+raw/directories/sbc/church_*.html
+raw/directories/lcms/*.json

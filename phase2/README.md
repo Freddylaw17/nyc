@@ -160,3 +160,29 @@ domain, 125,979 rows, sha256 585089780bf902fe…, read 12 December 2026).
 Privacy: the "in care of" column, the street address and any "C/O person" tail in a name are dropped before anything is
 written. Only ZIP code and borough are kept. `raw/irs/eo_ny_religious_nyc.csv` (sha256 335e5db632738125…) holds the
 13,921 kept rows in that reduced form; the full IRS file is not committed.
+
+## Step 8, 12 December 2026: seven more public directories (`directories_v0.csv`)
+Built by `../build/make_directories_v0.py` from `../raw/directories/<body>/`. Each site's robots.txt was read first; stated
+crawl delays (10 s for the Southern Baptist and Orthodox sites) were kept. 479 congregations inside the city:
+
+| Body | Rows | On a church lot | How it was read |
+|---|---|---|---|
+| Southern Baptist Convention | 125 | 52 | Church search within 25 miles of New York (9 result pages), then one page per church with an NYC ZIP (`build/fetch_directories.py sbc`). The list holds only churches that reported or gave in the last three years; most entries give no street address, only coordinates |
+| Seventh-day Adventist, Greater New York Conference | 117 | 65 | The conference locator's own data file, one request. Schools and service centres dropped. The Northeastern Conference is **not** read |
+| Evangelical Lutheran Church in America, Metropolitan New York Synod | 75 | 66 | The synod's "Find a church" query, one request |
+| Reformed Church in America | 61 | 48 | Church finder, one request, 30-unit radius |
+| Christian and Missionary Alliance | 56 | 34 | Church finder, one request, 30-mile radius |
+| Lutheran Church—Missouri Synod | 34 | 26 | The locator opened in a browser and searched once per NYC postal place name, one search every five seconds (`build/fetch_lcms.js`) |
+| Orthodox Church in America | 11 | 5 | State parish list, then one page per parish in an NYC place (`build/fetch_directories.py oca`). 2 pages had no street address and are missing |
+
+Privacy: clergy names and e-mail addresses are removed from the saved files; the Orthodox parish pages (which print clergy home
+addresses), the Southern Baptist church pages and the Missouri Synod responses are not committed (`.gitignore`).
+
+Tried and not read:
+- United Methodist (www.umc.org), Assemblies of God (ag.org), Seventh-day Adventist world directory (www.adventistdirectory.org),
+  Greek Orthodox Archdiocese (www.goarch.org): each answers with a browser-verification page. Not worked around.
+- United Church of Christ, Nazarene, Salvation Army, Presbyterian Church in America, Northeastern Conference (Adventist),
+  Metropolitan New York Baptist Association, American Baptist Churches of Metropolitan New York: a finder exists but runs on a
+  script or a third-party host that has not been read yet.
+
+Not checked: whether each body's list is complete (no body states its own NYC total on the page read); the two missing Orthodox parishes.

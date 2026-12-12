@@ -99,3 +99,34 @@ lower bound on the true linked share. Matches across ZIP codes are not attempted
 New York.
 
 File hashes: `coverage_v0.csv` c7f22ffc6a5db76d…, `irs_linkage_v0.csv` 195e10f79d669165…, `street_audit_sample_v0.csv` d8a433dadee3b159…
+
+# Update, 12 December 2026: coverage of the sourced directory and two tests of the two-source rule
+`coverage_v2.csv`: rows shown against the 2020 Religion Census (derived borough totals only).
+
+| Area | Census 2020 | Official directory | Two sources | Shown | Share | One source, not shown |
+|---|---|---|---|---|---|---|
+| Bronx | 492 | 165 | 205 | 370 | 75% | 147 |
+| Brooklyn | 957 | 250 | 518 | 768 | 80% | 280 |
+| Manhattan | 596 | 222 | 155 | 377 | 63% | 124 |
+| Queens | 927 | 326 | 390 | 716 | 77% | 195 |
+| Staten Island | 172 | 66 | 78 | 144 | 84% | 36 |
+| New York City | 3,144 | 1,029 | 1,346 | 2,375 | 76% | 782 |
+
+The two sides do not count the same thing (congregations against places), so the share is a rough guide, not a coverage rate.
+
+**Test 1, what the rule misses** (`two_source_rule_check_v2.csv`): each official list set aside, how many of its congregations
+would the four records alone have shown? Episcopal 83%, ELCA 76%, Reformed 70%, Missouri Synod 62%, Alliance 55%, PCUSA 55%,
+Catholic 50%, Southern Baptist 37%, Orthodox Church in America 36%, Adventist 33%. The rule finds congregations that own a
+church building and misses those that rent or share. Families with no directory are therefore under-shown.
+
+**Test 2, how stale the rule's rows can be** (`two_source_rule_stale_v2.csv`): of 384 Catholic and Episcopal church lots with
+two or more sources, 111 (29%) are not a parish on the current diocesan lists (second churches of merged parishes, chapels,
+closed churches). Those lots are left off. The share for other families cannot be measured from here.
+
+Thresholds proposed on 12 December (the 60% and 50% figures are a judgement, not a standard):
+| Threshold | Result |
+|---|---|
+| Shown ≥ 60% of the census city-wide, ≥ 50% in each borough | Met: 76%; lowest borough 63% |
+| Every point has an official directory or two sources | Met; the build stops otherwise |
+| 100 rows checked against the churches' own websites, error under 5% | **Not met: not done.** Websites cannot be reached from the build machine; only names were read |
+| Ethics rules enforced by the build | Partly; see `../ETHICS.md` section 4 |
