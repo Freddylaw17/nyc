@@ -80,5 +80,11 @@ rep('''<meta name="robots" content="noindex">\n''','''<meta name="description" c
 rep('''<title>New York churches and New York data: preview | Church Maps</title>''','''<title>New York Churches and New York Data | Church Maps</title>''')
 rep('''<span class="pv">Preview</span>''','''<span class="pv">Version 1</span>''')
 rep('''nyc_congregations_preview.csv''','''nyc_churches.csv''')
-rep('''https://github.com/Freddylaw17/nyc/issues/new?title='+encodeURIComponent('Correction: '+c.id+' '+c.n)+'"''','''https://docs.google.com/forms/d/e/1FAIpQLSdaLDKCJtkuvz92Xxd69RItHqAGXkJtExk556lm7zQhsX7q_A/viewform?usp=pp_url&entry.548406283='+encodeURIComponent('New York '+c.id+' '+c.n)+'"''')
+rep('''https://github.com/Freddylaw17/nyc/issues/new?title='+encodeURIComponent('Correction: '+c.id+' '+c.n)+'"''','''https://docs.google.com/forms/d/e/1FAIpQLSdaLDKCJtkuvz92Xxd69RItHqAGXkJtExk556lm7zQhsX7q_A/viewform?usp=pp_url&entry.548406283='+encodeURIComponent('New York 紐約')+'&entry.1441570265='+encodeURIComponent(c.id)+'&entry.1167848096='+encodeURIComponent(c.n)+'"''')
+# ---- keyboard and screen-reader fixes (13 December 2026): the result count is announced; opening a card moves focus to it; closing returns focus to search
+rep('''<div class="card" id="card" hidden></div>''','''<div class="card" id="card" hidden tabindex="-1" role="region" aria-label="Details of the selected church or neighbourhood"></div>''')
+rep('''<span class="count" id="count"></span>''','''<span class="count" id="count" role="status" aria-live="polite"></span>''')
+rep('''if(c.la!=null)S.force=true;render()}''','''if(c.la!=null)S.force=true;render();$('#card').focus({preventScroll:true})}''')
+rep('''map.fitBounds(l.getBounds(),{padding:[30,30]});render()}''','''map.fitBounds(l.getBounds(),{padding:[30,30]});render();$('#card').focus({preventScroll:true})}''')
+rep('''if(b.classList.contains('x')){$('#card').hidden=true;S.sel=null;render();return}''','''if(b.classList.contains('x')){$('#card').hidden=true;S.sel=null;render();const q=$('#q');if(q)q.focus({preventScroll:true});return}''')
 open('build/preview_v2_template.html','w',encoding='utf-8').write(t);print('template written',len(t))
