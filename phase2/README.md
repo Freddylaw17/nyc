@@ -197,5 +197,5 @@ Not checked: whether each body's list is complete (no body states its own NYC to
 - **Home-address check** (`build/lookup_directory_lots.py`, cache in `raw/pluto_directory_lookup.json`). Each directory address that is not on a known
   religious lot is looked up in the City's tax-lot table. Address found on a one- to three-family or small walk-up lot (classes A, B, C0–C3) with no
   religious exemption, or carrying an apartment or unit number in a residential building: the address and point are withheld
-  (`address_withheld` column) and the church is counted in its ZIP only. 29 rows are withheld. 86 of 127 addresses were found; the rest
+  (`address_withheld` column) and the church is counted in its ZIP only. 14 rows are withheld. 86 of 127 addresses were found; the rest
   (and rows with no street address) could not be checked. A nearest-lot match is never used to withhold, because it can be the house next door.
