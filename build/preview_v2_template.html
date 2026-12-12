@@ -140,7 +140,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
     <button type="button" class="uxcopy" id="uxcopy">Copy link</button>
   </div>
 </header>
-<div class="notice" role="note"><b>A sourced directory, not a census.</b> <span id="ntot"></span> churches are shown: <span id="nd"></span> from official denominational directories and <span id="ns"></span> confirmed by two independent public records. The 2020 U.S. Religion Census counted at least 3,144 congregations in the city. Few dots in an area means "not collected", not "no church".</div>
+<div class="notice" role="note"><b>A sourced directory, not a census.</b> <span id="ntot"></span> churches are shown: <span id="nd"></span> from denominational directories and one Chinese community directory, and <span id="ns"></span> confirmed by two independent public records. The 2020 U.S. Religion Census counted at least 3,144 congregations in the city. Few dots in an area means "not collected", not "no church".</div>
 
 <div class="app" id="app">
   <aside class="side" id="side">
@@ -152,7 +152,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
         <div class="fgrid" style="grid-template-columns:1fr 1fr"><div><label class="lbl" for="fd">Family</label><select id="fd"></select></div><div><label class="lbl" for="ft">Evidence</label><select id="ft"><option value="">Any</option><option value="d">Official directory</option><option value="s">Two independent records</option></select></div></div>
         <div class="fgrid">
           <div><label class="lbl" for="fb">Borough</label><select id="fb"></select></div>
-          <div><label class="lbl" for="fl">Language</label><select id="fl"></select></div>
+          <div><label class="lbl" for="fl">Language or community</label><select id="fl"></select></div>
           <div><label class="lbl" for="fp">Placed</label><select id="fp"><option value="">Any</option><option value="building">On church lot</option><option value="address">At address</option><option value="zip">ZIP only</option></select></div>
         </div>
       </div>
@@ -217,8 +217,8 @@ const MEAS={none:['No colour (plain map)'],
 const S={view:'map',tier:'',den:'',bor:'',lang:'',prec:'',q:'',sort:'n',m:'fb',sch:'cb',unit:'nta',pts:'auto',dot:'auto',force:false,cls:null,sel:null,limit:60};
 const fmt=(k,v)=>v==null?'no figure':k=='svi'?v.toFixed(2):k=='inc'?'$'+Math.round(v).toLocaleString():k=='pop'?Math.round(v).toLocaleString():k=='lots'?v.toFixed(1):v.toFixed(1)+'%';
 const NT=D.nta.features.map(f=>f.properties);const ntaByName=Object.fromEntries(NT.map(n=>[n.n,n]));
-const langs=c=>c.l?c.l.split('; ').map(x=>{x=x.split('-').pop();return x.charAt(0).toUpperCase()+x.slice(1)}):[];
-D.cong.forEach(c=>{c.L=[...new Set(langs(c).map(x=>({Español:'Spanish',Chinese:'Mandarin',Creole:'Haitian Creole'}[x]||x)))]});
+
+D.cong.forEach(c=>{c.L=c.lt||[]});
 $('#ntot').textContent=D.cong.length.toLocaleString();$('#nd').textContent=D.cong.filter(c=>c.ti=='d').length.toLocaleString();$('#ns').textContent=D.cong.filter(c=>c.ti=='s').length.toLocaleString();
 
 /* ---------- borough figures (residents-weighted mean of neighbourhood values) */
@@ -252,7 +252,7 @@ function fit(){map.fitBounds(NYC,{paddingTopLeft:[SMALL?8:230,8],paddingBottomRi
 
 /* ---------- filters */
 function pass(c){if(S.den&&c.g!=S.den)return false;if(S.tier&&c.ti!=S.tier)return false;if(S.bor&&c.b!=S.bor)return false;if(S.prec&&c.p!=S.prec)return false;if(S.lang&&!c.L.includes(S.lang))return false;
-  if(S.q){const q=S.q.toLowerCase();if(!(c.n+' '+c.a+' '+c.nt+' '+c.b+' '+c.z+' '+c.dn+' '+c.fm).toLowerCase().includes(q))return false}return true}
+  if(S.q){const q=S.q.toLowerCase();if(!(c.n+' '+(c.nl||'')+' '+c.a+' '+c.nt+' '+c.b+' '+c.z+' '+c.dn+' '+c.fm+' '+c.L.join(' ')).toLowerCase().includes(q))return false}return true}
 let F=[];
 function sorted(){const k=S.sort;return F.slice().sort((a,b)=>(k=='g'?a.fm.localeCompare(b.fm):String(a[k]).localeCompare(String(b[k])))||a.n.localeCompare(b.n))}
 function ptsVisible(){return S.pts=='none'?false:S.pts=='all'||S.force||S.m=='none'||map.getZoom()>=12}
@@ -290,9 +290,9 @@ function legend(){const el=$('#wlegend');const dark=S.dot=='dark'||(S.dot=='auto
 function near(c){if(c.la==null)return[];return D.cong.filter(o=>o!==c&&o.la!=null).map(o=>[Math.hypot((o.la-c.la)*111320,(o.lo-c.lo)*84400),o]).sort((a,b)=>a[0]-b[0]).slice(0,5)}
 function ntaRows(n){return ['fb','pov','lep','svi','inc'].map(k=>{const a=n.m[k];if(!a||a[0]==null)return'';return '<dt>'+esc(MEAS[k][0])+'</dt><dd>'+fmt(k,a[0])+(a[1]!=null?' ± '+(k=='inc'?'$'+Math.round(a[1]).toLocaleString():a[1].toFixed(1)):'')+(a[2]?'':' (too uncertain)')+'</dd>'}).join('')}
 function openCong(c,fly){S.sel=c.id;const n=ntaByName[c.nt];const nr=near(c);
-  $('#card').innerHTML='<button class="x" aria-label="Close">×</button><div class="tag"><i style="background:'+DEN[c.g][1]+'"></i>'+esc(c.fm)+'</div><h2>'+esc(c.n)+'</h2>'+
+  $('#card').innerHTML='<button class="x" aria-label="Close">×</button><div class="tag"><i style="background:'+DEN[c.g][1]+'"></i>'+esc(c.fm)+'</div><h2>'+esc(c.n)+(c.nl?'<br><span lang="zh-Hant" style="font-weight:600">'+esc(c.nl)+'</span>':'')+'</h2>'+
   '<div class="acts">'+(c.w?'<a class="p" href="'+esc(c.w)+'" target="_blank" rel="noopener">Website</a>':'')+(c.u?'<a href="'+esc(c.u)+'" target="_blank" rel="noopener">Directory page</a>':'')+(c.la!=null?'<a href="https://www.google.com/maps/dir/?api=1&destination='+c.la+','+c.lo+'" target="_blank" rel="noopener">Directions</a>':'')+'</div>'+
-  '<dl><dt>Body</dt><dd>'+esc(c.dn||'not on any directory collected so far')+(c.al?'; also listed by '+esc(c.al):'')+'</dd><dt>Tradition</dt><dd>'+esc(c.t)+(c.tb=='directory'?'':' (from the '+(c.tb=='name'?'name only':esc(c.tb))+')')+'</dd><dt>Address</dt><dd>'+esc(c.a||'not given in the records')+'</dd><dt>Area</dt><dd>'+esc(c.nt||'not placed')+', '+esc(c.b)+'</dd>'+(c.L.length?'<dt>Languages</dt><dd>'+esc(c.L.join(', '))+'</dd>':'')+
+  '<dl><dt>Body</dt><dd>'+esc(c.dn||'not on any directory collected so far')+(c.al?'; also listed by '+esc(c.al):'')+'</dd><dt>Tradition</dt><dd>'+esc(c.t)+(c.tb=='directory'?'':' (from the '+(c.tb=='name'?'name only':esc(c.tb))+')')+'</dd><dt>Address</dt><dd>'+esc(c.a||'not given in the records')+'</dd><dt>Area</dt><dd>'+esc(c.nt||'not placed')+', '+esc(c.b)+'</dd>'+(c.L.length?'<dt>Language or community</dt><dd>'+esc(c.L.join(', '))+'<br><small>'+esc(c.lb)+'. A name shows which community a church names itself for, not the language of every service.</small></dd>':'')+
   '<dt>Placed</dt><dd>'+({building:'on the church\'s own tax lot',address:'at the directory address or a neighbouring religious lot',zip:'by ZIP code only; no map point yet'}[c.p])+'</dd><dt>Evidence</dt><dd>'+(c.ti=='d'?'on the body\'s own public list; not checked on the street':'no directory collected so far lists it. Shown because independent records agree: '+esc(c.ev)+'. Name as written in '+esc(c.ns)+'. It may be a second building, or a congregation that has moved or closed')+'</dd></dl>'+
   '<div class="acts"><a href="https://docs.google.com/forms/d/e/1FAIpQLSdaLDKCJtkuvz92Xxd69RItHqAGXkJtExk556lm7zQhsX7q_A/viewform?usp=pp_url&entry.548406283='+encodeURIComponent('New York 紐約')+'&entry.1441570265='+encodeURIComponent(c.id)+'&entry.1167848096='+encodeURIComponent(c.n)+'" target="_blank" rel="noopener">Report a correction</a></div>'+
   (n?'<h3>Its neighbourhood: '+esc(n.n)+'</h3><dl>'+ntaRows(n)+'</dl>':'')+

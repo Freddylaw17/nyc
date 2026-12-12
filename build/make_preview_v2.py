@@ -62,7 +62,7 @@ C=[]
 for r in rows:
     C.append(dict(id=r['cong_id'],n=r['name'],g=code.get(r['denom_group'],'X'),fm=r['denom_group'],dn=r['denomination'],a=r['address'],z=r['zip'],b=r['borough'],nt=r['nta_name'],
         la=f(r['lat']),lo=f(r['lon']),p=r['location_precision'],l=r['languages'],w=r['website'],u=r['source_url'],t=r['tradition'],tb=r['tradition_basis'],
-        ti='d' if r['tier']=='official directory' else 's',ev=r['evidence'] if r['tier']!='official directory' else '',ns=r['name_source'],al=r['also_listed_by']))
+        ti='d' if r['tier']=='official directory' else 's',ev=r['evidence'] if r['tier']!='official directory' else '',ns=r['name_source'],al=r['also_listed_by'],nl=r.get('name_local',''),lt=[x for x in r.get('language_community','').split('; ') if x],lb=r.get('language_basis','')))
 cov=[[r['area'],int(r['religion_census_2020']),int(r['official_directory']),int(r['two_independent_sources'])] for r in csv.DictReader(open('phase5/coverage_v2.csv'))]
 recall=[[r['body'],int(r['listed_congregations']),int(r['rule_would_find_pct'])] for r in csv.DictReader(open('phase5/two_source_rule_check_v2.csv'))]
 stale=[int(x) for x in list(csv.reader(open('phase5/two_source_rule_stale_v2.csv')))[1]]
@@ -85,6 +85,7 @@ DIRS=[('Roman Catholic (Archdiocese of New York, Diocese of Brooklyn)','complete
  ('Presbyterian Church in America','complete',nb['Presbyterian Church in America'],'New York State list in the denomination\'s directory, then each church\'s page for its meeting address.'),
  ('United Church of Christ; Seventh-day Adventist Northeastern Conference','not collected',0,'Their finders run on services whose rules for automated readers exclude this project\'s tools. Not read.'),
  ('American Baptist; Salvation Army; Metropolitan New York Baptist Association','not collected',0,'No readable public list: the American Baptist region publishes none, and the other two finders load from hosts this project cannot reach.'),
+ ('Chinese church directory (church.oursweb.net)','partial',sum(1 for r in rows if 'community-kept' in r['denomination']),'A community-kept list of Chinese churches, corrected by the churches themselves; not a denomination\'s own list and not checked here. It supplies Chinese names and languages. Entries already shown from another list are merged, not counted here.'),
  ('Hispanic Pentecostal councils; independent and immigrant churches','not collected',0,'No directory exists. These are the churches the page shows least well.')]
 data=json.dumps(dict(nta={'type':'FeatureCollection','features':feats},boro=boro,cong=C,fam=FAM,cov=cov,recall=recall,stale=stale,dirs=DIRS,single=len(single)),ensure_ascii=False,separators=(',',':')).replace('</','<\\/')
 t=open('build/preview_v2_template.html',encoding='utf-8').read()
