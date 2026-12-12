@@ -38,3 +38,15 @@ Church Maps correction form (private) instead of a public issue; the build also 
 which GitHub Pages serves at churchmaps.org/nyc/ once Pages is switched on for this repository (Settings → Pages → main, root).
 Tested in headless Chromium at 1400x880 and 390x820: no script errors; count 2,424; Findings, Compare table, Method text,
 search ("Nazarene": 43). Not tested: the live URL, the form link's prefilled field, satellite layer, Safari, screen readers.
+
+## Tests after release, 13 December 2026
+- **Correction form.** The form's "Which map" question is a required choice with only "London 倫敦" and "Hong Kong 香港", so the first
+  link (map name in that field) could not work. The card link now pre-fills Church ID and Church name (confirmed: both values come back in
+  the form page) and sends "New York 紐約" for the map question, which takes effect once the owner adds that option to the form.
+- **Satellite layer.** Esri World Imagery tiles load (24 of 24, no failures) under the neighbourhood colours in headless Chromium.
+- **Keyboard and screen reader, by inspection, not with a real screen reader.** Every input and button has a name; no image lacks alt text;
+  text contrast 6.0:1 or better on the elements measured; all controls are reachable with Tab. Fixed: the result count is now announced
+  (`aria-live`), opening a church card moves focus to the card, closing it returns focus to the search box. Still weak: the three panel tabs
+  and four views are plain buttons without tab roles; the church list is one Tab stop per church (2,424) with no skip link; map dots cannot
+  be reached by keyboard (the list is the keyboard route).
+- **Safari.** Not tested: the build machine has Chromium only.
