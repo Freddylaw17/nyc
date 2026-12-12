@@ -1,0 +1,27 @@
+source,holder,licence,can_publish_under_ODbL,use,action
+MapPLUTO / PLUTO,NYC Dept of City Planning,"NYC Open Data terms: free reuse, no restriction",yes,"site: building class, floor area, year, owner",cite DCP and version
+Property exemption detail,NYC Dept of Finance,NYC Open Data terms,yes,site: religious tax exemption,confirm dataset name and exemption codes on first download
+ACRIS deeds and parties,NYC Dept of Finance,NYC Open Data terms,yes,"owner names, sales of church buildings",organisations only; no individuals' names published
+DOB certificates of occupancy / Place of Assembly,NYC Dept of Buildings,NYC Open Data terms,yes,storefront and hired venues; capacity,confirm that worship use can be isolated
+DCP Housing Database,NYC Dept of City Planning,NYC Open Data terms,yes,"growth, new homes",
+NYCHA development data,NYC Housing Authority,NYC Open Data terms,yes,public housing layer,
+NYPD complaint data,NYPD,NYC Open Data terms,yes,crime rates,aggregate to NTA only
+DOF rolling sales,NYC Dept of Finance,NYC Open Data terms,yes,sale prices,
+"NTA, CD, borough boundaries",NYC Dept of City Planning,NYC Open Data terms,yes,geography,
+"2020 Census, ACS 5-year",US Census Bureau,"US government work, public domain",yes,population and all people measures,publish margins of error
+Social Vulnerability Index,CDC / ATSDR,"US government work, public domain",yes,deprivation measure,
+"EO Business Master File, Form 990 e-file",IRS,"US government work, public domain",yes,"organisation: EIN, group exemption",
+"Private School Universe Survey, IPEDS",NCES,"US government work, public domain",yes,Christian schools and colleges,
+"Subway, rail stations and lines",MTA,MTA open data terms,yes (confirm),transport layer,read MTA developer terms
+OpenStreetMap,OSM contributors,ODbL 1.0,"yes, share-alike","sites, names, websites","this is what fixes the output licence at ODbL, as in London"
+US Religion Census (RCMS) 2020,"ASARB, via ARDA",free download with required citation,aggregates yes (confirm),borough benchmark of congregations and adherents,"read ARDA terms; publish borough figures with citation, not the file"
+Cooperative Election Study,Harvard Dataverse,open with citation (confirm),model outputs yes,modelled faith share at PUMA,microdata not redistributed
+Pew Religious Landscape Study,Pew Research Center,microdata terms forbid redistribution,published aggregates only,metro benchmark,cite; do not store microdata in the repo
+Jewish Community Study of New York,UJA-Federation,published report,published figures with citation,interfaith context,
+"Denominational directories (dioceses, conferences, presbyteries, associations)",each body,"website terms vary; facts themselves are not copyrightable in the US (Feist v. Rural, 1991) and the US has no database right",facts yes,"congregation name, address, services, language",store facts with source URL; do not copy descriptive text or photos; fetch politely; ask permission where terms forbid automated reading
+"Chinese, Korean, Hispanic church directories",publishers,as above,facts yes,language congregations,ask the publisher: these lists are also the best reviewers
+Hartford Institute megachurch list,Hartford Institute,published list,published figures with citation,reported attendance,
+Google Maps / Places,Google,terms forbid storing or republishing content,no,read-only check of whether a place is open (London did the same),record only our own finding and the date in verification_note
+"Yelp, Facebook",platforms,terms forbid reuse,no,read-only check,
+Area Deprivation Index,University of Wisconsin,registration; redistribution restricted,no,not used,SVI used instead
+Esri World Imagery,Esri,live tiles with attribution,not stored,satellite base map,as London

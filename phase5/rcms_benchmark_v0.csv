@@ -1,0 +1,7 @@
+borough,rcms_in_scope_congregations,rcms_left_out_by_scope,rcms_other_faiths,christian_named_church_lots,lots_as_pct_of_rcms,osm_christian_features,osm_as_pct_of_rcms,rcms_catholic,ours_catholic,rcms_episcopal,ours_episcopal,rcms_pcusa,ours_pcusa
+Bronx,492,16,75,444,90,280,57,53,52,24,22,18,17
+Brooklyn,957,28,205,901,94,781,82,106,85,30,33,22,21
+Manhattan,596,344,225,396,66,368,62,87,71,46,46,27,29
+Queens,927,38,240,714,77,710,77,97,87,25,23,32,28
+Staten Island,172,5,24,147,85,183,106,28,29,9,8,3,2
+New York City,3144,431,769,2602,83,2322,74,371,324,134,132,102,97

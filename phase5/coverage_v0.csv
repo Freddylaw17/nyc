@@ -1,0 +1,7 @@
+area,religion_census_2020,tax_roll_church_lots,lots_also_in_osm,lots_with_buildings_filing,lots_matched_to_irs,osm_places_in_scope,osm_only_candidates,osm_only_near_new_buildings_lot,buildings_new_lots_worship_use,buildings_new_lots_since_2015,irs_candidates,irs_linked_to_any_list,irs_only,located_places_union,union_pct_of_census
+Manhattan,596,396,227,132,74,337,30,9,112,57,707,170,537,479,80
+Bronx,492,444,172,115,108,252,13,4,143,63,1033,174,859,517,105
+Brooklyn,957,901,452,257,249,703,89,12,249,107,1788,430,1358,1091,114
+Queens,927,714,428,246,201,656,70,18,221,105,1626,336,1290,881,95
+Staten Island,172,147,115,53,26,165,25,3,28,15,206,51,155,186,108
+New York City,3144,2602,1394,803,658,2113,227,46,753,347,5360,1161,4199,3154,100

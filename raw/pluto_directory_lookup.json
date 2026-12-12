@@ -1,0 +1,731 @@
+{
+"1009 BRIGHTON BEACH AVE STE 2|11235": {},
+"10229 215 ST|11429": {
+"bbl": "4110900006",
+"bldgclass": "A1",
+"how": "same house number and street in the same ZIP",
+"lat": "40.7124379",
+"lon": "-73.7434393",
+"unitsres": "1"
+},
+"10805 95 AVE|11419": {
+"bbl": "4093920022",
+"bldgclass": "A1",
+"how": "same house number and street in the same ZIP",
+"lat": "40.6904027",
+"lon": "-73.8366692",
+"unitsres": "1"
+},
+"109 E 116 ST|10029": {
+"bbl": "1016440007",
+"bldgclass": "K2",
+"how": "same house number and street in the same ZIP",
+"lat": "40.7992539",
+"lon": "-73.9423733",
+"unitsres": "0"
+},
+"111-113 VERMILYEA AVE|10034": {},
+"11408 JAMAICA AVE|11418": {
+"bbl": "4093050002",
+"bldgclass": "K4",
+"how": "nearest lot within 25 m of the directory's point",
+"lat": "40.6985505",
+"lon": "-73.8337461",
+"unitsres": "0"
+},
+"117 MADISON ST|11216": {},
+"120 E 89 ST|10128": {
+"bbl": "1015170058",
+"bldgclass": "D7",
+"how": "nearest lot within 25 m of the directory's point",
+"lat": "40.7813830",
+"lon": "-73.9546584",
+"unitsres": "54"
+},
+"1250 SAINT JOHNS PL # 2|11213": {},
+"1250 SAINT JOHNS PL|11213": {},
+"12513 101 AVE|11419": {
+"bbl": "4094680024",
+"bldgclass": "S2",
+"how": "same house number and street in the same ZIP",
+"lat": "40.6917675",
+"lon": "-73.8204893",
+"unitsres": "2"
+},
+"126 FORSYTH ST|10002": {},
+"1272 OGDEN AVE|10452": {
+"bbl": "2028550020",
+"bldgclass": "C7",
+"how": "nearest lot within 25 m of the directory's point",
+"lat": "40.8376866",
+"lon": "-73.9210793",
+"unitsres": "53"
+},
+"12803 FOCH BLVD|11420": {
+"bbl": "4116850038",
+"bldgclass": "M1",
+"how": "same house number and street in the same ZIP",
+"lat": "40.6760640",
+"lon": "-73.8098314",
+"unitsres": "0"
+},
+"130 W 56 ST|10019": {},
+"1330 WOLVER HOLLOW RD|11771": {},
+"13452 228 ST|11413": {
+"bbl": "4131570043",
+"bldgclass": "B3",
+"how": "nearest lot within 25 m of the directory's point",
+"lat": "40.6753266",
+"lon": "-73.7401680",
+"unitsres": "2"
+},
+"137-70 NORTHERN BLVD|11354": {
+"bbl": "4049770048",
+"bldgclass": "V1",
+"how": "same house number and street in the same ZIP",
+"lat": "40.7634016",
+"lon": "-73.8285412",
+"unitsres": "0"
+},
+"1377 ROGERS AVE|11210": {
+"bbl": "3052290006",
+"bldgclass": "S2",
+"how": "same house number and street in the same ZIP",
+"lat": "40.6362547",
+"lon": "-73.9505992",
+"unitsres": "2"
+},
+"14-65 CLINTONVILLE ST|11357": {},
+"1414 CENTRAL AVE|11691": {},
+"1440 PLIMPTON AVE|10452": {
+"bbl": "2028740024",
+"bldgclass": "W2",
+"how": "same house number and street in the same ZIP",
+"lat": "40.8438051",
+"lon": "-73.9218563",
+"unitsres": "0"
+},
+"14412 89 AVE|11435": {
+"bbl": "4096760053",
+"bldgclass": "B3",
+"how": "nearest lot within 25 m of the directory's point",
+"lat": "40.7027116",
+"lon": "-73.8089836",
+"unitsres": "2"
+},
+"14501 FARMERS BLVD|11434": {
+"bbl": "4133150009",
+"bldgclass": "M1",
+"how": "same house number and street in the same ZIP",
+"lat": "40.6661206",
+"lon": "-73.7670872",
+"unitsres": "0"
+},
+"14715 46 AVE|11355": {
+"bbl": "4053460007",
+"bldgclass": "A1",
+"how": "nearest lot within 25 m of the directory's point",
+"lat": "40.7589372",
+"lon": "-73.7972787",
+"unitsres": "1"
+},
+"14746 SANFORD AVE|11355": {
+"bbl": "4053770031",
+"bldgclass": "M1",
+"how": "same house number and street in the same ZIP",
+"lat": "40.7599669",
+"lon": "-73.8154648",
+"unitsres": "0"
+},
+"14903 HAWTHORNE AVE|11355": {},
+"15004 LIBERTY AVE|11433": {
+"bbl": "4101070063",
+"bldgclass": "G4",
+"how": "nearest lot within 25 m of the directory's point",
+"lat": "40.6981932",
+"lon": "-73.8021624",
+"unitsres": "0"
+},
+"152-60 12 AVE|11357": {
+"bbl": "4045370055",
+"bldgclass": "A1",
+"how": "same house number and street in the same ZIP",
+"lat": "40.7913492",
+"lon": "-73.8080575",
+"unitsres": "1"
+},
+"1545 DAHILL RD APT F6|11204": {
+"bbl": "3066070061",
+"bldgclass": "C1",
+"how": "same house number and street in the same ZIP",
+"lat": "40.6101759",
+"lon": "-73.9739856",
+"unitsres": "43"
+},
+"159 - 29 90 AVE|11432": {},
+"161-08 46 AVE|11358": {
+"bbl": "4054600032",
+"bldgclass": "O2",
+"how": "same house number and street in the same ZIP",
+"lat": "40.7535799",
+"lon": "-73.8054954",
+"unitsres": "0"
+},
+"162-04 CROCHERON AVE #203|11358": {
+"bbl": "4048920031",
+"bldgclass": "A1",
+"how": "nearest lot within 25 m of the directory's point",
+"lat": "40.7709751",
+"lon": "-73.8032784",
+"unitsres": "1"
+},
+"165 E TREMONT AVE # 1|10453": {},
+"165 E TREMONT AVE|10453": {
+"bbl": "2043430001",
+"bldgclass": "D4",
+"how": "nearest lot within 25 m of the directory's point",
+"lat": "40.8585624",
+"lon": "-73.8668613",
+"unitsres": "168"
+},
+"1703 UNIONPORT RD|10462": {},
+"1734 WILLIAMSBRIDGE RD|10461": {
+"bbl": "2041140035",
+"bldgclass": "C0",
+"how": "nearest lot within 25 m of the directory's point",
+"lat": "40.8495945",
+"lon": "-73.8504149",
+"unitsres": "3"
+},
+"18269 WEXFORD TERRACE|11432": {
+"bbl": "4098190030",
+"bldgclass": "A1",
+"how": "nearest lot within 25 m of the directory's point",
+"lat": "40.7089595",
+"lon": "-73.7935784",
+"unitsres": "1"
+},
+"1827 84 ST|11214": {},
+"18606 HILLSIDE AVE|11432": {},
+"1880 LAFAYETTE AVE|10473": {},
+"195 WORTH ST|10013": {
+"bbl": "1001640058",
+"bldgclass": "K4",
+"how": "nearest lot within 25 m of the directory's point",
+"lat": "40.7138876",
+"lon": "-73.9991920",
+"unitsres": "2"
+},
+"199-05 34 AVE 2FL|11357": {
+"bbl": "4060740033",
+"bldgclass": "A5",
+"how": "nearest lot within 25 m of the directory's point",
+"lat": "40.7664873",
+"lon": "-73.7892088",
+"unitsres": "1"
+},
+"2 RUSSELL PL|11375": {
+"bbl": "4032700001",
+"bldgclass": "W1",
+"how": "same house number and street in the same ZIP",
+"lat": "40.7155569",
+"lon": "-73.8433856",
+"unitsres": "0"
+},
+"2 W 64 ST|10023": {},
+"20944 26 AVE # 1H|11360": {},
+"2099 FOREST AVE|10303": {
+"bbl": "5012340052",
+"bldgclass": "I7",
+"how": "same house number and street in the same ZIP",
+"lat": "40.6277288",
+"lon": "-74.1590489",
+"unitsres": "0"
+},
+"21010 HORACE HARDING EXPWAY|11364": {},
+"21106 48 AVE|11364": {
+"bbl": "4073700001",
+"bldgclass": "M9",
+"how": "same house number and street in the same ZIP",
+"lat": "40.7549543",
+"lon": "-73.7694079",
+"unitsres": "0"
+},
+"214 W 92 ST #3B|10025": {},
+"214-22 42 AVE|11361": {},
+"21703 MERRICK BLVD|11413": {
+"bbl": "4129560027",
+"bldgclass": "B2",
+"how": "nearest lot within 25 m of the directory's point",
+"lat": "40.6801322",
+"lon": "-73.7510880",
+"unitsres": "2"
+},
+"222 E 28 ST|11226": {
+"bbl": "3049200033",
+"bldgclass": "B1",
+"how": "nearest lot within 25 m of the directory's point",
+"lat": "40.6456608",
+"lon": "-73.9439005",
+"unitsres": "2"
+},
+"2267 HUGHES AVE|10457": {
+"bbl": "2030860017",
+"bldgclass": "C0",
+"how": "nearest lot within 25 m of the directory's point",
+"lat": "40.8518688",
+"lon": "-73.8882266",
+"unitsres": "3"
+},
+"2319 3 AVE APT 1705|10035": {},
+"240 E TREMONT OFC 7|10457": {},
+"240 W 37 ST|10018": {
+"bbl": "1007860068",
+"bldgclass": "O6",
+"how": "same house number and street in the same ZIP",
+"lat": "40.7534117",
+"lon": "-73.9910488",
+"unitsres": "0"
+},
+"2408 5 ST|11554": {
+"bbl": "4054310041",
+"bldgclass": "B1",
+"how": "nearest lot within 25 m of the directory's point",
+"lat": "40.7544741",
+"lon": "-73.8134263",
+"unitsres": "2"
+},
+"248-12 NORTHERN BLVD|11362": {
+"bbl": "4082140008",
+"bldgclass": "K2",
+"how": "same house number and street in the same ZIP",
+"lat": "40.7669133",
+"lon": "-73.7385941",
+"unitsres": "0"
+},
+"2525 WILLIAMSBRIDGE RD|10469": {
+"bbl": "2044500089",
+"bldgclass": "K1",
+"how": "nearest lot within 25 m of the directory's point",
+"lat": "40.8635479",
+"lon": "-73.8585541",
+"unitsres": "0"
+},
+"27-35 CRESCENT ST|11101": {},
+"275 JAY ST|11201": {},
+"2807 WHITE PLAINS RD|10467": {
+"bbl": "2045080072",
+"bldgclass": "K1",
+"how": "nearest lot within 25 m of the directory's point",
+"lat": "40.8668057",
+"lon": "-73.8676727",
+"unitsres": "0"
+},
+"304 BOND ST|11231": {
+"bbl": "3004300039",
+"bldgclass": "S2",
+"how": "same house number and street in the same ZIP",
+"lat": "40.6803598",
+"lon": "-73.9895299",
+"unitsres": "2"
+},
+"3041 BROADWAY|10027": {},
+"3089 32 ST|11102": {
+"bbl": "4006250024",
+"bldgclass": "C1",
+"how": "nearest lot within 25 m of the directory's point",
+"lat": "40.7646574",
+"lon": "-73.9206460",
+"unitsres": "7"
+},
+"31-38 137 ST STE 101|11354": {
+"bbl": "4044097502",
+"bldgclass": "RM",
+"how": "same house number and street in the same ZIP",
+"lat": "40.7684589",
+"lon": "-73.8313910",
+"unitsres": "16"
+},
+"3127 DECATUR AVE|10467": {
+"bbl": "2033490046",
+"bldgclass": "K1",
+"how": "nearest lot within 25 m of the directory's point",
+"lat": "40.8721301",
+"lon": "-73.8773524",
+"unitsres": "0"
+},
+"3212 202 ST|11361": {
+"bbl": "4060310011",
+"bldgclass": "A5",
+"how": "same house number and street in the same ZIP",
+"lat": "40.7697836",
+"lon": "-73.7876424",
+"unitsres": "1"
+},
+"33-70 PRINCE ST #CA-19|11354": {
+"bbl": "4049467501",
+"bldgclass": "RB",
+"how": "same house number and street in the same ZIP",
+"lat": "40.7646309",
+"lon": "-73.8339421",
+"unitsres": "0"
+},
+"3301 UNION ST|11354": {
+"bbl": "4049810016",
+"bldgclass": "M1",
+"how": "same house number and street in the same ZIP",
+"lat": "40.7677492",
+"lon": "-73.8266744",
+"unitsres": "0"
+},
+"3311 CHURCH AVE|11203": {
+"bbl": "3048700037",
+"bldgclass": "K4",
+"how": "same house number and street in the same ZIP",
+"lat": "40.6512173",
+"lon": "-73.9462347",
+"unitsres": "1"
+},
+"333 E 30 ST APT 8L|10016": {
+"bbl": "1009367501",
+"bldgclass": "RM",
+"how": "same house number and street in the same ZIP",
+"lat": "40.7426720",
+"lon": "-73.9757058",
+"unitsres": "1117"
+},
+"3408 36 AVE|11106": {
+"bbl": "4006380046",
+"bldgclass": "C7",
+"how": "nearest lot within 25 m of the directory's point",
+"lat": "40.7553676",
+"lon": "-73.9266596",
+"unitsres": "27"
+},
+"35-01 UNION ST|11354": {
+"bbl": "4050020001",
+"bldgclass": "W1",
+"how": "same house number and street in the same ZIP",
+"lat": "40.7648702",
+"lon": "-73.8268299",
+"unitsres": "0"
+},
+"3515 108 ST|11368": {
+"bbl": "4017510038",
+"bldgclass": "S3",
+"how": "same house number and street in the same ZIP",
+"lat": "40.7549905",
+"lon": "-73.8601851",
+"unitsres": "3"
+},
+"3520 UNION ST|11354": {
+"bbl": "4049610023",
+"bldgclass": "S9",
+"how": "same house number and street in the same ZIP",
+"lat": "40.7648532",
+"lon": "-73.8282847",
+"unitsres": "6"
+},
+"360 W 21 ST|10011": {},
+"361 VAN SICLEN AVE # 361|11207": {
+"bbl": "3040260005",
+"bldgclass": "M1",
+"how": "same house number and street in the same ZIP",
+"lat": "40.6709338",
+"lon": "-73.8895681",
+"unitsres": "0"
+},
+"378 E 139 ST APT 3E|10454": {
+"bbl": "2023010021",
+"bldgclass": "C4",
+"how": "same house number and street in the same ZIP",
+"lat": "40.8098401",
+"lon": "-73.9231353",
+"unitsres": "10"
+},
+"39-50 DOUGLASTON PKWY|11363": {},
+"3925 65 ST|11377": {
+"bbl": "4012970017",
+"bldgclass": "D6",
+"how": "same house number and street in the same ZIP",
+"lat": "40.7453312",
+"lon": "-73.8991094",
+"unitsres": "47"
+},
+"3931 KINGS HWY|11234": {
+"bbl": "3078120008",
+"bldgclass": "Z8",
+"how": "nearest lot within 25 m of the directory's point",
+"lat": "40.6234654",
+"lon": "-73.9365560",
+"unitsres": "0"
+},
+"400 GLENMORE AVE|11207": {},
+"41-32 58 ST|11377": {
+"bbl": "4013280072",
+"bldgclass": "W2",
+"how": "same house number and street in the same ZIP",
+"lat": "40.7435541",
+"lon": "-73.9074015",
+"unitsres": "0"
+},
+"4160 KISSENA BLVD|11355": {},
+"42 PROSPECT PL|11217": {
+"bbl": "3011360044",
+"bldgclass": "C6",
+"how": "nearest lot within 25 m of the directory's point",
+"lat": "40.6807301",
+"lon": "-73.9717408",
+"unitsres": "8"
+},
+"4302 38 ST|11101": {
+"bbl": "4002200023",
+"bldgclass": "E1",
+"how": "same house number and street in the same ZIP",
+"lat": "40.7456434",
+"lon": "-73.9272152",
+"unitsres": "0"
+},
+"440 LAFAYETTE ST #4G|10003": {
+"bbl": "1005450037",
+"bldgclass": "C7",
+"how": "nearest lot within 25 m of the directory's point",
+"lat": "40.7294034",
+"lon": "-73.9924051",
+"unitsres": "14"
+},
+"440 OVINGTON AVE|11209": {
+"bbl": "3058920024",
+"bldgclass": "W2",
+"how": "same house number and street in the same ZIP",
+"lat": "40.6329227",
+"lon": "-74.0229284",
+"unitsres": "0"
+},
+"4505 48 AVE|11377": {},
+"4511 149 ST|11355": {
+"bbl": "4054320067",
+"bldgclass": "M1",
+"how": "same house number and street in the same ZIP",
+"lat": "40.7556639",
+"lon": "-73.8125314",
+"unitsres": "0"
+},
+"4601 43 AVE|11104": {
+"bbl": "4001370004",
+"bldgclass": "D6",
+"how": "nearest lot within 25 m of the directory's point",
+"lat": "40.7451705",
+"lon": "-73.9179481",
+"unitsres": "106"
+},
+"467 E 138 ST|10454": {
+"bbl": "2022830074",
+"bldgclass": "S2",
+"how": "same house number and street in the same ZIP",
+"lat": "40.8084248",
+"lon": "-73.9205432",
+"unitsres": "2"
+},
+"47-09 30 ST|11101": {
+"bbl": "4002830022",
+"bldgclass": "F5",
+"how": "same house number and street in the same ZIP",
+"lat": "40.7428689",
+"lon": "-73.9374167",
+"unitsres": "0"
+},
+"474 WYONA ST|11207": {
+"bbl": "3037910049",
+"bldgclass": "C0",
+"how": "same house number and street in the same ZIP",
+"lat": "40.6668491",
+"lon": "-73.8919287",
+"unitsres": "3"
+},
+"475 S FRANKLIN ST|11550": {},
+"4907 69 ST|11377": {
+"bbl": "4024350014",
+"bldgclass": "G2",
+"how": "nearest lot within 25 m of the directory's point",
+"lat": "40.7374064",
+"lon": "-73.8952495",
+"unitsres": "0"
+},
+"502 W 126 ST|10027": {
+"bbl": "1019820030",
+"bldgclass": "S2",
+"how": "same house number and street in the same ZIP",
+"lat": "40.8141556",
+"lon": "-73.9560812",
+"unitsres": "2"
+},
+"550 WASHINGTON AVE|11238": {},
+"551 FORT WASHINGTON AVE|10033": {},
+"56 AVE|11364": {},
+"562 WOODWARD AVE|11385": {
+"bbl": "4034060040",
+"bldgclass": "S2",
+"how": "same house number and street in the same ZIP",
+"lat": "40.7066329",
+"lon": "-73.9090795",
+"unitsres": "2"
+},
+"595 CLASSON AVE|11238": {},
+"6 W 96 ST|10025": {},
+"6002 138 ST|11355": {
+"bbl": "4051730119",
+"bldgclass": "B3",
+"how": "nearest lot within 25 m of the directory's point",
+"lat": "40.7458445",
+"lon": "-73.8202678",
+"unitsres": "2"
+},
+"6010 67 AVE|11385": {
+"bbl": "4035130026",
+"bldgclass": "B1",
+"how": "nearest lot within 25 m of the directory's point",
+"lat": "40.7041598",
+"lon": "-73.8990888",
+"unitsres": "2"
+},
+"6111 220 ST|11364": {
+"bbl": "4076100071",
+"bldgclass": "M1",
+"how": "same house number and street in the same ZIP",
+"lat": "40.7484027",
+"lon": "-73.7574303",
+"unitsres": "0"
+},
+"619 LEXINGTON AVE|10022": {},
+"634 PROSPECT PL|11216": {
+"bbl": "3012240067",
+"bldgclass": "C1",
+"how": "nearest lot within 25 m of the directory's point",
+"lat": "40.6750596",
+"lon": "-73.9551345",
+"unitsres": "16"
+},
+"6502 CENTRAL AVE|11385": {
+"bbl": "4036770002",
+"bldgclass": "C2",
+"how": "nearest lot within 25 m of the directory's point",
+"lat": "40.7024026",
+"lon": "-73.8894727",
+"unitsres": "6"
+},
+"6702 WOODSIDE AVE|11377": {
+"bbl": "4013450016",
+"bldgclass": "W2",
+"how": "same house number and street in the same ZIP",
+"lat": "40.7427714",
+"lon": "-73.8971718",
+"unitsres": "0"
+},
+"6907 COOPER AVE|11385": {
+"bbl": "4037030003",
+"bldgclass": "C3",
+"how": "nearest lot within 25 m of the directory's point",
+"lat": "40.7009474",
+"lon": "-73.8834306",
+"unitsres": "4"
+},
+"7 MOTT ST FL 4|10013": {},
+"70 GROVE AVE|10302": {
+"bbl": "5010790058",
+"bldgclass": "B3",
+"how": "same house number and street in the same ZIP",
+"lat": "40.6381888",
+"lon": "-74.1358085",
+"unitsres": "2"
+},
+"70 W 107 ST|10025": {
+"bbl": "1018427503",
+"bldgclass": "RM",
+"how": "same house number and street in the same ZIP",
+"lat": "40.7995448",
+"lon": "-73.9620865",
+"unitsres": "5"
+},
+"7606 41 AVE|11373": {},
+"7904 16 AVE|11214": {
+"bbl": "3062700039",
+"bldgclass": "S2",
+"how": "same house number and street in the same ZIP",
+"lat": "40.6140599",
+"lon": "-74.0035838",
+"unitsres": "2"
+},
+"7911 CALDWELL AVE|11379": {
+"bbl": "4029160037",
+"bldgclass": "A5",
+"how": "nearest lot within 25 m of the directory's point",
+"lat": "40.7262455",
+"lon": "-73.8777833",
+"unitsres": "1"
+},
+"8045 WINCHESTER BLVD BLDG 68|11427": {
+"bbl": "4085620065",
+"bldgclass": "A5",
+"how": "nearest lot within 25 m of the directory's point",
+"lat": "40.7422864",
+"lon": "-73.7206541",
+"unitsres": "1"
+},
+"81-10 35 AVE|11372": {
+"bbl": "4014560004",
+"bldgclass": "M3",
+"how": "nearest lot within 25 m of the directory's point",
+"lat": "40.7516468",
+"lon": "-73.8844355",
+"unitsres": "0"
+},
+"9210 217 ST|11428": {
+"bbl": "4107510018",
+"bldgclass": "A1",
+"how": "nearest lot within 25 m of the directory's point",
+"lat": "40.7256516",
+"lon": "-73.7315510",
+"unitsres": "1"
+},
+"939 83 ST|11228": {
+"bbl": "3060110040",
+"bldgclass": "M3",
+"how": "nearest lot within 25 m of the directory's point",
+"lat": "40.6202863",
+"lon": "-74.0191202",
+"unitsres": "0"
+},
+"94-79 SPRINGFIELD BLVD|11428": {
+"bbl": "4107190039",
+"bldgclass": "K1",
+"how": "nearest lot within 25 m of the directory's point",
+"lat": "40.7257040",
+"lon": "-73.7400365",
+"unitsres": "0"
+},
+"95 AVE # 108|11419": {
+"bbl": "4094820106",
+"bldgclass": "V0",
+"how": "same house number and street in the same ZIP",
+"lat": "40.6956632",
+"lon": "-73.8141066",
+"unitsres": "0"
+},
+"9520 SEAVIEW AVE STE 2|11236": {
+"bbl": "3083180006",
+"bldgclass": "O2",
+"how": "same house number and street in the same ZIP",
+"lat": "40.6327740",
+"lon": "-73.8905175",
+"unitsres": "0"
+},
+"9915 SPRINGFIELD BLVD|11429": {
+"bbl": "4107820001",
+"bldgclass": "M1",
+"how": "same house number and street in the same ZIP",
+"lat": "40.7151613",
+"lon": "-73.7352042",
+"unitsres": "0"
+}
+}

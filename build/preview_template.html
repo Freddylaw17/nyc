@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>New York City church map: preview, three denominations only</title>
+<style>
+:root{--ink:#17192a;--ink2:#4a4d63;--line:#d9d7d0;--paper:#faf8f3;--card:#ffffff;--teal:#0f7c86;--warn:#8a5a00;--warnbg:#fff4d6;
+--cath:#b23a3a;--epis:#7d3c98;--pres:#c98a00;--water:#dfe9ee;
+--f-display:"Bricolage Grotesque","Public Sans",system-ui,sans-serif;--f-body:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:var(--f-body);color:var(--ink);background:var(--paper);font-size:15px;line-height:1.45;display:flex;flex-direction:column}
+header{padding:14px 20px 10px;border-bottom:1px solid var(--line);background:var(--card)}
+h1{font-family:var(--f-display);font-size:22px;margin:0;font-weight:800;letter-spacing:-.01em}
+h1 span{font-family:var(--f-mono);font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;background:var(--ink);color:#fff;padding:3px 7px;border-radius:3px;vertical-align:middle;margin-left:8px}
+.sub{color:var(--ink2);margin:3px 0 0;font-size:14px}
+.warn{background:var(--warnbg);border-bottom:1px solid #ecd28a;color:#4d3300;padding:9px 20px;font-size:14px}
+.warn b{color:var(--warn)}
+main{flex:1;display:grid;grid-template-columns:1fr 360px;min-height:0}
+#mapwrap{position:relative;background:var(--water);min-height:420px;overflow:hidden;touch-action:none}
+svg#map{width:100%;height:100%;display:block;cursor:grab}
+svg#map.drag{cursor:grabbing}
+.nta{stroke:#fff;stroke-width:.6;vector-effect:non-scaling-stroke}
+.nta:hover{stroke:var(--ink);stroke-width:1.4}
+.nta.sel{stroke:var(--ink);stroke-width:2}
+.dot{stroke:#fff;stroke-width:1;vector-effect:non-scaling-stroke;cursor:pointer}
+.dot.sel{stroke:var(--ink);stroke-width:2.5}
+.zoom{position:absolute;left:12px;top:12px;display:flex;flex-direction:column;gap:4px}
+.zoom button{width:36px;height:36px;border:1px solid var(--line);background:var(--card);border-radius:6px;font-size:18px;font-family:var(--f-mono);color:var(--ink);cursor:pointer}
+.zoom button:hover{border-color:var(--ink)}
+.legend{position:absolute;left:12px;bottom:12px;background:rgba(255,255,255,.95);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:12.5px;max-width:260px}
+.legend h3{margin:0 0 6px;font-size:12.5px;font-weight:700}
+.sw{display:flex;align-items:center;gap:7px;margin:2px 0;font-family:var(--f-mono);font-size:11.5px}
+.sw i{width:16px;height:11px;border-radius:2px;flex:none;border:1px solid rgba(0,0,0,.12)}
+aside{border-left:1px solid var(--line);background:var(--card);overflow:auto;padding:16px 18px 24px}
+aside h2{font-family:var(--f-display);font-size:15px;margin:18px 0 8px;font-weight:700}
+aside h2:first-child{margin-top:0}
+label.row{display:flex;align-items:center;gap:8px;padding:4px 0;cursor:pointer}
+label.row .n{margin-left:auto;font-family:var(--f-mono);font-size:12.5px;color:var(--ink2)}
+.key{width:11px;height:11px;border-radius:50%;flex:none}
+select,input[type=search]{width:100%;font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink)}
+select:focus,input:focus,button:focus-visible{outline:2px solid var(--teal);outline-offset:1px}
+#results{list-style:none;margin:6px 0 0;padding:0}
+#results li button{display:block;width:100%;text-align:left;border:0;background:none;font:inherit;padding:6px 4px;border-bottom:1px solid var(--line);cursor:pointer;color:var(--ink)}
+#results li button:hover{background:var(--paper)}
+#results small{color:var(--ink2);display:block}
+#detail{border:1px solid var(--line);border-radius:8px;padding:12px 14px;background:var(--paper);min-height:86px}
+#detail h3{margin:0 0 2px;font-size:16px;font-family:var(--f-display)}
+#detail .tag{font-family:var(--f-mono);font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink2)}
+#detail dl{margin:8px 0 0;display:grid;grid-template-columns:auto 1fr;gap:3px 12px;font-size:13.5px}
+#detail dt{color:var(--ink2)}#detail dd{margin:0;font-variant-numeric:tabular-nums}
+#detail a{color:var(--teal)}
+.muted{color:var(--ink2);font-size:13.5px}
+ul.lim{margin:6px 0 0;padding-left:18px;font-size:13.5px;color:var(--ink2)}
+ul.lim li{margin:3px 0}
+footer{font-size:12.5px;color:var(--ink2);margin-top:18px;border-top:1px solid var(--line);padding-top:12px}
+@media (max-width:860px){main{grid-template-columns:1fr;grid-template-rows:62vh auto}aside{border-left:0;border-top:1px solid var(--line)}body{height:auto}html{height:auto}}
+</style>
+</head>
+<body>
+<header>
+  <h1>New York City church map <span>Preview</span></h1>
+  <p class="sub">Congregations from three official directories, over neighbourhood measures from public data. Work in progress, 11 December 2026.</p>
+</header>
+<div class="warn" role="note"><b>Not a full list of churches.</b> This preview shows Catholic, Episcopal and Presbyterian (PCUSA) congregations only: <span id="wtotal"></span> of at least 3,144 Christian congregations counted in the city in 2020. An empty neighbourhood here means "not yet collected", not "no church". Do not use it to compare neighbourhoods.</div>
+<main>
+  <div id="mapwrap">
+    <svg id="map" role="img" aria-label="Map of New York City neighbourhoods with congregations shown as dots. The same congregations can be found with the search box."><g id="g-nta"></g><g id="g-dot"></g></svg>
+    <div class="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">&minus;</button><button id="zre" aria-label="Show whole city" title="Whole city">&#9633;</button></div>
+    <div class="legend" id="legend"></div>
+  </div>
+  <aside>
+    <h2>Selected</h2>
+    <div id="detail" aria-live="polite"><p class="muted" style="margin:0">Select a dot or a neighbourhood.</p></div>
+
+    <h2>Congregations</h2>
+    <div id="denoms"></div>
+    <p class="muted" id="nocoord"></p>
+
+    <h2>Shade neighbourhoods by</h2>
+    <select id="measure" aria-label="Neighbourhood measure">
+      <option value="none">Nothing (plain map)</option>
+      <option value="fb">Born outside the United States, %</option>
+      <option value="pov">Below the poverty line, %</option>
+      <option value="lep">Limited English, %</option>
+      <option value="svi">Social Vulnerability Index (0 to 1)</option>
+    </select>
+    <p class="muted" id="mnote"></p>
+
+    <h2>Find a congregation</h2>
+    <input type="search" id="q" placeholder="Name, street or neighbourhood" aria-label="Find a congregation">
+    <ul id="results"></ul>
+
+    <h2>What this preview cannot tell you</h2>
+    <ul class="lim">
+      <li>Baptist, Pentecostal, Methodist, Lutheran, Orthodox, independent and most immigrant congregations are missing.</li>
+      <li>Every dot comes from a diocese's or presbytery's own list. None has been checked on the street.</li>
+      <li>A dot marks where the directory places the congregation. It does not show that worship takes place there today.</li>
+      <li>Some dots sit on the church's tax lot, some at a nearby address; the detail panel says which.</li>
+      <li>Neighbourhood figures are survey estimates with a margin of error, shown as &plusmn;.</li>
+      <li>There is no measure of religion: the United States census does not ask.</li>
+    </ul>
+
+    <footer>
+      Sources: Archdiocese of New York; Diocese of Brooklyn; Episcopal Asset Map and Diocese of Long Island; Presbytery of New York City; NYC Department of City Planning (PLUTO, 2020 Neighborhood Tabulation Areas); U.S. Census Bureau, American Community Survey 2020&ndash;2024; CDC/ATSDR Social Vulnerability Index 2022. City-wide count from the 2020 U.S. Religion Census (ASARB).<br>Method and files: github.com/Freddylaw17/nyc
+    </footer>
+  </aside>
+</main>
+<script>
+const D=/*DATA*/;
+const NS='http://www.w3.org/2000/svg',$=s=>document.querySelector(s);
+const svg=$('#map'),gN=$('#g-nta'),gD=$('#g-dot');
+const DEN={C:['Catholic','var(--cath)'],E:['Episcopal','var(--epis)'],P:['Presbyterian (PCUSA)','var(--pres)']};
+const RAMP=['#e3f1ef','#b3dad7','#79bcbb','#3a969d','#0d6670'];
+const MEAS={fb:['Born outside the United States','%'],pov:['Below the poverty line','%'],lep:['Speak English less than "very well"','%'],svi:['Social Vulnerability Index','']};
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+$('#wtotal').textContent=D.total.toLocaleString();
+
+/* ---- draw */
+let minx=1e9,miny=1e9,maxx=-1e9,maxy=-1e9;
+D.ntas.forEach(n=>{const p=document.createElementNS(NS,'path');p.setAttribute('d',n.d);p.setAttribute('class','nta');p.setAttribute('fill-rule','evenodd');n.el=p;gN.appendChild(p);
+  n.d.replace(/(-?[\d.]+),(-?[\d.]+)/g,(m,x,y)=>{x=+x;y=+y;if(x<minx)minx=x;if(x>maxx)maxx=x;if(y<miny)miny=y;if(y>maxy)maxy=y});
+  p.addEventListener('click',e=>{if(!moved)showNta(n)})});
+D.cong.forEach(c=>{const o=document.createElementNS(NS,'circle');o.setAttribute('cx',c.x);o.setAttribute('cy',c.y);o.setAttribute('class','dot');o.setAttribute('fill',DEN[c.g][1]);
+  const t=document.createElementNS(NS,'title');t.textContent=c.n;o.appendChild(t);c.el=o;gD.appendChild(o);o.addEventListener('click',e=>{e.stopPropagation();if(!moved)showCong(c)})});
+const FULL=[minx-20,miny-20,maxx-minx+40,maxy-miny+40];let vb=FULL.slice();
+function apply(){svg.setAttribute('viewBox',vb.join(' '));const r=svg.getBoundingClientRect();if(!r.width)return;
+  const k=Math.max(vb[2]/r.width,vb[3]/r.height);const base=r.width<520?2.4:3.2;const rad=Math.max(base,Math.min(6,base*Math.sqrt(FULL[2]/vb[2])))*k;
+  D.cong.forEach(c=>c.el.setAttribute('r',rad))}
+function zoomAt(f,cx,cy){const w=Math.min(FULL[2]*1.2,Math.max(FULL[2]/40,vb[2]*f)),h=w*vb[3]/vb[2];
+  vb=[cx-(cx-vb[0])*w/vb[2],cy-(cy-vb[1])*h/vb[3],w,h];apply()}
+function pt(e){const r=svg.getBoundingClientRect(),k=Math.max(vb[2]/r.width,vb[3]/r.height);
+  return [vb[0]+vb[2]/2+(e.clientX-r.left-r.width/2)*k,vb[1]+vb[3]/2+(e.clientY-r.top-r.height/2)*k,k]}
+svg.addEventListener('wheel',e=>{e.preventDefault();const p=pt(e);zoomAt(e.deltaY>0?1.25:0.8,p[0],p[1])},{passive:false});
+const ptrs=new Map();let moved=false,pinch=0;
+svg.addEventListener('pointerdown',e=>{ptrs.set(e.pointerId,[e.clientX,e.clientY]);moved=false;if(ptrs.size==2){const a=[...ptrs.values()];pinch=Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1])}});
+svg.addEventListener('pointermove',e=>{if(!ptrs.has(e.pointerId))return;const o=ptrs.get(e.pointerId),dx=e.clientX-o[0],dy=e.clientY-o[1];
+  if(Math.abs(dx)+Math.abs(dy)>3&&!moved){moved=true;svg.classList.add('drag');try{svg.setPointerCapture(e.pointerId)}catch(_){}}
+  if(!moved)return;ptrs.set(e.pointerId,[e.clientX,e.clientY]);
+  if(ptrs.size==1){const k=pt(e)[2];vb[0]-=dx*k;vb[1]-=dy*k;apply()}
+  else if(ptrs.size==2){const a=[...ptrs.values()],d=Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1]);if(pinch){const p=pt({clientX:(a[0][0]+a[1][0])/2,clientY:(a[0][1]+a[1][1])/2});zoomAt(pinch/d,p[0],p[1])}pinch=d}});
+const up=e=>{ptrs.delete(e.pointerId);svg.classList.remove('drag');setTimeout(()=>moved=false,0)};
+svg.addEventListener('pointerup',up);svg.addEventListener('pointercancel',up);
+$('#zin').onclick=()=>zoomAt(.6,vb[0]+vb[2]/2,vb[1]+vb[3]/2);$('#zout').onclick=()=>zoomAt(1.6,vb[0]+vb[2]/2,vb[1]+vb[3]/2);$('#zre').onclick=()=>{vb=FULL.slice();apply()};
+addEventListener('resize',apply);
+
+/* ---- denominations */
+const on={C:true,E:true,P:true};
+$('#denoms').innerHTML=Object.keys(DEN).map(k=>`<label class="row"><input type="checkbox" data-k="${k}" checked><span class="key" style="background:${DEN[k][1]}"></span>${DEN[k][0]}<span class="n">${D.cong.filter(c=>c.g==k).length}</span></label>`).join('');
+$('#denoms').addEventListener('change',e=>{on[e.target.dataset.k]=e.target.checked;D.cong.forEach(c=>c.el.style.display=on[c.g]?'':'none');search()});
+$('#nocoord').textContent=D.nocoord+' more congregations are in the table but have no map point yet (known by ZIP code only).';
+
+/* ---- shading */
+function shade(){const m=$('#measure').value,L=$('#legend');
+  if(m=='none'){D.ntas.forEach(n=>n.el.setAttribute('fill',n.res?'#f1eee6':'#dcdad2'));
+    L.innerHTML='<h3>Neighbourhoods</h3><div class="sw"><i style="background:#f1eee6"></i>residential</div><div class="sw"><i style="background:#dcdad2"></i>park, airport, cemetery</div>';$('#mnote').textContent='';return}
+  const v=D.ntas.filter(n=>n.res&&n.m[m][2]&&n.m[m][0]!=null).map(n=>n.m[m][0]).sort((a,b)=>a-b);
+  const br=[.2,.4,.6,.8].map(q=>v[Math.floor(q*v.length)]);
+  const cls=x=>br.filter(b=>x>=b).length;
+  D.ntas.forEach(n=>{const a=n.m[m];n.el.setAttribute('fill',!n.res?'#dcdad2':(!a[2]||a[0]==null)?'#f1eee6':RAMP[cls(a[0])])});
+  const f=x=>m=='svi'?x.toFixed(2):x.toFixed(1)+'%',e=[v[0],...br,v[v.length-1]];
+  L.innerHTML='<h3>'+esc(MEAS[m][0])+'</h3>'+RAMP.map((c,i)=>`<div class="sw"><i style="background:${c}"></i>${f(e[i])} to ${f(e[i+1])}</div>`).join('')+
+    '<div class="sw"><i style="background:#f1eee6"></i>too uncertain to show</div><div class="sw"><i style="background:#dcdad2"></i>not residential</div>';
+  $('#mnote').textContent=m=='svi'?'Mean of census-tract ranks within New York State; 1 is most vulnerable. Five equal groups of neighbourhoods.':'Five equal groups of the 197 residential neighbourhoods. Select a neighbourhood to see the margin of error.'}
+$('#measure').addEventListener('change',shade);
+
+/* ---- detail */
+let sel=null;
+function mark(el){if(sel)sel.classList.remove('sel');sel=el;if(el)el.classList.add('sel')}
+const PREC={building:'on the church\'s own tax lot',address:'at the directory address or a neighbouring religious lot',zip:'by ZIP code only'};
+function showCong(c){mark(c.el);
+  $('#detail').innerHTML=`<div class="tag">${esc(DEN[c.g][0])}</div><h3>${esc(c.n)}</h3><dl>
+  <dt>Body</dt><dd>${esc(c.dn)}</dd><dt>Address</dt><dd>${esc(c.a)}</dd><dt>Area</dt><dd>${esc(c.nt)}, ${esc(c.b)}</dd>
+  ${c.l?`<dt>Languages</dt><dd>${esc(c.l)}</dd>`:''}<dt>Placed</dt><dd>${PREC[c.p]||''}</dd>
+  <dt>Status</dt><dd>on an official list; not checked on the street</dd>
+  <dt>Source</dt><dd><a href="${esc(c.u)}" rel="noopener" target="_blank">directory page</a></dd></dl>`}
+function showNta(n){mark(n.el);
+  const here=D.cong.filter(c=>c.nt==n.n);const row=(k)=>{const a=n.m[k];if(a[0]==null)return'';
+    return `<dt>${esc(MEAS[k][0])}</dt><dd>${k=='svi'?a[0].toFixed(2):a[0].toFixed(1)+'% &plusmn; '+a[1].toFixed(1)}${a[2]?'':' (too uncertain to rely on)'}</dd>`};
+  $('#detail').innerHTML=`<div class="tag">Neighbourhood, ${esc(n.b)}</div><h3>${esc(n.n)}</h3>`+(n.res?`<dl><dt>Residents</dt><dd>${n.pop!=null?Math.round(n.pop).toLocaleString():'not given'}</dd>${row('fb')}${row('pov')}${row('lep')}${row('svi')}
+  <dt>Listed here</dt><dd>${here.length} of the three denominations' congregations. Others are not yet collected.</dd></dl>`:'<p class="muted" style="margin:8px 0 0">Not a residential area (park, airport or cemetery).</p>')}
+
+/* ---- search */
+function search(){const q=$('#q').value.trim().toLowerCase(),R=$('#results');if(q.length<2){R.innerHTML='';return}
+  const hit=D.cong.filter(c=>on[c.g]&&(c.n+' '+c.a+' '+c.nt).toLowerCase().includes(q)).slice(0,12);
+  R.innerHTML=hit.length?'':'<li class="muted">No congregation in this preview matches. It may simply not be collected yet.</li>';
+  hit.forEach(c=>{const li=document.createElement('li'),b=document.createElement('button');b.innerHTML=esc(c.n)+'<small>'+esc(c.nt)+', '+esc(c.b)+'</small>';
+    b.onclick=()=>{showCong(c);const w=FULL[2]/8,h=w*vb[3]/vb[2];vb=[c.x-w/2,c.y-h/2,w,h];apply()};li.appendChild(b);R.appendChild(li)})}
+$('#q').addEventListener('input',search);
+shade();apply();
+</script>
+</body>
+</html>

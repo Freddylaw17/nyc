@@ -1,0 +1,40 @@
+# Preview page
+
+`index.html` is a single self-contained file (no network requests unless the
+optional satellite layer is switched on). It follows the layout of the London
+map on churchmaps.org: top bar with Map / Findings / Compare table / Method
+views, side panel with Churches / Areas / Layers tabs, Leaflet map without
+tiles, legend card, church and neighbourhood cards, shareable link state.
+
+It is a **preview** of a sourced directory, not a census: 2,375 churches (1,029 from official directories, 1,346 confirmed by
+two independent public records) against at least 3,144 congregations counted in 2020, and it says so in a permanent
+notice. It carries `noindex`.
+
+Build: `python3 build/patch_preview_v2.py` (derives `build/preview_v2_template.html` from the v1 template), then
+`python3 build/make_preview_v2.py`. The build stops if a row has neither an official directory nor two records, carries an
+e-mail address or a clergy title with a personal name, matches a scope-rule name, or lies outside the city.
+Earlier versions: `build/make_preview_v1.py` (three denominations), `build/make_preview_v0.py` (SVG).
+
+Differences from London, all stated on the page: no ranking, finances,
+attendance or religion figures; no Gap Index; no transport/housing layers; no
+"Export image".
+
+Tested in headless Chromium at 1400x880 and 390x820: no script errors; search,
+filters, church card, neighbourhood card, area colouring, borough mode, legend
+highlight, table, panel hide, link state. Not tested: the satellite layer (tile
+host unreachable from the build machine), Safari, screen readers, real touch.
+
+v2, 12 December 2026, tested in headless Chromium at 1400x880 and 390x820: no script errors; family and evidence filters,
+search, church card (both tiers), neighbourhood card with the "one record only" count, findings, coverage table (16 bodies),
+compare table (2,375 rows), legend, no sideways scroll on the phone size. Not tested: satellite layer, Safari, screen
+readers, real touch, the "Report a correction" link (needs the repository's issue tracker to be open to the public).
+
+## Release, 12 December 2026 (owner's decision)
+The owner decided to publish the page with both tiers (2,424 churches: 1,093 from official directories, 1,331 confirmed by two
+records), knowing that launch threshold 3 is not met (see `phase5/README.md`: about one record-based row in four has a wrong
+place, name or family) and that ETHICS.md section 4 is not complete. The accuracy statement stays on the page's Method view.
+Changes for release: `noindex` removed; title and badge no longer say "preview"; the correction link on each card opens the
+Church Maps correction form (private) instead of a public issue; the build also writes `index.html` at the repository root,
+which GitHub Pages serves at churchmaps.org/nyc/ once Pages is switched on for this repository (Settings → Pages → main, root).
+Tested in headless Chromium at 1400x880 and 390x820: no script errors; count 2,424; Findings, Compare table, Method text,
+search ("Nazarene": 43). Not tested: the live URL, the form link's prefilled field, satellite layer, Safari, screen readers.
