@@ -47,3 +47,55 @@ File hashes
 - `raw/osm/gis_osm_pofw_free_1.dbf` sha256 bfb9f827a10af879… 588427 bytes
 - `raw/osm/gis_osm_pofw_a_free_1.shp` sha256 e6c08c73d8c20aa7… 1493228 bytes
 - `raw/osm/gis_osm_pofw_a_free_1.dbf` sha256 cb651d9a8076f0e2… 742707 bytes
+
+# Phase 5, step 2: how the lists overlap — 12 December 2026
+Built by `../build/make_coverage_v0.py` → `coverage_v0.csv`, `irs_linkage_v0.csv`, `linkage_handcheck_sample.csv`.
+
+Four independent lists now exist beside the three directories: the tax roll (owned church buildings), OpenStreetMap
+(volunteer map), Buildings filings (conversions to worship use), and IRS registrations (legal bodies).
+
+| | Religion Census 2020 | Tax-roll church lots | … also in OpenStreetMap | … with a filing stating worship use | OSM-only candidates | New lots with worship use, filed 2015 or later | Located places, all lists | ÷ census | IRS candidates | … linked to any located place |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Manhattan | 596 | 396 | 227 | 132 | 30 | 57 | 479 | 80% | 707 | 170 |
+| Bronx | 492 | 444 | 172 | 115 | 13 | 63 | 517 | 105% | 1,033 | 174 |
+| Brooklyn | 957 | 901 | 452 | 257 | 89 | 107 | 1,091 | 114% | 1,788 | 430 |
+| Queens | 927 | 714 | 428 | 246 | 70 | 105 | 881 | 95% | 1,626 | 336 |
+| Staten Island | 172 | 147 | 115 | 53 | 25 | 15 | 186 | 108% | 206 | 51 |
+| New York City | 3,144 | 2,602 | 1,394 | 803 | 227 | 347 | 3,154 | 100% | 5,360 | 1,161 |
+
+"Located places" = church lots + OpenStreetMap-only candidates + lots outside the lot table with a worship filing since
+2015 (46 of which coincide with an OpenStreetMap-only candidate and are counted once).
+
+## Reading
+1. **Located places now equal the Religion Census in total (3,154 against 3,144), and four boroughs are inside ±15%.
+   This does not pass the acceptance test.** The test is about congregations. These are places: some are closed, one
+   building can hold several congregations, and the census itself is a floor. Manhattan stays 20% short, as expected
+   where congregations rent theatres, schools and hotel rooms that leave no trace in any of these lists.
+2. **Only 22% of IRS candidate congregations (1,161 of 5,360) can be tied by name to a located place in the same ZIP.**
+   By decade of IRS recognition: 1940s 49%, 1960s 34%, 1980s 31%, 1990s 22%, 2000s 14%, 2010s 9%, 2020s 12%. By
+   tradition: Mainline 51%, Catholic 46%, Orthodox 41%, Historically Black 34%, Pentecostal 17%, Evangelical 16%.
+   The younger the body, and the more Pentecostal or independent, the less likely it is to have a findable place.
+   This is the measured shape of what the map is missing; it is not yet a count of it.
+3. The 4,199 unlinked IRS bodies cannot be split from here into "meets in a rented room", "no longer meets" and "name
+   or ZIP differs between lists". The street audit is what separates the first two.
+
+## Why no capture-recapture total is published
+The work instruction asked for a total with a confidence interval. Chapman's two-list estimator on OpenStreetMap places
+against IRS candidates gives about 15,300 (95% interval 14,400 to 16,100), nearly five times the census. The figure is
+rejected, not published in the CSV, for three reasons that all push it upward: the IRS list keeps bodies that no longer
+exist (the method assumes a closed population); linkage by name misses true matches (measured below); and a mailing
+ZIP often differs from the worship ZIP. A defensible total needs each list's recall measured on the street-audit
+tracts, then a stratified estimate. That is the purpose of `street_audit_plan.md`.
+
+## Linkage check
+`../build/linkname.py` links names within a ZIP. Three hand-read samples of 40 linked pairs: the first two rules gave
+25 and 23 clearly right out of 40, so the rule was tightened twice; the third rule (as committed) gave 38 right, 2 wrong
+(95%). Among 40 unlinked IRS bodies in the third sample, at least 3 had a true match in the same ZIP that the rule
+missed (a misspelling, a word order, an extra word). So the committed rule is precise but misses links, and 22% is a
+lower bound on the true linked share. Matches across ZIP codes are not attempted.
+
+# Phase 5, step 3: street audit — plan only
+`street_audit_plan.md`, sample `street_audit_sample_v0.csv` (40 tracts, seed 20261212). Not started; needs a person in
+New York.
+
+File hashes: `coverage_v0.csv` c7f22ffc6a5db76d…, `irs_linkage_v0.csv` 195e10f79d669165…, `street_audit_sample_v0.csv` d8a433dadee3b159…

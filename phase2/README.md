@@ -98,3 +98,65 @@ Limits
 - 104 features have no name.
 - A feature in OpenStreetMap is not evidence that a congregation meets there today.
 - The link distances (60 m, 80 m, 150 m) have not been checked on a hand sample.
+
+## Step 6: Buildings filings that show worship use (`dob_worship_v0.csv`, built by `../build/make_dob_worship_v0.py`), 12 December 2026
+**Change of plan, stated plainly.** The step was to use certificates of occupancy. The City's two open certificate files
+(`bs8b-p36w`, `pkdm-hqz6`) carry no field for use or occupancy group, so they cannot show worship. Job filings can: each
+has the applicant's description of the work and the owner's organisation name. Sources: `ic3t-wcy2` (1989 to the 2020s,
+35,119 filings kept) and `w9ak-ipjd` (DOB NOW, 6,613 kept), fetched by `../build/fetch_dob_worship.py`.
+
+| Result | Lots |
+|---|---|
+| Lots with any worship evidence | 6,043 |
+| … already in the lot table as a church building (class M1, any faith by name) | 2,112 |
+| … already in the lot table, other religious lot | 1,229 |
+| … **not in the lot table** | 2,702 |
+| of those: a filing describes work on a church or house of worship | 753 (Brooklyn 249, Queens 221, Bronx 143, Manhattan 112, Staten Island 28) |
+| of those: only the owner is a church (housing, houses, land: use not stated) | 1,769 |
+| of those: church removed (converted or demolished) | 112 |
+| of those: accessory only (parking, parish house) | 68 |
+
+The 753 are the catch of this step: buildings that are not church buildings on the tax roll, where a filing says
+"convert store to church", "legalize house of worship on 1st floor" and the like. Last filing: 347 in 2015 or later,
+237 in 2005 to 2014, 169 older. Only 275 carry a church's name; the rest are filed by a landlord.
+
+Events found across all lots: 866 lots with a filing that creates or legalises a church (1990s 155, 2000s 226,
+2010s 294, 2020s 190); 145 lots where the latest evidence is the church's conversion or demolition (1990s 13, 2000s 25,
+2010s 52, 2020s 55). Of the 2,602 Christian-named church lots, 1,809 have a filing and 12 read as removed: these 12
+should be checked first, since the tax roll still classes them as churches.
+
+Hand check (50 "not in the lot table" lots drawn at random, seed 20261212, against the first version of the rules):
+31 showed worship use on the lot at the time of filing, 8 showed the church being demolished or converted away,
+7 were accessory (parking, parish house), 3 could not be judged from the text, 1 was false ("cathedral ceiling" in a
+house). The rules were then changed to separate removals and accessory work and to fix the false match; **the changed
+rules have not been re-checked on a fresh sample.**
+
+Limits
+- A filing shows a church at that address in that year. It does not show the church is there now, and it does not name
+  the congregation in most cases.
+- A congregation that rents a room and never needs a permit is absent. This list catches conversions, not sub-lets.
+- Code or zoning status is deliberately not carried into the output (see `../ETHICS.md` rule 5).
+- Raw filings are not committed (27 MB; the owner-name field can hold a private person's name). Re-fetch with the script.
+  sha256 at fetch: `jobs_worship_bis.json` 976ebfd4ba1125b6…, `jobs_worship_now.json` 1bfd260b7ae043d8…
+
+## Step 7: IRS church registrations (`irs_bmf_v0.csv`, built by `../build/make_irs_bmf_v0.py`), 12 December 2026
+Source: IRS Exempt Organizations Business Master File, New York State (`www.irs.gov/pub/irs-soi/eo_ny.csv`, public
+domain, 125,979 rows, sha256 585089780bf902fe…, read 12 December 2026).
+
+| Result | Number |
+|---|---|
+| Religious organisations with a New York City mailing ZIP | 13,921 (11,690 classed by the IRS as a church) |
+| Sorted by name: Christian 6,139; Jewish 4,366; Muslim 305; other faiths 345; unclear or not an organisation name 2,563; left out or Oneness pattern 203 | |
+| **Candidate Christian congregations** (IRS church class, Christian name or a denominational group ruling, not a school, order, fund or office, not left out by scope) | **5,360**: Brooklyn 1,788, Queens 1,626, Bronx 1,033, Manhattan 707, Staten Island 206 |
+| Tradition known from an IRS group ruling (stronger than the name) | 741 |
+| Year the IRS recognised them | 1940s 244, 1950s 132, 1960s 360, 1970s 433, 1980s 498, 1990s 1,077, 2000s 1,138, 2010s 954, 2020s 513 |
+
+5,360 is 1.7 times the Religion Census count (3,144). It must not be read as the number of churches:
+- the IRS does not remove a church that has stopped meeting, because churches file no annual return;
+- the address is a mailing address (a pastor's home, a lawyer, a PO box), not the place of worship;
+- churches need not register at all, and many under a denominational group ruling are not listed singly;
+- 1,199 religious organisations with names the rules could not read are not counted.
+
+Privacy: the "in care of" column, the street address and any "C/O person" tail in a name are dropped before anything is
+written. Only ZIP code and borough are kept. `raw/irs/eo_ny_religious_nyc.csv` (sha256 335e5db632738125…) holds the
+13,921 kept rows in that reduced form; the full IRS file is not committed.

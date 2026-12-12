@@ -1,0 +1,41 @@
+geoid,borough,tract,nta2020,nta_name,residents_2020,poverty_pct,known_church_lots,poverty_rank_in_borough,inclusion_probability
+36061015002,Manhattan,150.02,MN0802,Upper East Side-Carnegie Hill,5642,3.0,2,12 of 294,0.0238
+36061008200,Manhattan,82,MN0502,Midtown-Times Square,3414,5.8,0,54 of 294,0.0238
+36061018100,Manhattan,181,MN0702,Upper West Side (Central),8941,8.3,0,96 of 294,0.0238
+36061001200,Manhattan,12,MN0302,Lower East Side,3776,12.1,0,138 of 294,0.0238
+36061024301,Manhattan,243.01,MN1201,Washington Heights (South),3993,16.7,2,180 of 294,0.0238
+36061015200,Manhattan,152,MN0803,Upper East Side-Yorkville,7730,20.9,0,222 of 294,0.0238
+36061002902,Manhattan,29.02,MN0301,Chinatown-Two Bridges,4359,33.0,2,264 of 294,0.0238
+36005051601,Bronx,516.01,BX1003,Pelham Bay-Country Club-City Island,4445,5.2,2,18 of 340,0.0176
+36005026100,Bronx,261,BX0701,University Heights (North)-Fordham,2060,14.5,0,74 of 340,0.0176
+36005016400,Bronx,164,BX1002,Throgs Neck-Schuylerville,1221,21.5,1,131 of 340,0.0176
+36005036800,Bronx,368,BX1201,Williamsbridge-Olinville,2165,28.1,1,188 of 340,0.0176
+36005006800,Bronx,68,BX0901,Soundview-Bruckner-Bronx River,3419,34.8,0,244 of 340,0.0176
+36005014900,Bronx,149,BX0301,Morrisania,4723,44.0,5,301 of 340,0.0176
+36047055700,Brooklyn,557,BK0102,Williamsburg,1848,1.6,0,7 of 771,0.0156
+36047097000,Brooklyn,970,BK1803,Canarsie,2357,4.8,0,71 of 771,0.0156
+36047117800,Brooklyn,1178,BK0501,Cypress Hills,1820,7.5,0,135 of 771,0.0156
+36047021900,Brooklyn,219,BK0802,Crown Heights (North),4225,10.0,4,200 of 771,0.0156
+36047050001,Brooklyn,500.01,BK0701,Windsor Terrace-South Slope,2062,12.0,1,264 of 771,0.0156
+36047117400,Brooklyn,1174,BK0501,Cypress Hills,4331,14.1,2,328 of 771,0.0156
+36047018000,Brooklyn,180,BK1102,Bath Beach,3125,16.5,1,392 of 771,0.0156
+36047049400,Brooklyn,494,BK1203,Kensington,5527,18.8,1,457 of 771,0.0156
+36047035900,Brooklyn,359,BK0802,Crown Heights (North),5617,21.6,4,521 of 771,0.0156
+36047009001,Brooklyn,90.01,BK0703,Sunset Park (Central),1886,25.2,2,585 of 771,0.0156
+36047042200,Brooklyn,422,BK1501,Gravesend (East)-Homecrest,3663,29.3,0,649 of 771,0.0156
+36047050700,Brooklyn,507,BK0103,South Williamsburg,3545,36.5,2,714 of 771,0.0156
+36081124700,Queens,1247,QN0802,Pomonok-Electchester-Hillcrest,3734,4.2,1,55 of 678,0.0162
+36081161700,Queens,1617,QN1302,Bellerose,4541,5.9,2,117 of 678,0.0162
+36081077903,Queens,779.03,QN0801,Kew Gardens Hills,2937,7.6,1,178 of 678,0.0162
+36081061000,Queens,610,QN1304,Cambria Heights,1204,8.9,1,240 of 678,0.0162
+36081053100,Queens,531,QN0501,Maspeth,3462,10.1,0,302 of 678,0.0162
+36081050700,Queens,507,QN0504,Middle Village,3699,11.5,1,363 of 678,0.0162
+36081028802,Queens,288.02,QN1203,Baisley Park,1952,13.1,0,425 of 678,0.0162
+36081000702,Queens,7.02,QN0201,Long Island City-Hunters Point,4260,15.4,2,487 of 678,0.0162
+36081061900,Queens,619,QN0504,Middle Village,3097,17.8,0,548 of 678,0.0162
+36081003200,Queens,32,QN0904,Ozone Park (North),1791,22.3,1,610 of 678,0.0162
+36081040701,Queens,407.01,QN0402,Corona,3162,36.7,2,671 of 678,0.0162
+36085012805,Staten Island,128.05,SI0301,Oakwood-Richmondtown,2390,4.0,0,21 of 118,0.0339
+36085004002,Staten Island,40.02,SI0103,Rosebank-Shore Acres-Park Hill,3409,8.5,0,50 of 118,0.0339
+36085008100,Staten Island,81,SI0101,St. George-New Brighton,4822,13.3,2,80 of 118,0.0339
+36085020702,Staten Island,207.02,SI0106,Port Richmond,3436,30.5,6,109 of 118,0.0339

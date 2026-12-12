@@ -86,3 +86,50 @@ File hashes after this update
 - `phase2/presbyterian_v0.csv` sha256 145f6cd0046587d6… 27608 bytes
 - `raw/pluto_exempt_lots.json` sha256 52d54f325fee1670… 3070516 bytes
 - `raw/acris/legals_43.json` sha256 bbbeeaa03dbd572c… 40817 bytes, `master_43.json` 7f1587c806505781…, `dob_jobs_43.json` 0eefe9c0bd43b282…; data.cityofnewyork.us, retrieved 2026-12-11
+
+## Step 3: tradition codebook (`tradition_codebook.md`, `lots_tradition_v0.csv`, `congregations_tradition_v1.csv`), 12 December 2026
+Rules in `../build/tradition.py`, applied by `../build/make_tradition_v0.py`. Two fields: `denom_group` (family, close to
+London's list) and `tradition` (American research grouping). Read the codebook before using either.
+
+| Tradition, 2,602 Christian-named church lots, **from the owner name only** | Lots |
+|---|---|
+| Cannot tell from name | 1,109 (Baptist 352; no family word 391; dedication only 161; Lutheran 93; Presbyterian 88; Korean 24) |
+| Evangelical Protestant | 430 |
+| Pentecostal & Charismatic | 427 |
+| Catholic | 290 (3 Eastern rite) |
+| Mainline Protestant | 190 |
+| Historically Black Protestant | 75 |
+| Orthodox | 73 (60 Eastern, 13 Oriental) |
+| African Initiated | 8 |
+
+- 43% cannot be placed from the name. That is the honest size of the gap that directories must fill; the largest part is
+  Baptist churches, whose convention the name never states.
+- "Historically Black Protestant" (75) is far too low: it counts only AME, AME Zion, CME, Church of God in Christ and
+  United Holy Church names. National Baptist churches sit inside "cannot tell: Baptist".
+- Measured accuracy (100 lots, one coder, first version of the rules): 52 of 58 assignments right; details in the codebook.
+- The 553 directory congregations take their tradition from the directory: Catholic 324, Mainline Protestant 229.
+
+## Step 5: OpenStreetMap places on no religious lot (`osm_only_review_v0.csv`, built by `../build/make_osm_only_review_v0.py`), 12 December 2026
+All 334 now carry a decision and a reason. © OpenStreetMap contributors, ODbL 1.0.
+
+| Decision | Places |
+|---|---|
+| Candidate congregation with no religious lot of its own | 208 |
+| Candidate, name too generic to match ("Iglesia", "Church of God") | 13 |
+| Candidate, a chapel or shrine (needs a check for a public Sunday service) | 6 |
+| Probably an owned church already in the lot table (same distinctive word in the owner name within 250 m) | 54 |
+| Left out by the scope rules | 25 (outside the Nicene test 13; chapel in an institution, rectory, former church 8; Oneness name pattern 4) |
+| Cannot assess: no name | 12 |
+| Already a directory congregation | 11 |
+| Name says Catholic or Episcopal, but that body's directory has no such congregation here | 5 |
+
+The 227 candidates: Brooklyn 89, Queens 70, Manhattan 30, Staten Island 25, Bronx 13. By name: Pentecostal 68,
+Evangelical 60, cannot tell 82, others 17. 192 of them stand within 250 m of a religious lot, so some will prove to be
+a second congregation in a known church rather than a storefront.
+
+Limits: decisions rest on names and distances only. Nothing was checked on the street or on a church website. The date
+of each OpenStreetMap entry is not in the extract, and part of New York's OpenStreetMap church data comes from an old
+federal names import, so some candidates will have closed. An early version of the scope rule wrongly left out Spanish
+names containing "Jehová" and names containing "Community Church"; both were found in a 60-row read and fixed.
+
+File hashes: `osm_only_review_v0.csv` 0ee7d0e4fb0b8885…, `lots_tradition_v0.csv` 05d087b9b7a1696a…
