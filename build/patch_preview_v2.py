@@ -96,4 +96,5 @@ rep('''</div><h2>'+esc(c.n)+'</h2>'+''','''</div><h2>'+esc(c.n)+(c.nl?'<br><span
 rep('''(c.L.length?'<dt>Languages</dt><dd>'+esc(c.L.join(', '))+'</dd>':'')''','''(c.L.length?'<dt>Language or community</dt><dd>'+esc(c.L.join(', '))+'<br><small>'+esc(c.lb)+'. A name shows which community a church names itself for, not the language of every service.</small></dd>':'')''')
 exec(open('build/patch_align_london.py',encoding='utf-8').read())   # version 1.1: closer to the London page, on New York data
 exec(open('build/patch_schools.py',encoding='utf-8').read())        # version 1.2: Christian schools and seminaries layer
+exec(open('build/patch_housing.py',encoding='utf-8').read())        # version 1.3: new housing from building records
 open('build/preview_v2_template.html','w',encoding='utf-8').write(t);print('template written',len(t))

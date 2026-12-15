@@ -1,0 +1,75 @@
+{
+ "done_sites": 1404,
+ "done_homes": 145813,
+ "done_all": 166846,
+ "perm_sites": 659,
+ "perm_homes": 80095,
+ "perm_all": 89543,
+ "perm_older": 14853,
+ "big": 414,
+ "big_homes": 101455,
+ "big_none": 36,
+ "big_none_homes": 10027,
+ "top_none": [
+  [
+   "311 11 Avenue",
+   "Manhattan",
+   938,
+   "2022"
+  ],
+  [
+   "42-06 Orchard Street",
+   "Queens",
+   763,
+   "2025"
+  ],
+  [
+   "26-02 1 Street",
+   "Queens",
+   647,
+   "2025"
+  ],
+  [
+   "60 Wharf Drive",
+   "Brooklyn",
+   554,
+   "2023"
+  ],
+  [
+   "975 Erskine Street",
+   "Brooklyn",
+   452,
+   "2025"
+  ],
+  [
+   "894 Fountain Avenue",
+   "Brooklyn",
+   422,
+   "2021"
+  ],
+  [
+   "34-46 Vernon Boulevard",
+   "Queens",
+   404,
+   "2024"
+  ],
+  [
+   "26-38 Jackson Avenue",
+   "Queens",
+   363,
+   "2025"
+  ],
+  [
+   "240 Willoughby Street",
+   "Brooklyn",
+   352,
+   "2025"
+  ],
+  [
+   "1 Eagle Street",
+   "Brooklyn",
+   335,
+   "2022"
+  ]
+ ]
+}
