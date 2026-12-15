@@ -56,3 +56,22 @@ search ("Nazarene": 43). Not tested: the live URL, the form link's prefilled fie
 filter is now "Language or community" (tags from directory language fields and from church names, basis shown on the card); Chinese names
 are shown and searchable. Tested in headless Chromium at 1400x880 and 390x820: no script errors; filter Chinese 172, Cantonese 47,
 Spanish 279, Korean 37; search "靈糧" 4, "華人" 31; card shows the Chinese name and the basis text.
+
+## Version 1.1, 15 December 2026: closer to the London page, on New York data
+Added by `../build/patch_align_london.py` (run from `patch_preview_v2.py`), with data from `../phase4/nta_more_v0.csv` and `../phase4/layers_v0.json`.
+| London has | New York now has | Why not a copy |
+|---|---|---|
+| Ward measures in groups | 24 neighbourhood measures in five groups: people (incl. race and Hispanic origin, age), need, languages at home, housing and growth, churches in the records | The U.S. census has no religion question; race and Hispanic origin are the standard American measures |
+| Compare with a second measure | Second measure: outlines the highest quarter on both, a scatter of neighbourhoods and a rank correlation | Same function |
+| Church Presence Gap Index, robust wards outlined | Two church counts per 10,000 (lower and upper), neighbourhoods low on both outlined | An index would measure gaps in the list, not in church presence |
+| Transport layers (TfL) | Subway and Staten Island Railway lines, 445 stations, step-free filter (MTA) | |
+| Social housing estates | NYCHA developments | |
+| New homes, growth areas | New homes 2021–2025 and homes with a permit, per 100 homes (City Planning) | |
+| Export image | Export image (PNG of the map as shown, with a caption box) | Satellite photo not included |
+| Text summary, downloads, citation | `<noscript>` summary, `data/nyc_churches.csv`, `data/nyc_churches.geojson`, `data/nyc_neighbourhoods.csv`, "Cite this map" | |
+| `/london/facts/`, `/london/borough/` | `/nyc/facts/`, `/nyc/borough/` and five borough pages (`../build/make_static_pages.py`) | No Christian-share or gap-index figures |
+| Web fonts | Same three families, from Google Fonts | The page is no longer one self-contained file: fonts load from Google |
+
+Not carried over: finances and rank, attendance, founding year (no public source); schools and colleges, walking-distance layer (not collected); visitor analytics (the London page loads Google Analytics; this page does not).
+
+Tests on this build, headless Chromium 1400×880 and 390×820, 15 December 2026: no script errors; all 24 measures draw at neighbourhood and borough level; second measure (Chinese at home × churches shown): 124 neighbourhoods compared, 9 outlined, rank correlation −0.12; low-on-both outline: 41; layers: 445 stations, 214 developments, lines drawn; exported PNG written; a copied link restores measure, outline and layers; Findings and Method show the new sections; no sideways scroll on the small screen. Not tested: Safari, a screen reader, the fonts (Google's font host is not reachable from the build environment).

@@ -54,3 +54,20 @@ Source: CDC/ATSDR Social Vulnerability Index 2022, New York State tract file (sv
 - Check: across the 197 residential NTAs the index and the ACS poverty share (built separately) have a Spearman rank correlation of 0.89. The two agree on the order of neighbourhoods but are not the same measure.
 - Limit: in 78 NTAs the tracts span more than half the rank scale. One number hides a mixed neighbourhood there.
 - Limit: the ranks are relative to New York State, not to the city.
+
+## Step 3: age, renting, new homes and two church counts — added 15 December 2026
+Built by `../build/make_nta_more_v0.py` → `nta_more_v0.csv`. Inputs fetched by `../build/fetch_acs_more.py` (ACS tables B01001 and B25003, cut to city tracts in `../raw/acs2024/`) and from NYC Open Data (`../raw/layers/housing_db_nta.json`, Department of City Planning Housing Database by 2020 NTA, dataset kyz5-72x5, read 15 December 2026).
+- **Aged under 18, aged 65 or over, households that rent:** added up from tracts with the same margin-of-error rules as step 1. Check: all 15 borough totals equal the Bureau's published county rows. Reliability is high in at least 192 of 197 residential NTAs for each.
+- **Race and Hispanic origin** shown on the page come from the 2020 census full count already in `../phase2/nta_v0.csv`, not from the survey.
+- **New homes 2021–2025 per 100 homes in 2020:** net homes completed (new buildings and alterations less demolitions) in the five full years 2021 to 2025, over the 2020 census count of homes. City total 166,846 net homes on 3,618,635. **Homes with a permit, not yet complete:** 90,290. NTAs with under 500 homes get no rate.
+- **Two church counts per 10,000 residents (2020):** a lower count (churches shown, `../phase3/congregations_v2.csv`) and an upper count (adding places seen in one record only, `../phase3/unconfirmed_places_v2.csv`). A neighbourhood is "low on both" when it is in the lowest quarter of residential neighbourhoods on both counts (41 neighbourhoods), "high on both" when in the highest quarter on both (42). 72 of the 2,530 churches have no neighbourhood (placed by ZIP code only) and are in neither count.
+- This is New York's stand-in for London's Church Presence Gap Index. It is not an index: there is no religion figure to weigh against, and both counts miss churches with no public record. Coverage against the 2020 Religion Census also differs by borough (69% in Manhattan, 87% in Queens), so comparisons across boroughs are weaker than comparisons within one.
+- Limit: residents are counted in 2020. Where many homes were added since, the rate per 10,000 is too high.
+- Limit: a neighbourhood's borough is the one in the city's NTA file. Kingsbridge-Marble Hill and Rikers Island count in the Bronx, so borough resident totals differ slightly from county totals.
+
+## Step 4: map layers — added 15 December 2026
+Built by `../build/make_layers_v0.py` → `layers_v0.json` from `../raw/layers/`:
+- Subway lines: MTA Subway Service Lines (data.ny.gov s692-irgq), 29 services including the Staten Island Railway, simplified to about 8 m and drawn in the MTA's trunk-line colours.
+- Subway stations: MTA Subway Stations (data.ny.gov 39hk-dx4f), 496 station records merged to 445 station complexes. A complex is marked step-free only when every part is fully accessible (127).
+- Public housing: NYCHA Public Housing Developments (NYC Open Data phvi-damg), 214 development outlines.
+- Not collected: Christian schools and colleges, and a walking-distance-to-church layer, both of which the London map has. A walking-distance layer would mislead while the church list is incomplete.

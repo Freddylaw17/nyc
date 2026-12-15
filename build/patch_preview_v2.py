@@ -94,4 +94,5 @@ rep('''<label class="lbl" for="fl">Language</label>''','''<label class="lbl" for
 rep('''if(!(c.n+' '+c.a+' '+c.nt+' '+c.b+' '+c.z+' '+c.dn+' '+c.fm).toLowerCase()''','''if(!(c.n+' '+(c.nl||'')+' '+c.a+' '+c.nt+' '+c.b+' '+c.z+' '+c.dn+' '+c.fm+' '+c.L.join(' ')).toLowerCase()''')
 rep('''</div><h2>'+esc(c.n)+'</h2>'+''','''</div><h2>'+esc(c.n)+(c.nl?'<br><span lang="zh-Hant" style="font-weight:600">'+esc(c.nl)+'</span>':'')+'</h2>'+''')
 rep('''(c.L.length?'<dt>Languages</dt><dd>'+esc(c.L.join(', '))+'</dd>':'')''','''(c.L.length?'<dt>Language or community</dt><dd>'+esc(c.L.join(', '))+'<br><small>'+esc(c.lb)+'. A name shows which community a church names itself for, not the language of every service.</small></dd>':'')''')
+exec(open('build/patch_align_london.py',encoding='utf-8').read())   # version 1.1: closer to the London page, on New York data
 open('build/preview_v2_template.html','w',encoding='utf-8').write(t);print('template written',len(t))

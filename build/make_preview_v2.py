@@ -30,6 +30,7 @@ def geom(g,tol,minpts=4):
 f=lambda v:float(v) if v not in('',None) else None
 acs={r['nta2020']:r for r in csv.DictReader(open('phase4/nta_acs_v0.csv'))};svi={r['nta2020']:r for r in csv.DictReader(open('phase4/nta_svi_v0.csv'))}
 n0={r['nta2020']:r for r in csv.DictReader(open('phase2/nta_v0.csv'))}
+more={r['nta2020']:r for r in csv.DictReader(open('phase4/nta_more_v0.csv'))}   # age, renting, new homes, the two church counts (build/make_nta_more_v0.py)
 A=[('fb','foreign_born'),('pov','below_poverty'),('lep','limited_english'),('sp','spanish_home'),('zh','chinese_home'),('ru','russian_polish_slavic_home'),('ko','korean_home'),('ht','french_haitian_home'),('ar','arabic_home')]
 feats=[]
 for ft in json.load(open('raw/nta2020.geojson'))['features']:
@@ -39,7 +40,12 @@ for ft in json.load(open('raw/nta2020.geojson'))['features']:
     m['svi']=[f(s['svi_overall']),None,1 if s['svi_overall']!='' else 0]
     m['lots']=[f(z.get('m1_lots_per_10k')),None,1]
     m['pop']=[f(z.get('pop_2020')),None,1]
-    feats.append({'type':'Feature','properties':dict(id=p['nta2020'],n=p['ntaname'],b=p['boroname'],res=int(a['residential']),m=m),'geometry':geom(ft['geometry'],0.00012)})
+    x=more[p['nta2020']]
+    for k,c in (('hisp','hispanic_pct'),('blk','black_nh_pct'),('asn','asian_nh_pct'),('wht','white_nh_pct')):m[k]=[f(z.get(c)),None,1]
+    for k,c in (('u18','under_18'),('o65','aged_65_plus'),('rent','renter_households')):m[k]=[f(x[c+'_pct']),f(x[c+'_pct_moe']),1 if x[c+'_reliability'] in('high','medium') else 0]
+    for k,c in (('nh','net_homes_2021_2025_per_100'),('pipe','homes_permitted_per_100'),('ch','listed_per_10k'),('chu','listed_plus_one_record_per_10k')):m[k]=[f(x[c]),None,1]
+    cc={'low on both':'l','high on both':'h'}.get(x['church_count_class'],'')
+    feats.append({'type':'Feature','properties':dict(id=p['nta2020'],n=p['ntaname'],b=p['boroname'],res=int(a['residential']),m=m,cc=cc),'geometry':geom(ft['geometry'],0.00012)})
 boro=[{'type':'Feature','properties':{'n':ft['properties'].get('boroname') or ft['properties'].get('boro_name')},'geometry':geom(ft['geometry'],0.0004,minpts=12)} for ft in json.load(open('raw/boro.geojson'))['features']]
 import collections,re
 FAM=[('C','Catholic','#b23a3a'),('O','Orthodox','#8a6d1f'),('E','Episcopal & Anglican','#7d3c98'),('L','Lutheran','#2f6fb0'),('P','Presbyterian & Reformed','#0f7c86'),('M','Methodist','#2e8b57'),
@@ -87,11 +93,31 @@ DIRS=[('Roman Catholic (Archdiocese of New York, Diocese of Brooklyn)','complete
  ('American Baptist; Salvation Army; Metropolitan New York Baptist Association','not collected',0,'No readable public list: the American Baptist region publishes none, and the other two finders load from hosts this project cannot reach.'),
  ('Chinese church directory (church.oursweb.net)','partial',sum(1 for r in rows if 'community-kept' in r['denomination']),'A community-kept list of Chinese churches, corrected by the churches themselves; not a denomination\'s own list and not checked here. It supplies Chinese names and languages. Entries already shown from another list are merged, not counted here.'),
  ('Hispanic Pentecostal councils; independent and immigrant churches','not collected',0,'No directory exists. These are the churches the page shows least well.')]
-data=json.dumps(dict(nta={'type':'FeatureCollection','features':feats},boro=boro,cong=C,fam=FAM,cov=cov,recall=recall,stale=stale,dirs=DIRS,single=len(single)),ensure_ascii=False,separators=(',',':')).replace('</','<\\/')
+data=json.dumps(dict(nta={'type':'FeatureCollection','features':feats},boro=boro,cong=C,fam=FAM,cov=cov,recall=recall,stale=stale,dirs=DIRS,single=len(single),lay=json.load(open('phase4/layers_v0.json'))),ensure_ascii=False,separators=(',',':')).replace('</','<\\/')
 t=open('build/preview_v2_template.html',encoding='utf-8').read()
 js=open('preview/vendor/leaflet-1.9.4.js',encoding='utf-8').read().replace('</script','<\\/script');css=open('preview/vendor/leaflet-1.9.4.css',encoding='utf-8').read()
 for k in ('/*LEAFLET_CSS*/','/*LEAFLET_JS*/','/*DATA*/'):assert k in t,k
+nd_=sum(1 for c in C if c['ti']=='d')
+for k,v in (('{{NT}}',format(len(C),',')),('{{ND}}',format(nd_,',')),('{{NS}}',format(len(C)-nd_,','))):assert k in t,k;t=t.replace(k,v)
 out=t.replace('/*LEAFLET_CSS*/',css).replace('/*LEAFLET_JS*/',js).replace('/*DATA*/',data)
+# ---- downloads (the same rows and rules as the page): data/nyc_churches.csv, data/nyc_churches.geojson, data/nyc_neighbourhoods.csv
+import os;os.makedirs('data',exist_ok=True)
+H=[('id','id'),('name','n'),('name_local','nl'),('family','fm'),('body','dn'),('tradition','t'),('tradition_basis','tb'),('address','a'),('zip','z'),('borough','b'),('neighbourhood','nt'),('lat','la'),('lon','lo'),('placed','p'),('language_or_community','lt'),('language_basis','lb'),('evidence','ev'),('website','w'),('source','u')]
+def cell(c,k):
+    v=c[k]
+    if k=='lt':return '; '.join(v)
+    if k=='ev':return 'official directory' if c['ti']=='d' else v
+    return '' if v is None else v
+with open('data/nyc_churches.csv','w',newline='',encoding='utf-8') as fh:
+    w=csv.writer(fh);w.writerow([h for h,_ in H]);w.writerows([[cell(c,k) for _,k in H] for c in C])
+json.dump({'type':'FeatureCollection','features':[{'type':'Feature','properties':{h:cell(c,k) for h,k in H if h not in('lat','lon')},'geometry':{'type':'Point','coordinates':[c['lo'],c['la']]}} for c in C if c['la'] is not None]},open('data/nyc_churches.geojson','w',encoding='utf-8'),ensure_ascii=False,separators=(',',':'))
+NM=[('fb','born_outside_us_pct'),('hisp','hispanic_pct'),('blk','black_not_hispanic_pct'),('asn','asian_not_hispanic_pct'),('wht','white_not_hispanic_pct'),('u18','under_18_pct'),('o65','aged_65_plus_pct'),('pov','below_poverty_pct'),('svi','social_vulnerability_index'),('inc','mean_household_income'),('lep','limited_english_pct'),
+    ('sp','spanish_home_pct'),('zh','chinese_home_pct'),('ru','russian_polish_slavic_home_pct'),('ko','korean_home_pct'),('ht','french_haitian_home_pct'),('ar','arabic_home_pct'),('rent','renter_households_pct'),('nh','net_new_homes_2021_2025_per_100_homes'),('pipe','homes_permitted_not_complete_per_100_homes'),
+    ('ch','churches_shown_per_10k'),('chu','churches_and_one_record_places_per_10k'),('lots','church_buildings_per_10k')]
+with open('data/nyc_neighbourhoods.csv','w',newline='',encoding='utf-8') as fh:
+    w=csv.writer(fh);w.writerow(['nta2020','neighbourhood','borough','residential','residents_2020']+[x for _,n in NM for x in (n,n+'_moe90',n+'_too_uncertain')]+['one_record_places','church_count_reading'])
+    for ft in feats:
+        q=ft['properties'];m=q['m'];w.writerow([q['id'],q['n'],q['b'],q['res'],m['pop'][0]]+[x for k,_ in NM for x in (m[k][0],m[k][1],'' if m[k][2] else 1)]+[q['u'],{'l':'lowest quarter on both counts','h':'highest quarter on both counts'}.get(q['cc'],'')])
 open('preview/index.html','w',encoding='utf-8').write(out)
 open('index.html','w',encoding='utf-8').write(out)          # the published copy: GitHub Pages serves the repository root at churchmaps.org/nyc/
 print('ntas',len(feats),'boroughs',[b['properties']['n'] for b in boro],'congregations',len(C),'with point',sum(1 for c in C if c['la']),'page bytes',len(out.encode()))

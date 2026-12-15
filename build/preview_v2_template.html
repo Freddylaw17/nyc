@@ -3,9 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="A sourced directory of Christian churches in New York City: official denominational lists plus places confirmed by two independent public records, with stated gaps.">
+<meta name="description" content="Free map of {{NT}} New York City churches across 5 boroughs and 197 neighbourhoods, with census, language, housing and subway data. A sourced directory with stated gaps. Open data for churches and researchers.">
 <link rel="canonical" href="https://churchmaps.org/nyc/">
-<title>New York Churches and New York Data | Church Maps</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=optional">
+<title>Map of 2,500 New York churches, by borough and neighbourhood | Church Maps</title>
 <style>/*LEAFLET_CSS*/</style>
 <style>
 :root{--ink:#17192a;--muted:#5d6278;--line:#d9dce6;--bg:#eef0f4;--panel:#fff;--accent:#3b2a8c;--water:#c9d6e6;--warn:#7a4d00;--warnbg:#fff3d1;
@@ -82,6 +84,7 @@ select{width:100%;border:1px solid var(--line);background:var(--panel);border-ra
 .ends{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}.ends b{color:var(--ink)}
 .keys{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:6px;font-size:12px;color:var(--muted)}
 .keys i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:-1px;border:1px solid rgba(0,0,0,.15)}.keys i.sq{border-radius:2px}
+.leaflet-bottom.leaflet-right{max-width:calc(100% - 480px)}.leaflet-control-attribution{text-align:right}
 .mapbtns{position:absolute;left:14px;bottom:14px;z-index:500;display:flex;gap:8px;flex-wrap:wrap}
 .pill{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-weight:600;cursor:pointer;box-shadow:var(--shadow)}
 .card{position:absolute;top:12px;right:12px;bottom:12px;width:min(400px,calc(100% - 24px));z-index:700;background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);overflow:auto;padding:18px 20px}
@@ -121,17 +124,25 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
  :root{--fs-4:18px}
  .topbar{padding:8px 12px}.uxhdr{width:100%}.views{flex:1}.views button{flex:1;padding:8px 4px;font-size:13px}.views .lg{display:none}
  .app,.app.noside{display:flex;flex-direction:column}.main{height:58vh;order:1}.side{order:2;border-right:0;display:flex!important}
- .sidetog{display:none}.wlegend{bottom:86px;left:8px}.mapbtns{left:8px;bottom:40px}.leaflet-control-attribution{font-size:9px}.zoomhint{top:8px;font-size:13px}.list{max-height:60vh}
+ .leaflet-bottom.leaflet-right{max-width:none}.sidetog{display:none}.wlegend{bottom:86px;left:8px}.mapbtns{left:8px;bottom:40px}.leaflet-control-attribution{font-size:9px}.zoomhint{top:8px;font-size:13px}.list{max-height:60vh}
  .card{inset:auto 0 0 0;width:auto;max-height:80%;border-radius:16px 16px 0 0}.fgrid{grid-template-columns:repeat(2,1fr)}
  .notice{padding:7px 12px}
 }
 </style>
 </head>
 <body>
+<noscript><div style="max-width:760px;margin:24px auto;padding:0 18px;font:16px/1.5 system-ui,sans-serif">
+<h1>New York Churches and New York Data</h1>
+<p>A free, open map of {{NT}} churches across New York City's 5 boroughs and 197 residential neighbourhoods: {{ND}} from the churches' own denominational directories and one Chinese community directory, and {{NS}} confirmed by two independent public records. Each church shows its family, address, neighbourhood, language or community where known, and the evidence for it. Neighbourhood colours show census, language, housing and church-count figures.</p>
+<p>It is a sourced directory with stated gaps, not a census: the 2020 U.S. Religion Census counted at least 3,144 congregations in the city. The interactive map needs JavaScript.</p>
+<p>Download the data (ODbL licence): <a href="data/nyc_churches.csv">churches (CSV)</a> · <a href="data/nyc_churches.geojson">church points (GeoJSON)</a> · <a href="data/nyc_neighbourhoods.csv">neighbourhood indicators (CSV)</a> · <a href="https://github.com/Freddylaw17/nyc">source code and method on GitHub</a>.</p>
+<p><a href="borough/">Churches in each of the 5 boroughs</a> · <a href="facts/">Key facts and figures</a></p>
+<p>Also: <a href="/london/">London church map</a> · <a href="/hk/">Hong Kong church map</a> · <a href="/">Church Maps home</a>. Made by Freddy Law.</p>
+</div></noscript>
 <div class="shell" id="shell">
 <header class="topbar">
-  <div class="brand"><h1 class="title">New York Churches and <em>New York Data</em><span class="pv">Version 1</span></h1>
-  <div class="byline">Made by <a href="https://linktr.ee/freddylaw" target="_blank" rel="noopener">Freddy Law</a> · a sourced directory with stated gaps · 12 December 2026</div></div>
+  <div class="brand"><h1 class="title">New York Churches and <em>New York Data</em><span class="pv">Version 1.1</span></h1>
+  <div class="byline">Made by <a href="https://linktr.ee/freddylaw" target="_blank" rel="noopener">Freddy Law</a> · a sourced directory with stated gaps · 15 December 2026</div></div>
   <div class="uxhdr">
     <nav class="views" aria-label="View">
       <button data-v="map" aria-pressed="true">Map</button><button data-v="find" aria-pressed="false">Findings</button>
@@ -167,11 +178,13 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
     <div class="pane" id="pane-w" hidden><div class="pad" style="overflow:auto">
       <h2>New York data: colour the neighbourhoods</h2>
       <div class="fld"><label class="lbl" for="wm">Colour the 197 residential neighbourhoods by</label><select id="wm"></select><div class="hint" id="wmnote"></div></div>
+      <div class="fld"><label class="lbl" for="wm2">Compare with a second measure (optional)</label><select id="wm2"></select><div class="hint">Outlines the neighbourhoods in the highest quarter on both measures, and shows how closely the two go together.</div></div>
       <div class="fld"><label class="lbl" for="wsch">Colour scale</label><select id="wsch"><option value="cb">Colour-blind friendly: dark red (highest) to pale yellow</option><option value="mono">One colour, light to dark</option></select></div>
       <div class="fld"><label class="lbl" for="wunit">Show figures for</label><select id="wunit"><option value="nta">262 neighbourhoods (NTAs)</option><option value="bor">5 boroughs (residents-weighted)</option></select></div>
       <div class="fld"><label class="lbl" for="wpts">Church points</label><select id="wpts"><option value="auto">Automatic: shown when zoomed in</option><option value="all">Always show</option><option value="none">Hide church points</option></select></div>
       <div class="fld"><label class="lbl" for="wdot">Church dot style</label><select id="wdot"><option value="auto">Automatic: small dark dots when areas are coloured</option><option value="colour">Coloured by denomination</option><option value="dark">Small dark dots</option></select></div>
-      <div class="hint">Point at a neighbourhood to see its name. Tap it for its numbers. The Church Presence Gap Index used for London is not built for New York: with an incomplete list it would measure gaps in the data, not gaps in church presence. <a href="#" data-go="about">How the data is built</a></div>
+      <label class="chk"><input type="checkbox" id="wcc"> <span>Outline the <span id="ncc"></span> neighbourhoods with few churches on both counts</span></label>
+      <div class="hint">Point at a neighbourhood to see its name. Tap it for its numbers. London's Church Presence Gap Index is not copied here: the U.S. census asks no question on religion and this list is incomplete. New York instead gets two church counts per 10,000 residents, a lower one (churches shown) and an upper one (adding places seen in one record only). A neighbourhood is outlined only when it is in the lowest quarter on both. <a href="#" data-go="about">How the data is built</a></div>
     </div></div>
 
     <div class="pane" id="pane-x" hidden><div class="pad" style="overflow:auto">
@@ -180,7 +193,12 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
       <label class="chk"><input type="checkbox" id="xbor" checked> Borough outlines</label>
       <label class="chk"><input type="checkbox" id="xlab" checked> Borough names</label>
       <label class="chk"><input type="checkbox" id="xnp"> Fade parks, airports and cemeteries</label>
-      <div class="hint">Transport, housing and school layers shown on the London map are not collected for New York yet.</div>
+      <h2 style="margin-top:16px">Transport</h2>
+      <label class="chk"><input type="checkbox" id="xsub"> Subway and Staten Island Railway lines</label>
+      <div class="fld"><label class="lbl" for="xst">Stations</label><select id="xst"><option value="none">Hide stations</option><option value="all">All <span id="nst"></span> stations</option><option value="ada">Step-free stations only</option></select></div>
+      <h2 style="margin-top:16px">Housing</h2>
+      <label class="chk"><input type="checkbox" id="xny"> Public housing: NYCHA developments</label>
+      <div class="hint">Point at a station or development for its name. Neighbourhood figures for new homes, homes with a permit and renting are in "Colour the neighbourhoods by" on the Areas tab. Sources: Metropolitan Transportation Authority; New York City Housing Authority; NYC Department of City Planning. Christian schools, colleges and a walking-distance layer, shown for London, are not collected for New York.</div>
     </div></div>
   </aside>
 
@@ -189,7 +207,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
     <div class="zoomhint" id="zoomhint" hidden>Zoom in to see church points <button id="shownow">Show them now</button></div>
     <button type="button" class="sidetog" id="sidetog" aria-expanded="true">◀ Hide panel</button>
     <div class="wlegend" id="wlegend"></div>
-    <div class="mapbtns"><button class="pill" id="blegend">Hide legend ▾</button><button class="pill" id="bpts"></button></div>
+    <div class="mapbtns"><button class="pill" id="blegend">Hide legend ▾</button><button class="pill" id="bpts"></button><button class="pill" id="bexp" title="Download the map as it is shown now, as a PNG image. The satellite photo is not included.">Export image</button></div>
     <div class="card" id="card" hidden tabindex="-1" role="region" aria-label="Details of the selected church or neighbourhood"></div>
   </main>
 </div>
@@ -208,14 +226,22 @@ const DEN=Object.fromEntries(D.fam.map(f=>[f[0],[f[1],f[2]]]));
 const BORO=['Manhattan','Bronx','Brooklyn','Queens','Staten Island'];
 const RAMPS={cb:['#ffffcc','#ffeda0','#fed976','#feb24c','#fd8d3c','#fc4e2a','#bd0026','#800026'],mono:['#f2f0f7','#dadaeb','#bcbddc','#9e9ac8','#807dba','#6a51a3','#54278f','#3f007d']};
 const MEAS={none:['No colour (plain map)'],
- fb:['Born outside the United States','%','ACS 2020–2024'],pov:['Below the poverty line','%','ACS 2020–2024'],lep:['Speak English less than "very well"','%','ACS 2020–2024'],
- svi:['Social Vulnerability Index (0–1)','','CDC/ATSDR 2022; mean of tract ranks, 1 is most vulnerable'],inc:['Mean household income','$','ACS 2020–2024; a mean, pulled up by very high incomes'],
- sp:['Spanish spoken at home','%','ACS 2020–2024'],zh:['Chinese spoken at home','%','ACS 2020–2024; Mandarin and Cantonese together'],ru:['Russian, Polish or other Slavic at home','%','ACS 2020–2024'],
- ko:['Korean spoken at home','%','ACS 2020–2024'],ht:['French or Haitian Creole at home','%','ACS 2020–2024'],ar:['Arabic spoken at home','%','ACS 2020–2024'],
- lots:['Church buildings per 10,000 residents','','Tax lots classed as house of worship with a Christian-style owner name. Buildings, not congregations.'],
- pop:['Residents (2020 census)','','Census 2020']};
-const S={view:'map',tier:'',den:'',bor:'',lang:'',prec:'',q:'',sort:'n',m:'fb',sch:'cb',unit:'nta',pts:'auto',dot:'auto',force:false,cls:null,sel:null,limit:60};
-const fmt=(k,v)=>v==null?'no figure':k=='svi'?v.toFixed(2):k=='inc'?'$'+Math.round(v).toLocaleString():k=='pop'?Math.round(v).toLocaleString():k=='lots'?v.toFixed(1):v.toFixed(1)+'%';
+ fb:['Born outside the United States','%','ACS 2020–2024','People'],hisp:['Hispanic or Latino','%','Census 2020, full count','People'],blk:['Black, not Hispanic','%','Census 2020, full count','People'],
+ asn:['Asian, not Hispanic','%','Census 2020, full count','People'],wht:['White, not Hispanic','%','Census 2020, full count','People'],
+ u18:['Aged under 18','%','ACS 2020–2024','People'],o65:['Aged 65 or over','%','ACS 2020–2024','People'],pop:['Residents (2020 census)','','Census 2020','People'],
+ pov:['Below the poverty line','%','ACS 2020–2024','Need'],svi:['Social Vulnerability Index (0–1)','','CDC/ATSDR 2022; mean of tract ranks, 1 is most vulnerable','Need'],
+ inc:['Mean household income','$','ACS 2020–2024; a mean, pulled up by very high incomes','Need'],lep:['Speak English less than "very well"','%','ACS 2020–2024','Need'],
+ sp:['Spanish spoken at home','%','ACS 2020–2024','Languages at home'],zh:['Chinese spoken at home','%','ACS 2020–2024; Mandarin and Cantonese together','Languages at home'],ru:['Russian, Polish or other Slavic at home','%','ACS 2020–2024','Languages at home'],
+ ko:['Korean spoken at home','%','ACS 2020–2024','Languages at home'],ht:['French or Haitian Creole at home','%','ACS 2020–2024','Languages at home'],ar:['Arabic spoken at home','%','ACS 2020–2024','Languages at home'],
+ rent:['Households that rent','%','ACS 2020–2024','Housing and growth'],
+ nh:['New homes 2021–2025, per 100 homes in 2020','','NYC Department of City Planning Housing Database: homes completed less homes demolished','Housing and growth'],
+ pipe:['Homes with a permit, not yet complete, per 100 homes','','NYC Department of City Planning Housing Database','Housing and growth'],
+ ch:['Churches shown per 10,000 residents (lower count)','','Churches on this map. The list is incomplete: read it with the upper count','Churches in the records'],
+ chu:['Churches and one-record places per 10,000 (upper count)','','Adds places of worship seen in one record only, which are counted but not shown as points','Churches in the records'],
+ lots:['Church buildings per 10,000 residents','','Tax lots classed as house of worship with a Christian-style owner name. Buildings, not congregations.','Churches in the records']};
+const PCT=new Set(['fb','pov','lep','sp','zh','ru','ko','ht','ar','hisp','blk','asn','wht','u18','o65','rent']),SURVEY=new Set(['fb','pov','lep','sp','zh','ru','ko','ht','ar','inc','u18','o65','rent']);
+const S={view:'map',tier:'',den:'',bor:'',lang:'',prec:'',q:'',sort:'n',m:'fb',m2:'',cc:false,sch:'cb',unit:'nta',pts:'auto',dot:'auto',force:false,cls:null,sel:null,limit:60};
+const fmt=(k,v)=>v==null?'no figure':k=='svi'?v.toFixed(2):k=='inc'?'$'+Math.round(v).toLocaleString():k=='pop'?Math.round(v).toLocaleString():PCT.has(k)?v.toFixed(1)+'%':v.toFixed(1);
 const NT=D.nta.features.map(f=>f.properties);const ntaByName=Object.fromEntries(NT.map(n=>[n.n,n]));
 
 D.cong.forEach(c=>{c.L=c.lt||[]});
@@ -228,25 +254,62 @@ const BV={};BORO.forEach(b=>{BV[b]={};Object.keys(MEAS).forEach(k=>{if(k=='none'
 const NYC=[[40.49,-74.27],[40.92,-73.69]];
 const map=L.map('map',{zoomControl:false,minZoom:9,maxZoom:18,zoomSnap:.25,attributionControl:true,maxBounds:[[40.2,-74.7],[41.2,-73.3]]});
 L.control.zoom({position:'bottomright'}).addTo(map);map.attributionControl.setPrefix('');
-map.attributionControl.addAttribution('Boundaries: NYC Dept of City Planning · Data: U.S. Census Bureau, CDC/ATSDR, church directories, NYC Finance and Buildings, IRS, © OpenStreetMap contributors (ODbL)');
-['psat','pnta','pbor','ppts'].forEach((p,i)=>{map.createPane(p).style.zIndex=300+i*20});map.getPane('pbor').style.pointerEvents='none';
+map.attributionControl.addAttribution('Data: U.S. Census Bureau, CDC/ATSDR, NYC agencies, MTA, IRS, church directories, © OpenStreetMap contributors (ODbL)');
+['psat','pnta','pbor','ppts'].forEach((p,i)=>{map.createPane(p).style.zIndex=300+i*20});map.createPane('plyr').style.zIndex=350;map.getPane('pbor').style.pointerEvents='none';
 const sat=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{pane:'psat',maxZoom:19,attribution:'Imagery © Esri, Maxar, Earthstar Geographics'});
 let breaks=[],vals=[];
 function cols(){const r=RAMPS[S.sch];return S.unit=='bor'?[r[0],r[2],r[4],r[6],r[7]].slice(0,breaks.length+1):r}
 function valOf(n){if(S.m=='none')return null;if(S.unit=='bor')return BV[n.b][S.m];const a=n.m[S.m];return a&&a[2]&&a[0]!=null?a[0]:null}
 function classOf(v){let c=0;for(const b of breaks)if(v>=b)c++;return c}
+let Q2=null;
+function nv(n,k){const a=n.m[k];return n.res&&a&&a[2]&&a[0]!=null?a[0]:null}
+function both(){Q2=null;if(!S.m2||S.m=='none'||S.m2==S.m||S.unit!='nta')return;const P=NT.map(n=>[nv(n,S.m),nv(n,S.m2),n]).filter(p=>p[0]!=null&&p[1]!=null);if(P.length<20)return;
+  const q=i=>{const s=P.map(p=>p[i]).sort((a,b)=>a-b);return s[Math.floor(s.length*.75)]},qa=q(0),qb=q(1);
+  const rk=i=>{const o=P.map((p,j)=>[p[i],j]).sort((a,b)=>a[0]-b[0]),r=[];for(let a=0;a<o.length;){let b=a;while(b+1<o.length&&o[b+1][0]==o[a][0])b++;for(let c=a;c<=b;c++)r[o[c][1]]=(a+b)/2;a=b+1}return r},ra=rk(0),rb=rk(1);
+  const mean=x=>x.reduce((s,v)=>s+v,0)/x.length,ma=mean(ra),mb=mean(rb);let sab=0,saa=0,sbb=0;ra.forEach((v,i)=>{sab+=(v-ma)*(rb[i]-mb);saa+=(v-ma)**2;sbb+=(rb[i]-mb)**2});
+  Q2={P,qa,qb,rs:sab/Math.sqrt(saa*sbb),hi:new Set(P.filter(p=>p[0]>=qa&&p[1]>=qb).map(p=>p[2].id))}}
+function outlined(n){return (Q2&&Q2.hi.has(n.id))||(S.cc&&n.cc=='l'&&S.unit=='nta')}
+function front(){NT.forEach(n=>{if(outlined(n)&&n._l)n._l.bringToFront()})}
+function scatter(){const W=250,H=120,p=6,a=Q2.P.map(x=>x[0]),b=Q2.P.map(x=>x[1]),a0=Math.min(...a),a1=Math.max(...a),b0=Math.min(...b),b1=Math.max(...b);
+  const X=v=>p+(W-2*p)*(v-a0)/((a1-a0)||1),Y=v=>H-p-(H-2*p)*(v-b0)/((b1-b0)||1);
+  return '<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="Each dot is a neighbourhood: first measure left to right, second measure bottom to top" style="background:#f6f7fa;border:1px solid var(--line);border-radius:4px;margin-top:6px">'+
+   '<line x1="'+X(Q2.qa)+'" y1="0" x2="'+X(Q2.qa)+'" y2="'+H+'" stroke="#c3c7d3" stroke-dasharray="3 3"/><line x1="0" y1="'+Y(Q2.qb)+'" x2="'+W+'" y2="'+Y(Q2.qb)+'" stroke="#c3c7d3" stroke-dasharray="3 3"/>'+
+   Q2.P.map(x=>'<circle cx="'+X(x[0]).toFixed(1)+'" cy="'+Y(x[1]).toFixed(1)+'" r="2.4" fill="'+(Q2.hi.has(x[2].id)?'#17192a':'#8a8fa3')+'"/>').join('')+'</svg>'}
 function ntaStyle(f){const n=f.properties,satOn=$('#xbase').value=='sat';let fill='#f4f2ec',op=satOn?.45:1;
   if(!n.res){fill='#d4d7de';if($('#xnp').checked)op=.35}
   else if(S.m!='none'){const v=valOf(n);if(v==null)fill='#f4f2ec';else{const c=classOf(v);fill=cols()[c];if(S.cls!=null&&S.cls!=c)op=.15}}
-  return {pane:'pnta',fillColor:fill,fillOpacity:op,color:'#fff',weight:.7,opacity:.9}}
+  const o=outlined(n);return {pane:'pnta',fillColor:fill,fillOpacity:op,color:o?'#17192a':'#fff',weight:o?2.6:.7,opacity:o?1:.9}}
 const ntaLayer=L.geoJSON(D.nta,{style:ntaStyle,onEachFeature:(f,l)=>{l.bindTooltip(()=>{const n=f.properties,v=valOf(n);return '<b>'+esc(n.n)+'</b>'+(S.m!='none'&&n.res?'<br>'+esc(MEAS[S.m][0])+': '+(v==null?'too uncertain to show':fmt(S.m,v)):'')},{sticky:true,direction:'top',opacity:.95});
-  l.on('click',()=>openNta(f.properties,l));l.on('mouseover',()=>l.setStyle({color:'#17192a',weight:2}));l.on('mouseout',()=>ntaLayer.resetStyle(l));f.properties._l=l}}).addTo(map);
+  l.on('click',()=>openNta(f.properties,l));l.on('mouseover',()=>l.setStyle({color:'#17192a',weight:2}));l.on('mouseout',()=>{ntaLayer.resetStyle(l);front()});f.properties._l=l}}).addTo(map);
 const borLayer=L.geoJSON({type:'FeatureCollection',features:D.boro},{pane:'pbor',style:{fill:false,color:'#17192a',weight:1.6,opacity:.85},interactive:false}).addTo(map);
 const labLayer=L.layerGroup().addTo(map);
 borLayer.eachLayer(l=>{const n=l.feature.properties.n,c={Manhattan:[40.783,-73.966],Bronx:[40.85,-73.866],Brooklyn:[40.645,-73.95],Queens:[40.71,-73.80],'Staten Island':[40.58,-74.15]}[n]||l.getBounds().getCenter();
   L.marker(c,{pane:'pbor',interactive:false,icon:L.divIcon({className:'blabel',html:esc(n),iconSize:[0,0]})}).addTo(labLayer)});
 const ptLayer=L.layerGroup();
 D.cong.forEach(c=>{if(c.la==null)return;c.mk=L.circleMarker([c.la,c.lo],{pane:'ppts'});c.mk.bindTooltip(esc(c.n),{direction:'top',offset:[0,-4]});c.mk.on('click',e=>{L.DomEvent.stopPropagation(e);openCong(c)})});
+const LY=D.lay;
+const subLayer=L.layerGroup(LY.lines.map(x=>L.polyline(x.g.map(q=>q.map(p=>[p[1],p[0]])),{pane:'plyr',color:x.c,weight:2.6,opacity:.95,interactive:false})));
+const stLayer=L.layerGroup();
+function drawSt(){stLayer.clearLayers();const v=$('#xst').value;if(v=='none'){map.removeLayer(stLayer);return}const z=map.getZoom();
+  LY.st.forEach(s=>{if(v=='ada'&&!s[4])return;L.circleMarker([s[0],s[1]],{pane:'plyr',radius:z>=13?4.5:z>=11.5?3:2,color:'#17192a',weight:1,fillColor:'#fff',fillOpacity:1}).bindTooltip('<b>'+esc(s[2])+'</b><br>'+esc(s[3])+(s[4]?' · step-free':''),{direction:'top'}).addTo(stLayer)});stLayer.addTo(map)}
+const nyLayer=L.geoJSON({type:'FeatureCollection',features:LY.nycha.map(d=>({type:'Feature',properties:{n:d.n},geometry:{type:'MultiPolygon',coordinates:d.g}}))},{pane:'plyr',style:{color:'#0b5d66',weight:1.2,fillColor:'#0f7c86',fillOpacity:.5},onEachFeature:(f,l)=>l.bindTooltip('<b>'+esc(f.properties.n)+'</b><br>NYCHA public housing',{sticky:true,direction:'top'})});
+function exportPng(){const sz=map.getSize(),sc=2,cv=document.createElement('canvas');cv.width=sz.x*sc;cv.height=sz.y*sc;const g=cv.getContext('2d');g.scale(sc,sc);g.fillStyle='#c9d6e6';g.fillRect(0,0,sz.x,sz.y);g.lineJoin='round';
+  const P=c=>{const p=map.latLngToContainerPoint([c[1],c[0]]);return [p.x,p.y]};
+  const poly=gm=>{g.beginPath();(gm.type=='Polygon'?[gm.coordinates]:gm.coordinates).forEach(pg=>pg.forEach(r=>{r.forEach((c,i)=>{const p=P(c);i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1])});g.closePath()}))};
+  const late=[];D.nta.features.forEach(f=>{const s=ntaStyle(f);poly(f.geometry);g.globalAlpha=1;g.fillStyle='#fff';g.fill('evenodd');g.globalAlpha=$('#xbase').value=='sat'?1:s.fillOpacity;g.fillStyle=s.fillColor;g.fill('evenodd');g.globalAlpha=1;if(s.weight>1)late.push(f);else{g.strokeStyle=s.color;g.lineWidth=s.weight;g.stroke()}});
+  if($('#xny').checked){g.fillStyle='rgba(15,124,134,.55)';g.strokeStyle='#0b5d66';g.lineWidth=1;LY.nycha.forEach(d=>{poly({type:'MultiPolygon',coordinates:d.g});g.fill('evenodd');g.stroke()})}
+  if($('#xbor').checked){g.strokeStyle='#17192a';g.lineWidth=1.6;D.boro.forEach(f=>{poly(f.geometry);g.stroke()})}
+  late.forEach(f=>{poly(f.geometry);g.strokeStyle='#17192a';g.lineWidth=2.6;g.stroke()});
+  if($('#xsub').checked)LY.lines.forEach(x=>{g.strokeStyle=x.c;g.lineWidth=2.6;x.g.forEach(q=>{g.beginPath();q.forEach((c,i)=>{const p=P(c);i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1])});g.stroke()})});
+  if($('#xst').value!='none')LY.st.forEach(s=>{if($('#xst').value=='ada'&&!s[4])return;const p=P([s[1],s[0]]),z=map.getZoom();g.beginPath();g.arc(p[0],p[1],z>=13?4.5:z>=11.5?3:2,0,7);g.fillStyle='#fff';g.fill();g.strokeStyle='#17192a';g.lineWidth=1;g.stroke()});
+  if(ptsVisible()){const dark=S.dot=='dark'||(S.dot=='auto'&&S.m!='none'),z=map.getZoom(),r=dark?(z>=13?4.5:3):(z>=13?6:4.5);F.forEach(c=>{if(c.la==null)return;const p=P([c.lo,c.la]);g.beginPath();g.arc(p[0],p[1],r,0,7);g.fillStyle=dark?'#17192a':DEN[c.g][1];g.fill();g.strokeStyle='#fff';g.lineWidth=1;g.stroke()})}
+  if($('#xlab').checked){g.font='700 13px "Public Sans",system-ui,sans-serif';g.textAlign='center';g.lineWidth=4;g.strokeStyle='#fff';g.fillStyle='#17192a';Object.entries({Manhattan:[-73.966,40.783],Bronx:[-73.866,40.85],Brooklyn:[-73.95,40.645],Queens:[-73.80,40.71],'Staten Island':[-74.15,40.58]}).forEach(([n,c])=>{const p=P(c);g.strokeText(n,p[0],p[1]);g.fillText(n,p[0],p[1])})}
+  const any=S.den||S.tier||S.bor||S.lang||S.prec||S.q,cl=S.m=='none'?[]:cols(),ml=S.m=='none'?'':(S.unit=='bor'?'Boroughs: ':'Neighbourhoods: ')+MEAS[S.m][0];g.font='12px "Public Sans",system-ui,sans-serif';const bw=Math.min(sz.x-24,Math.max(330,g.measureText(ml).width+24)),bh=S.m=='none'?62:104,x0=12,y0=sz.y-bh-12;g.textAlign='left';
+  g.fillStyle='rgba(255,255,255,.95)';g.fillRect(x0,y0,bw,bh);g.strokeStyle='#d9dce6';g.lineWidth=1;g.strokeRect(x0,y0,bw,bh);g.fillStyle='#17192a';g.font='700 14px "Public Sans",system-ui,sans-serif';
+  g.fillText('New York Churches and New York Data',x0+10,y0+20);g.font='12px "Public Sans",system-ui,sans-serif';let y=y0+38;
+  if(S.m!='none'){g.fillText(ml,x0+10,y,bw-20);y+=8;const w=(bw-20)/cl.length;cl.forEach((c,i)=>{g.fillStyle=c;g.fillRect(x0+10+i*w,y,w,12)});g.strokeStyle='#d9dce6';g.strokeRect(x0+10,y,bw-20,12);y+=26;g.fillStyle='#5d6278';g.fillText('Lowest: under '+fmt(S.m,breaks[0]??vals[0]),x0+10,y);g.textAlign='right';g.fillText(fmt(S.m,breaks[breaks.length-1]??vals[vals.length-1])+' or more',x0+bw-10,y);g.textAlign='left';y+=16}
+  g.fillStyle='#5d6278';g.fillText((ptsVisible()?(any?F.length.toLocaleString()+' of ':'')+D.cong.length.toLocaleString()+' churches with a source · ':'')+'churchmaps.org/nyc · '+new Date().toISOString().slice(0,10),x0+10,y);
+  cv.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='nyc_church_map.png';a.click()},'image/png')}
 const SMALL=matchMedia('(max-width:860px)').matches;
 function fit(){map.fitBounds(NYC,{paddingTopLeft:[SMALL?8:230,8],paddingBottomRight:[8,SMALL?40:8]})}fit();
 
@@ -274,21 +337,23 @@ function render(){F=D.cong.filter(pass);const any=S.den||S.tier||S.bor||S.lang||
 function recolour(){vals=[];if(S.m!='none'){if(S.unit=='bor')vals=BORO.map(b=>BV[b][S.m]).filter(v=>v!=null);else NT.forEach(n=>{if(n.res){const v=valOf(n);if(v!=null)vals.push(v)}});vals.sort((a,b)=>a-b)}
   const k=S.unit=='bor'?Math.min(5,vals.length):8;breaks=[];for(let i=1;i<k;i++)breaks.push(vals[Math.floor(i*vals.length/k)]);
   breaks=breaks.filter((b,i,a)=>a.indexOf(b)==i);
-  ntaLayer.setStyle(ntaStyle);legend();drawPts();
-  $('#wmnote').textContent=S.m=='none'?'':MEAS[S.m][2]+(S.m!='svi'&&S.m!='lots'&&S.m!='pop'?'. Survey estimates: tap an area for the margin of error.':'')}
+  both();ntaLayer.setStyle(ntaStyle);front();legend();drawPts();
+  $('#wmnote').textContent=S.m=='none'?'':MEAS[S.m][2]+(SURVEY.has(S.m)?'. Survey estimates: tap an area for the margin of error.':'')}
 function legend(){const el=$('#wlegend');const dark=S.dot=='dark'||(S.dot=='auto'&&S.m!='none');
-  const keys='<div class="keys">'+(dark?'<span><i style="background:#17192a"></i>church shown</span>':Object.keys(DEN).map(k=>'<span><i style="background:'+DEN[k][1]+'"></i>'+DEN[k][0]+'</span>').join(''))+'<span><i class="sq" style="background:#d4d7de"></i>park, airport, cemetery</span>'+(S.m!='none'?'<span><i class="sq" style="background:#f4f2ec"></i>too uncertain to show</span>':'')+'</div>';
+  const keys='<div class="keys">'+(dark?'<span><i style="background:#17192a"></i>church shown</span>':Object.keys(DEN).map(k=>'<span><i style="background:'+DEN[k][1]+'"></i>'+DEN[k][0]+'</span>').join(''))+'<span><i class="sq" style="background:#d4d7de"></i>park, airport, cemetery</span>'+($('#xst').value!='none'?'<span><i style="background:#fff;border-color:#17192a"></i>subway station</span>':'')+($('#xny').checked?'<span><i class="sq" style="background:#0f7c86"></i>public housing</span>':'')+(S.m!='none'?'<span><i class="sq" style="background:#f4f2ec"></i>too uncertain to show</span>':'')+'</div>';
   if(S.m=='none'){el.innerHTML='<h3><span>Churches shown, by family</span><button data-go="w">Change</button></h3><div class="sub">No area colours</div>'+keys;return}
   const n=breaks.length+1,cl=cols();
   el.innerHTML='<h3><span>'+esc(MEAS[S.m][0])+'</span><button data-go="w">Change</button></h3><div class="sub">Area colours</div>'+
    '<div class="seg2"><button data-u="nta" aria-pressed="'+(S.unit=='nta')+'">197 neighbourhoods</button><button data-u="bor" aria-pressed="'+(S.unit=='bor')+'">5 boroughs</button></div>'+
    '<div style="margin-top:8px">Darker areas have a <b>higher</b> figure.</div><div class="ramp">'+cl.map((c,i)=>'<button style="background:'+c+'" class="'+(S.cls!=null&&S.cls!=i?'off':'')+'" data-c="'+i+'" aria-label="Highlight group '+(i+1)+' of '+n+'"></button>').join('')+'</div>'+
    '<div class="ends"><span><b>Lowest</b> · under '+fmt(S.m,breaks[0]??vals[0])+'</span><span>'+fmt(S.m,breaks[breaks.length-1]??vals[vals.length-1])+' or more · <b>Highest</b></span></div>'+
-   '<div class="hint">Click a colour to highlight areas. '+(S.unit=='nta'?'Eight equal groups of neighbourhoods.':'Borough figures are residents-weighted means.')+'</div>'+keys}
+   '<div class="hint">Click a colour to highlight areas. '+(S.unit=='nta'?'Eight equal groups of neighbourhoods.':'Borough figures are residents-weighted means.')+'</div>'+
+   (Q2?'<div class="hint" style="color:var(--ink)"><b>Compared with:</b> '+esc(MEAS[S.m2][0])+'. Dark outline: the '+Q2.hi.size+' neighbourhoods in the highest quarter on both. Across '+Q2.P.length+' neighbourhoods the two '+(Math.abs(Q2.rs)<.2?'show little link':Q2.rs>0?'rise together':'move in opposite directions')+' (rank correlation '+(Q2.rs>0?'+':'−')+Math.abs(Q2.rs).toFixed(2)+').</div>'+scatter()+'<div class="hint">Left to right: the first measure. Bottom to top: the second. This compares areas, not people.</div>':'')+
+   (S.cc&&S.unit=='nta'?'<div class="hint" style="color:var(--ink)"><b>Dark outline:</b> few churches on both counts. A fact about the records and the neighbourhood together, not proof of a gap.</div>':'')+keys}
 
 /* ---------- cards */
 function near(c){if(c.la==null)return[];return D.cong.filter(o=>o!==c&&o.la!=null).map(o=>[Math.hypot((o.la-c.la)*111320,(o.lo-c.lo)*84400),o]).sort((a,b)=>a[0]-b[0]).slice(0,5)}
-function ntaRows(n){return ['fb','pov','lep','svi','inc'].map(k=>{const a=n.m[k];if(!a||a[0]==null)return'';return '<dt>'+esc(MEAS[k][0])+'</dt><dd>'+fmt(k,a[0])+(a[1]!=null?' ± '+(k=='inc'?'$'+Math.round(a[1]).toLocaleString():a[1].toFixed(1)):'')+(a[2]?'':' (too uncertain)')+'</dd>'}).join('')}
+function ntaRows(n,ks){return (ks||['fb','pov','lep','svi','inc']).map(k=>{const a=n.m[k];if(!a||a[0]==null)return'';return '<dt>'+esc(MEAS[k][0])+'</dt><dd>'+fmt(k,a[0])+(a[1]!=null?' ± '+(k=='inc'?'$'+Math.round(a[1]).toLocaleString():a[1].toFixed(1)):'')+(a[2]?'':' (too uncertain)')+'</dd>'}).join('')}
 function openCong(c,fly){S.sel=c.id;const n=ntaByName[c.nt];const nr=near(c);
   $('#card').innerHTML='<button class="x" aria-label="Close">×</button><div class="tag"><i style="background:'+DEN[c.g][1]+'"></i>'+esc(c.fm)+'</div><h2>'+esc(c.n)+(c.nl?'<br><span lang="zh-Hant" style="font-weight:600">'+esc(c.nl)+'</span>':'')+'</h2>'+
   '<div class="acts">'+(c.w?'<a class="p" href="'+esc(c.w)+'" target="_blank" rel="noopener">Website</a>':'')+(c.u?'<a href="'+esc(c.u)+'" target="_blank" rel="noopener">Directory page</a>':'')+(c.la!=null?'<a href="https://www.google.com/maps/dir/?api=1&destination='+c.la+','+c.lo+'" target="_blank" rel="noopener">Directions</a>':'')+'</div>'+
@@ -301,7 +366,9 @@ function openCong(c,fly){S.sel=c.id;const n=ntaByName[c.nt];const nr=near(c);
   $('#card').hidden=false;if(S.view!='map')setView('map');if(fly&&c.la!=null)map.flyTo([c.la,c.lo],Math.max(map.getZoom(),15),{duration:.6});if(c.la!=null)S.force=true;render();$('#card').focus({preventScroll:true})}
 function openNta(n,l){S.sel=null;const here=D.cong.filter(c=>c.nt==n.n);
   $('#card').innerHTML='<button class="x" aria-label="Close">×</button><div class="tag">Neighbourhood · '+esc(n.b)+'</div><h2>'+esc(n.n)+'</h2>'+
-  (n.res?'<dl><dt>Residents, 2020</dt><dd>'+fmt('pop',n.m.pop[0])+'</dd>'+ntaRows(n)+'<dt>Church buildings per 10,000</dt><dd>'+fmt('lots',n.m.lots[0])+'</dd></dl>'+
+  (n.res?'<dl><dt>Residents, 2020</dt><dd>'+fmt('pop',n.m.pop[0])+'</dd>'+ntaRows(n,['fb','hisp','blk','asn','wht','u18','o65','pov','lep','svi','inc','rent','nh','pipe'])+'</dl>'+
+   '<h3>Church counts per 10,000 residents</h3><dl><dt>Churches shown (lower count)</dt><dd>'+fmt('ch',n.m.ch[0])+'</dd><dt>With one-record places (upper count)</dt><dd>'+fmt('chu',n.m.chu[0])+'</dd><dt>Church buildings on the tax roll</dt><dd>'+fmt('lots',n.m.lots[0])+'</dd>'+
+   (n.cc?'<dt>Reading</dt><dd>'+(n.cc=='l'?'In the lowest quarter of neighbourhoods on both counts':'In the highest quarter of neighbourhoods on both counts')+'</dd>':'')+'</dl>'+
    '<div class="acts"><button id="zoomnta">Zoom to this neighbourhood</button></div>'+
    '<h3>Shown here: '+here.length+' ('+here.filter(o=>o.ti=='d').length+' from official directories, '+here.filter(o=>o.ti=='s').length+' by two records)</h3>'+(n.u?'<p class="hint">'+n.u+' more place'+(n.u>1?'s':'')+' of worship appear'+(n.u>1?'':'s')+' in one record only and '+(n.u>1?'are':'is')+' not shown as '+(n.u>1?'points':'a point')+'.</p>':'')+(here.length?'<ul>'+here.map(o=>'<li><button data-c="'+o.id+'">'+esc(o.n)+' <small>'+esc(o.fm)+'</small></button></li>').join('')+'</ul>':'<p class="hint">Nothing collected here yet. That does not mean there is no church.</p>')+
    '<div class="ednote">Percentages are survey estimates with a 90% margin of error (±). "Church buildings" are tax lots, not congregations.</div>':'<p>Not a residential area: a park, airport or cemetery.</p>');
@@ -337,15 +404,23 @@ function findings(){const nd=D.cong.filter(c=>c.ti=='d').length,ns=D.cong.length
   '<h3>How much does the two-record rule miss? A test against the official lists</h3><p>Each official list was set aside in turn and the rule was asked to find its congregations from the tax roll, OpenStreetMap, IRS registrations and Buildings filings alone.</p>'+bars(D.recall.map(r=>[r[0],[[r[2],'#3b2a8c']],r[2]+'% of '+r[1]]),100)+
   '<p>The rule finds most congregations that own a church building and misses most that rent, share or meet in converted premises. Families with no directory collected (most Pentecostal, Baptist and independent churches) are therefore under-shown, and under-shown most where storefront churches are most common.</p>'+
   '<h3>How many record-based rows are out of date? A second test</h3><p>'+D.stale[1]+' of '+(D.stale[0]+D.stale[1])+' Catholic and Episcopal church lots that pass the two-record rule ('+Math.round(100*D.stale[1]/(D.stale[0]+D.stale[1]))+'%) are not a parish on the dioceses\' current lists: they are second churches of merged parishes, chapels or closed churches. Those lots are left off this map. The same share cannot be measured for other families, so a record-based row should be read as "a place of worship on record", not as proof of an active congregation.</p>'+
+  (function(){const lo=NT.filter(n=>n.cc=='l'),hi=NT.filter(n=>n.cc=='h'),by=a=>BORO.map(b=>{const x=a.filter(n=>n.b==b).map(n=>n.n);return x.length?'<li><b>'+b+' ('+x.length+'):</b> '+x.map(esc).join('; ')+'</li>':''}).join('');
+   const g=NT.filter(n=>n.res&&n.m.nh[0]!=null).sort((a,b)=>b.m.nh[0]-a.m.nh[0]).slice(0,10);
+   return '<h3>Few or many churches, whichever way they are counted</h3><p>London\'s map has a Church Presence Gap Index. New York cannot copy it: the census asks no question on religion, and this list is incomplete. So each neighbourhood gets two counts per 10,000 residents: a lower one (churches shown) and an upper one (adding places seen in one record only). Only neighbourhoods in the lowest or highest quarter on <b>both</b> counts are named.</p>'+
+   '<p><b>Lowest quarter on both ('+lo.length+' neighbourhoods)</b></p><ul>'+by(lo)+'</ul><p><b>Highest quarter on both ('+hi.length+' neighbourhoods)</b></p><ul>'+by(hi)+'</ul>'+
+   '<p class="hint">A low count is not a "gap". Several of these neighbourhoods are well known as centres of Jewish life, which the census cannot confirm; others are high-rent districts with few church buildings. Both counts also miss churches that rent or share space and appear in no public record. The high group is mostly long-established Black and Caribbean neighbourhoods and immigrant districts of Queens and the Bronx.</p>'+
+   '<h3>Where homes are being added fastest</h3><div class="tscroll"><table><thead><tr><th>Neighbourhood</th><th>Borough</th><th>New homes 2021–2025 per 100 homes</th><th>Churches shown</th><th>Shown per 10,000 residents</th></tr></thead><tbody>'+g.map(n=>'<tr><td>'+esc(n.n)+'</td><td>'+esc(n.b)+'</td><td>'+n.m.nh[0].toFixed(1)+'</td><td>'+D.cong.filter(c=>c.nt==n.n).length+'</td><td>'+fmt('ch',n.m.ch[0])+'</td></tr>').join('')+'</tbody></table></div><p class="hint">Homes completed less homes demolished, from the Department of City Planning Housing Database. Residents are counted in 2020, before most of these homes were occupied, so the rate per 10,000 is too high in fast-growing areas.</p>'})()+
   '<h3>Languages of worship named in the directories</h3>'+bars(LG.map(([l,n])=>[l,[[n,'#17192a']],String(n)]),LG[0]?LG[0][1]:1)+'<p class="hint">Only the Archdiocese of New York (Manhattan, Bronx, Staten Island) publishes Mass languages. Elsewhere the field is blank, not English-only.</p>'}
 function about(){$('#aboutIn').innerHTML='<h2>Method and sources</h2><p><a href="https://churchmaps.org/research/#nyc" target="_blank" rel="noopener">Cite this map, check versions and report corrections</a></p><p>This page follows the London church map\'s layout. It is a sourced directory with stated gaps, not a census of churches.</p>'+
   '<h3>When is a church shown?</h3><ul><li><b>Official directory:</b> the body itself lists the congregation on a public page.</li><li><b>Two independent records:</b> no collected directory lists it, but at least two of these agree: the city tax roll (a lot classed as a house of worship with a Christian owner name), OpenStreetMap, an IRS church registration with a matching name in the same ZIP code, a Buildings Department filing that states worship use.</li><li><b>One record only:</b> counted in its neighbourhood, never shown as a point.</li></ul>'+
   '<h3>Coverage by body</h3><div class="tscroll"><table><thead><tr><th>Body</th><th>Status</th><th>Listed in the city</th><th>Note</th></tr></thead><tbody>'+D.dirs.map(d=>'<tr><td>'+esc(d[0])+'</td><td>'+esc(d[1])+'</td><td>'+(d[2]||'')+'</td><td>'+esc(d[3])+'</td></tr>').join('')+'</tbody></table></div>'+
   '<h3>What is left out on purpose</h3><ul><li>Bodies outside the Nicene and Trinitarian test (for example Jehovah\'s Witnesses, Latter-day Saints, Christian Science), and churches whose names follow Oneness patterns, pending a check.</li><li>Rectories, convents, schools, cemeteries and chapels inside institutions.</li><li>Names of individuals, e-mail addresses and anything from private listings. Only facts about organisations are stored.</li></ul>'+
-  '<h3>Neighbourhood figures</h3><ul><li>American Community Survey 2020–2024, added up from census tracts to the city\'s 2020 Neighborhood Tabulation Areas. Borough totals equal the Census Bureau\'s published county figures in all 15 checks.</li><li>Each estimate has a margin of error. Figures whose error is too large are left blank on the map.</li><li>CDC/ATSDR Social Vulnerability Index 2022: mean of tract ranks within New York State.</li></ul>'+
-  '<h3>What is missing, compared with London</h3><ul><li>No religion figures: the United States census does not ask.</li><li>No finances or rankings: American churches do not file public accounts.</li><li>No attendance: none is published, and none is estimated.</li><li>No Church Presence Gap Index: the list is incomplete in ways that differ by family and by neighbourhood.</li></ul>'+
+  '<h3>Neighbourhood figures</h3><ul><li>American Community Survey 2020–2024, added up from census tracts to the city\'s 2020 Neighborhood Tabulation Areas. Borough totals equal the Census Bureau\'s published county figures in all 15 checks.</li><li>Each estimate has a margin of error. Figures whose error is too large are left blank on the map.</li><li>CDC/ATSDR Social Vulnerability Index 2022: mean of tract ranks within New York State.</li><li>Race and Hispanic origin: 2020 census, full count. Age and renting: American Community Survey 2020–2024, with margins of error.</li><li>New homes and homes with a permit: NYC Department of City Planning Housing Database by neighbourhood, per 100 homes counted in 2020.</li><li>Church counts: churches shown (lower) and churches plus one-record places (upper), per 10,000 residents in 2020. Both miss churches with no public record, and coverage differs by borough (see Findings).</li><li>Subway lines and stations: Metropolitan Transportation Authority open data. A station is marked step-free only when the whole station is. Public housing: New York City Housing Authority development outlines.</li></ul>'+
+  '<h3>Summary pages</h3><p><a href="facts/">Key facts and figures</a> · <a href="borough/">Churches in each of the 5 boroughs</a>, with a table of every neighbourhood.</p><h3>Download the data</h3><p><a href="data/nyc_churches.csv">Churches (CSV)</a> · <a href="data/nyc_churches.geojson">church points (GeoJSON)</a> · <a href="data/nyc_neighbourhoods.csv">neighbourhood indicators (CSV)</a> · <a href="https://github.com/Freddylaw17/nyc">source code and method on GitHub</a>. Open Database Licence (ODbL): part of the list comes from OpenStreetMap. The files hold the same rows as this page, under the same rules.</p>'+
+  '<h3>Cite this map</h3><p><a href="https://churchmaps.org/research/#nyc" target="_blank" rel="noopener">Citation, fixed source version and corrections</a> are on the research page. Version 1.1, 15 December 2026. Please quote the number of churches as "churches with a public source", not as the number of churches in New York.</p>'+
+  '<h3>What is missing, compared with London</h3><ul><li>No religion figures: the United States census does not ask.</li><li>No finances or rankings: American churches do not file public accounts.</li><li>No attendance: none is published, and none is estimated.</li><li>No Church Presence Gap Index: the list is incomplete in ways that differ by family and by neighbourhood, and there is no religion figure to weigh it against. Two church counts per neighbourhood are given instead.</li><li>No Christian schools, colleges or walking-distance layer yet.</li></ul>'+
   '<h3>Checks done and not done</h3><ul><li>Done: every row has an official directory or two records (tested when the page is built).</li><li>Done: the two tests on the Findings page.</li><li>Done, with a poor result: 100 record-based rows drawn at random were checked by web search on 12 December 2026. In 9 the place or name was wrong (closed, moved, or another congregation at the address); in 17 the family label was wrong, mostly a church shown as "not stated" that belongs to a named family; for 15 more nothing online tied the name to the address. Only 11 of the 100 could be checked against a church or denomination page: the rest rest on listing sites. Read the record-based rows as leads, about three in four right, not as confirmed churches.</li><li>Done: directory addresses on a house lot or with an apartment number are not shown (the church stays in its neighbourhood count).</li><li>Not done: no street audit; no letters to church networks; church websites themselves have not been opened.</li></ul>'+
-  '<h3>Credits</h3><p>Boundaries and tax lots: NYC Department of City Planning and Department of Finance. Filings: NYC Department of Buildings. Registrations: IRS Exempt Organizations Business Master File. Places of worship: © OpenStreetMap contributors, Open Database Licence. Survey data: U.S. Census Bureau. Vulnerability index: CDC/ATSDR. City-wide benchmark: 2020 U.S. Religion Census, © ASARB. Map library: Leaflet. Files and scripts: github.com/Freddylaw17/nyc.</p>'}
+  '<h3>Credits</h3><p>Boundaries and tax lots: NYC Department of City Planning and Department of Finance. Filings: NYC Department of Buildings. Registrations: IRS Exempt Organizations Business Master File. Places of worship: © OpenStreetMap contributors, Open Database Licence. Survey data: U.S. Census Bureau. Vulnerability index: CDC/ATSDR. Housing: NYC Department of City Planning. Subway: Metropolitan Transportation Authority. Public housing: New York City Housing Authority. City-wide benchmark: 2020 U.S. Religion Census, © ASARB. Map library: Leaflet. Files and scripts: github.com/Freddylaw17/nyc.</p>'}
 
 /* ---------- views, panels, controls */
 function setView(v){S.view=v;$$('.views button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==v));$('#app').hidden=v!='map';$('#view-find').hidden=v!='find';$('#view-table').hidden=v!='table';$('#view-about').hidden=v!='about';
@@ -357,21 +432,27 @@ $('#wlegend').addEventListener('click',e=>{const b=e.target.closest('button');if
 function dseg(){$('#fd').innerHTML='<option value="">All families</option>'+Object.keys(DEN).map(k=>'<option value="'+k+'">'+esc(DEN[k][0])+' ('+D.cong.filter(c=>c.g==k).length+')</option>').join('');$('#fd').value=S.den;$('#ft').value=S.tier}
 $('#fb').innerHTML='<option value="">Any</option>'+BORO.map(b=>'<option>'+b+'</option>').join('');
 const allL={};D.cong.forEach(c=>c.L.forEach(l=>allL[l]=(allL[l]||0)+1));$('#fl').innerHTML='<option value="">Any</option>'+Object.entries(allL).sort((a,b)=>b[1]-a[1]).map(([l,n])=>'<option value="'+esc(l)+'">'+esc(l)+' ('+n+')</option>').join('');
-$('#wm').innerHTML=Object.keys(MEAS).map(k=>'<option value="'+k+'">'+esc(MEAS[k][0])+'</option>').join('')+'<option disabled>Church Presence Gap Index (not built: list incomplete)</option>';
+const GRP=[...new Set(Object.values(MEAS).map(m=>m[3]).filter(Boolean))],opts=GRP.map(g=>'<optgroup label="'+esc(g)+'">'+Object.keys(MEAS).filter(k=>MEAS[k][3]==g).map(k=>'<option value="'+k+'">'+esc(MEAS[k][0])+'</option>').join('')+'</optgroup>').join('');
+$('#wm').innerHTML='<option value="none">'+esc(MEAS.none[0])+'</option>'+opts;$('#wm2').innerHTML='<option value="">None</option>'+opts;
 const bind=(id,key,fn)=>$(id).addEventListener(id=='#q'?'input':'change',e=>{S[key]=e.target.value;S.limit=60;fn()});
 bind('#fd','den',render);bind('#ft','tier',render);bind('#fb','bor',render);bind('#fl','lang',render);bind('#fp','prec',render);bind('#q','q',render);bind('#sort','sort',render);
-bind('#wm','m',()=>{S.cls=null;recolour();hash()});bind('#wsch','sch',recolour);bind('#wunit','unit',()=>{S.cls=null;recolour()});bind('#wpts','pts',drawPts);bind('#wdot','dot',()=>{drawPts();legend()});
+bind('#wm','m',()=>{S.cls=null;recolour();hash()});bind('#wm2','m2',()=>{recolour();hash()});bind('#wsch','sch',recolour);bind('#wunit','unit',()=>{S.cls=null;recolour()});bind('#wpts','pts',drawPts);bind('#wdot','dot',()=>{drawPts();legend()});
 $('#xbase').onchange=()=>{if($('#xbase').value=='sat')sat.addTo(map);else map.removeLayer(sat);ntaLayer.setStyle(ntaStyle)};
 $('#xbor').onchange=e=>e.target.checked?borLayer.addTo(map):map.removeLayer(borLayer);$('#xlab').onchange=e=>e.target.checked?labLayer.addTo(map):map.removeLayer(labLayer);$('#xnp').onchange=()=>ntaLayer.setStyle(ntaStyle);
+$('#xsub').onchange=e=>{e.target.checked?subLayer.addTo(map):map.removeLayer(subLayer);hash()};$('#xst').onchange=()=>{drawSt();legend();hash()};$('#xny').onchange=e=>{e.target.checked?nyLayer.addTo(map):map.removeLayer(nyLayer);legend();hash()};
+$('#xst').options[1].textContent='All '+LY.st.length+' stations';$('#xst').options[2].textContent='Step-free stations only ('+LY.st.filter(s=>s[4]).length+')';
+$('#bexp').onclick=exportPng;$('#ncc').textContent=NT.filter(n=>n.cc=='l').length;
+$('#wcc').onchange=e=>{S.cc=e.target.checked;ntaLayer.setStyle(ntaStyle);front();legend();hash()};
 $('#shownow').onclick=()=>{S.force=true;drawPts()};
 $('#bpts').onclick=()=>{S.pts=S.pts=='none'?'all':'none';$('#wpts').value=S.pts;drawPts()};
 $('#blegend').onclick=()=>{const h=!$('#wlegend').hidden;$('#wlegend').hidden=h;$('#blegend').textContent=h?'Show legend ▴':'Hide legend ▾'};
 $('#sidetog').onclick=()=>{const h=$('#app').classList.toggle('noside');$('#sidetog').textContent=h?'▶ Show panel':'◀ Hide panel';$('#sidetog').setAttribute('aria-expanded',!h);map.invalidateSize()};
-map.on('zoomend',drawPts);
+map.on('zoomend',()=>{drawPts();if($('#xst').value!='none')drawSt()});
 $('#uxcopy').onclick=async()=>{try{await navigator.clipboard.writeText(location.href);$('#uxcopy').textContent='Link copied'}catch(e){$('#uxcopy').textContent='Copy failed'}setTimeout(()=>$('#uxcopy').textContent='Copy link',1500)};
-function hash(){const p=new URLSearchParams();if(S.view!='map')p.set('v',S.view);if(S.m!='fb')p.set('m',S.m);if(S.unit!='nta')p.set('u',S.unit);if(S.den)p.set('d',S.den);if(S.tier)p.set('t',S.tier);if(S.bor)p.set('b',S.bor);if(S.lang)p.set('l',S.lang);if(S.q)p.set('q',S.q);if(S.sel)p.set('c',S.sel);
+function hash(){const p=new URLSearchParams();if(S.view!='map')p.set('v',S.view);if(S.m!='fb')p.set('m',S.m);if(S.unit!='nta')p.set('u',S.unit);if(S.m2)p.set('m2',S.m2);if(S.cc)p.set('cc','1');{const ly=($('#xsub').checked?'s':'')+({all:'t',ada:'a'}[$('#xst').value]||'')+($('#xny').checked?'h':'');if(ly)p.set('ly',ly)}if(S.den)p.set('d',S.den);if(S.tier)p.set('t',S.tier);if(S.bor)p.set('b',S.bor);if(S.lang)p.set('l',S.lang);if(S.q)p.set('q',S.q);if(S.sel)p.set('c',S.sel);
   const h=p.toString();history.replaceState(null,'',h?'#'+h:location.pathname+location.search)}
-(function init(){if(SMALL){$('#wlegend').hidden=true;$('#blegend').textContent='Show legend ▴'}const p=new URLSearchParams(location.hash.slice(1));if(MEAS[p.get('m')])S.m=p.get('m');if(p.get('u')=='bor')S.unit='bor';if(DEN[p.get('d')])S.den=p.get('d');if(['d','s'].includes(p.get('t')))S.tier=p.get('t');if(BORO.includes(p.get('b')))S.bor=p.get('b');S.lang=p.get('l')||'';S.q=p.get('q')||'';
+(function init(){if(SMALL){$('#wlegend').hidden=true;$('#blegend').textContent='Show legend ▴'}const p=new URLSearchParams(location.hash.slice(1));if(MEAS[p.get('m')])S.m=p.get('m');if(p.get('u')=='bor')S.unit='bor';if(MEAS[p.get('m2')]&&p.get('m2')!='none')S.m2=p.get('m2');S.cc=p.get('cc')=='1';$('#wm2').value=S.m2;$('#wcc').checked=S.cc;
+  {const ly=p.get('ly')||'';if(ly.includes('s')){$('#xsub').checked=true;subLayer.addTo(map)}if(ly.includes('h')){$('#xny').checked=true;nyLayer.addTo(map)}if(ly.includes('t')||ly.includes('a')){$('#xst').value=ly.includes('a')?'ada':'all';drawSt()}}if(DEN[p.get('d')])S.den=p.get('d');if(['d','s'].includes(p.get('t')))S.tier=p.get('t');if(BORO.includes(p.get('b')))S.bor=p.get('b');S.lang=p.get('l')||'';S.q=p.get('q')||'';
   $('#wm').value=S.m;$('#wunit').value=S.unit;$('#fb').value=S.bor;$('#fl').value=S.lang;$('#q').value=S.q;
   $('#abouthead').textContent='About this list: '+D.cong.length.toLocaleString()+' New York churches with a source';dseg();findings();about();recolour();render();
   const c=p.get('c')&&D.cong.find(o=>o.id==p.get('c'));if(c)openCong(c,true);if(['find','table','about'].includes(p.get('v')))setView(p.get('v'))})();
