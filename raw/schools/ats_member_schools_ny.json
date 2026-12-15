@@ -1,0 +1,82 @@
+[
+ {
+  "OrgName": "Academy for Jewish Religion",
+  "AddressLine1": "28 Wells Ave",
+  "City": "Yonkers",
+  "PostalCode": "10701",
+  "Denomination": "Jewish",
+  "WebStatus": "Accredited in Good Standing",
+  "lat": "40.9360936",
+  "lng": "-73.9001578"
+ },
+ {
+  "OrgName": "Colgate Rochester Crozer Divinity School",
+  "AddressLine1": "20 East Avenue",
+  "City": "Rochester",
+  "PostalCode": "14604",
+  "Denomination": "American Baptist Churches USA",
+  "WebStatus": "Accredited in Good Standing",
+  "lat": "43.1575498",
+  "lng": "-77.6038162"
+ },
+ {
+  "OrgName": "General Theological Seminary",
+  "AddressLine1": "440 W. 21st Street",
+  "City": "New York",
+  "PostalCode": "10011-2981",
+  "Denomination": "Episcopal Church",
+  "WebStatus": "Accredited in Good Standing",
+  "lat": "40.7458439",
+  "lng": "-74.00399260000002"
+ },
+ {
+  "OrgName": "Northeastern Seminary at Roberts Wesleyan University",
+  "AddressLine1": "2265 Westside Drive",
+  "City": "Rochester",
+  "PostalCode": "14624-1997",
+  "Denomination": "Inter/Multidenominational",
+  "WebStatus": "Accredited in Good Standing",
+  "lat": "43.1262791",
+  "lng": "-77.79774499999999"
+ },
+ {
+  "OrgName": "St. Bernard's School of Theology and Ministry",
+  "AddressLine1": "120 French Road",
+  "City": "Rochester",
+  "PostalCode": "14618",
+  "Denomination": "Roman Catholic",
+  "WebStatus": "Accredited in Good Standing",
+  "lat": "43.1021053",
+  "lng": "-77.5264059"
+ },
+ {
+  "OrgName": "St. Joseph's Seminary and College",
+  "AddressLine1": "201 Seminary Avenue (Dunwoodie)",
+  "City": "Yonkers",
+  "PostalCode": "10704",
+  "Denomination": "Roman Catholic",
+  "WebStatus": "Accredited in Good Standing",
+  "lat": "40.9311751",
+  "lng": "-73.8646945"
+ },
+ {
+  "OrgName": "St. Vladimir's Orthodox Theological Seminary",
+  "AddressLine1": "575 Scarsdale Road",
+  "City": "Yonkers",
+  "PostalCode": "10707",
+  "Denomination": "Orthodox Church in America",
+  "WebStatus": "Accredited in Good Standing",
+  "lat": "40.9709334",
+  "lng": "-73.8239473"
+ },
+ {
+  "OrgName": "Union Theological Seminary",
+  "AddressLine1": "3041 Broadway at 121st Street",
+  "City": "New York",
+  "PostalCode": "10027-5701",
+  "Denomination": "Inter/Multidenominational",
+  "WebStatus": "Accredited in Good Standing",
+  "lat": "40.8112487",
+  "lng": "-73.9616618"
+ }
+]

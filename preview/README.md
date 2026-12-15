@@ -72,6 +72,11 @@ Added by `../build/patch_align_london.py` (run from `patch_preview_v2.py`), with
 | `/london/facts/`, `/london/borough/` | `/nyc/facts/`, `/nyc/borough/` and five borough pages (`../build/make_static_pages.py`) | No Christian-share or gap-index figures |
 | Web fonts | Same three families, from Google Fonts | The page is no longer one self-contained file: fonts load from Google |
 
-Not carried over: finances and rank, attendance, founding year (no public source); schools and colleges, walking-distance layer (not collected); visitor analytics (the London page loads Google Analytics; this page does not).
+Not carried over: finances and rank, attendance, founding year (no public source); walking-distance layer (not built); visitor analytics (the London page loads Google Analytics; this page does not).
 
 Tests on this build, headless Chromium 1400×880 and 390×820, 15 December 2026: no script errors; all 24 measures draw at neighbourhood and borough level; second measure (Chinese at home × churches shown): 124 neighbourhoods compared, 9 outlined, rank correlation −0.12; low-on-both outline: 41; layers: 445 stations, 214 developments, lines drawn; exported PNG written; a copied link restores measure, outline and layers; Findings and Method show the new sections; no sideways scroll on the small screen. Not tested: Safari, a screen reader, the fonts (Google's font host is not reachable from the build environment).
+
+## Version 1.2 (15 December 2026): Christian schools and seminaries
+Layers tab → "Christian schools and seminaries": 222 schools (squares, coloured Catholic / Orthodox / Protestant and other) and 2 seminaries (diamonds). Point at one for its name, the affiliation the state records, grades, pupils on 1 October 2025 and address. Applied by `../build/patch_schools.py`; data from `../build/make_schools_v0.py` (see `../phase4/README.md`, step 5). Download: `data/nyc_christian_schools.csv`. Link letters in `ly`: `c` all, `k` Catholic, `o` Orthodox, `p` Protestant and other, `m` seminaries.
+
+Tests, headless Chromium 1400×880 and 390×820: no script errors; 224 markers with `#ly=c`; filters show 159 / 5 / 58 / 2; the link restores the choice; tooltips for a seminary and a school read correctly; legend keys appear; export image includes the markers; Method view shows the source paragraph with its figures filled in; one research link remains in the Method view. Not tested: Safari, screen reader, web fonts.

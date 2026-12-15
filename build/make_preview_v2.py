@@ -93,12 +93,13 @@ DIRS=[('Roman Catholic (Archdiocese of New York, Diocese of Brooklyn)','complete
  ('American Baptist; Salvation Army; Metropolitan New York Baptist Association','not collected',0,'No readable public list: the American Baptist region publishes none, and the other two finders load from hosts this project cannot reach.'),
  ('Chinese church directory (church.oursweb.net)','partial',sum(1 for r in rows if 'community-kept' in r['denomination']),'A community-kept list of Chinese churches, corrected by the churches themselves; not a denomination\'s own list and not checked here. It supplies Chinese names and languages. Entries already shown from another list are merged, not counted here.'),
  ('Hispanic Pentecostal councils; independent and immigrant churches','not collected',0,'No directory exists. These are the churches the page shows least well.')]
-data=json.dumps(dict(nta={'type':'FeatureCollection','features':feats},boro=boro,cong=C,fam=FAM,cov=cov,recall=recall,stale=stale,dirs=DIRS,single=len(single),lay=json.load(open('phase4/layers_v0.json'))),ensure_ascii=False,separators=(',',':')).replace('</','<\\/')
+data=json.dumps(dict(nta={'type':'FeatureCollection','features':feats},boro=boro,cong=C,fam=FAM,cov=cov,recall=recall,stale=stale,dirs=DIRS,single=len(single),lay=dict(json.load(open('phase4/layers_v0.json')),sch=json.load(open('phase4/schools_v0.json')))),ensure_ascii=False,separators=(',',':')).replace('</','<\\/')
 t=open('build/preview_v2_template.html',encoding='utf-8').read()
 js=open('preview/vendor/leaflet-1.9.4.js',encoding='utf-8').read().replace('</script','<\\/script');css=open('preview/vendor/leaflet-1.9.4.css',encoding='utf-8').read()
 for k in ('/*LEAFLET_CSS*/','/*LEAFLET_JS*/','/*DATA*/'):assert k in t,k
 nd_=sum(1 for c in C if c['ti']=='d')
-for k,v in (('{{NT}}',format(len(C),',')),('{{ND}}',format(nd_,',')),('{{NS}}',format(len(C)-nd_,','))):assert k in t,k;t=t.replace(k,v)
+sck=json.load(open('phase4/schools_check_v0.json'))
+for k,v in (('{{NT}}',format(len(C),',')),('{{ND}}',format(nd_,',')),('{{NS}}',format(len(C)-nd_,',')),('{{SCAG}}',str(sck['agree'])),('{{SCBOTH}}',str(sck['both'])),('{{SCADD}}',str(sck['added'])),('{{SCMISS}}',str(sck['missing']))):assert k in t,k;t=t.replace(k,v)
 out=t.replace('/*LEAFLET_CSS*/',css).replace('/*LEAFLET_JS*/',js).replace('/*DATA*/',data)
 # ---- downloads (the same rows and rules as the page): data/nyc_churches.csv, data/nyc_churches.geojson, data/nyc_neighbourhoods.csv
 import os;os.makedirs('data',exist_ok=True)
