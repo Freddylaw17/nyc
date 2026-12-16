@@ -41,7 +41,7 @@ R=[
  ('M02',r'UNITED METHODIST|\bM E\b|MTDST|\bU\.? ?M\.? ?C\b|METHODIST|METODISTA|METH\b','Methodist','Mainline Protestant','United Methodist Church (by name)'),
  ('G01',r'UNITED CHURCH OF CHRIST|\bU\.? ?C\.? ?C\b|CONGREGATIONAL|\bCONGL\b','Congregational','Mainline Protestant','United Church of Christ (by name)'),
  ('D01',r'DISCIPLES OF CHRIST|CHRISTIAN CHURCH \(DISCIPLES','Churches of Christ & Disciples','Mainline Protestant','Christian Church (Disciples of Christ)'),
- ('D02',r'\bCHURCH OF CHRIST\b|IGLESIA DE CRISTO\b|EGLISE DU CHRIST','Churches of Christ & Disciples','Evangelical Protestant','Churches of Christ (by name)'),
+ ('D02',r'(?<!BAPTIST )\bCHURCH OF CHRIST\b|IGLESIA DE CRISTO\b|EGLISE DU CHRIST','Churches of Christ & Disciples','Evangelical Protestant','Churches of Christ (by name)'),
  ('F01',r'MORAVIAN|UNITED BRETHREN','Other Trinitarian','Mainline Protestant','Moravian Church'),
  ('F02',r'MENNONITE|BRETHREN|HERMANOS','Other Trinitarian','Evangelical Protestant',''),
  # --- Pentecostal by name

@@ -1,0 +1,11 @@
+{
+ "date": "2026-12-16",
+ "rows": 100,
+ "place_or_name_wrong": 5,
+ "family_wrong": 9,
+ "exists_unknown": 13,
+ "listing_sites_only_or_none": 70,
+ "threshold": "fewer than 5 in 100",
+ "met": false,
+ "page_text": "The repeat check is done (16 December 2026): of 100 record-based rows drawn afresh, 5 had the wrong place or name, 9 had the wrong family label and 13 could not be confirmed either way. The aim was fewer than 5 in 100, so it is not met: the rate went from 9 to 5, and with 100 rows the true rate could lie anywhere from about 2 to 11 in 100. 70 of the 100 verdicts rest on listing sites alone, not on the church’s own site or an official record. The 5 rows found wrong have been taken off the map."
+}

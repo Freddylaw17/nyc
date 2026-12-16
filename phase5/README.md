@@ -150,8 +150,19 @@ in both directions: a "yes" resting on a listing site can be stale, and "cannot 
 Place ids (P…) are now derived from lot, ZIP and name, so they no longer change when directories are added; the sample file keeps the ids of the
 build it was drawn from.
 
-## Second check (version 1.4, 16 December 2026): drawn, not finished
+## Second check (version 1.4, 16 December 2026): 5 in 100, threshold not met
 The nine errors above were traced to cause and the build changed (see `../preview/README.md`, version 1.4). A fresh sample of 100 two-record rows
-was drawn from the rows as they now stand: `../phase3/website_check_sample_v3.csv`, seed 20261217. The acceptance rule is the same: place or name
-wrong in fewer than 5 of 100. The check stopped after 21 rows when the web-search allowance of the working session ran out; none of those 21 was
-found wrong, but most rest on listing sites and 21 rows cannot carry a rate. **Threshold 3 is therefore still not shown to be met.**
+was drawn from the rows as they then stood: `../phase3/website_check_sample_v3.csv`, seed 20261217. The acceptance rule is the same: place or name
+wrong in fewer than 5 of 100. Result, in `website_check_v3.csv` and `website_check_v3_summary.json`:
+
+| | first check (12 Dec) | second check (16 Dec) |
+|---|---|---|
+| place or name wrong | 9 | 5 |
+| family label wrong | 17 | 9 |
+| could not be confirmed either way | 15 | 13 |
+
+**Threshold 3 is not met**: 5 is not fewer than 5, and with 100 rows the true rate could lie between about 2 and 11 in 100 (exact binomial, 95%).
+Limits of the check itself: it was done by web search from search-result text, not by opening each church's site; 70 of the 100 verdicts rest on
+listing sites alone or on nothing found; six further rows are borderline (a building sold or slated for demolition, a second name at the same
+address) and were left as not wrong. The five rows found wrong were added to `../phase3/corrections_v2.csv` and are no longer shown. Three of the
+nine family errors had one cause, "Baptist Church of Christ" read as Churches of Christ; that rule is fixed in `build/tradition.py`.
