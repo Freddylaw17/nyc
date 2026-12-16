@@ -139,6 +139,30 @@ if os.path.exists(D+'oursweb/ny.json'):
         g,tr=next(((g,t) for pat,g,t in FAMBYNAME if re.search(pat,(en+' '+zh).upper())),('Family not stated','Cannot tell from name'))
         add('Chinese church directory (community-kept list; denomination not stated by the list)',g,tr,'directory:Chinese church directory (church.oursweb.net)','https://church.oursweb.net/church.php?pkey='+k,
             nm,m.group(1),m.group(2),m.group(3),x['lat'] or None,x['lon'] or None,x['phone'].split(',')[0],'','; '.join(x['languages'].split()),'',zh if en else '')
+# ---- Korean church directory (kcmusa.org, Korean Christian Mission USA address book): a community-kept list, names in Korean, not a denomination's own
+KFAM=[(r'장로|PRESBYTERIAN','Presbyterian & Reformed','Cannot tell from name'),(r'감리|METHODIST','Methodist','Cannot tell from name'),(r'침례|BAPTIST','Baptist','Evangelical Protestant'),
+ (r'순복음|하나님의\s*성회|오순절|FULL GOSPEL|ASSEMBL','Pentecostal','Pentecostal & Charismatic'),(r'성결|나사렛|NAZARENE|HOLINESS','Holiness & Alliance','Evangelical Protestant'),(r'루터|LUTHERAN','Lutheran','Cannot tell from name'),
+ (r'성공회|EPISCOPAL|ANGLICAN','Episcopal & Anglican','Mainline Protestant'),(r'성당|천주|CATHOLIC','Catholic','Catholic'),(r'안식|ADVENTIST','Adventist','Evangelical Protestant'),(r'개혁|REFORMED','Presbyterian & Reformed','Cannot tell from name')]
+KAB=[(r'\bBl(vd)?\b\.?','Boulevard'),(r'\bSt\b\.?','Street'),(r'\bAve?\b\.?','Avenue'),(r'\bPl\b\.?','Place'),(r'\bRd\b\.?','Road'),(r'\bPkwy\b\.?','Parkway'),(r'\bDr\b\.?','Drive'),(r'\bCir\b\.?','Circle'),
+     (r'\bTpke?\b\.?','Turnpike'),(r'\bExpy\b\.?','Expressway'),(r'\bLn\b\.?','Lane'),(r'\bCt\b\.?','Court'),(r'\bE\b\.?','East'),(r'\bW\b\.?','West'),(r'\bN\b\.?','North'),(r'\bS\b\.?','South')]
+def kstreet(a):
+    """The list writes streets by hand ("35-14 Parsons Bl.", "135-10 35ave 1fl"): floor and room dropped, short forms written out, so the tax-lot lookup can find the address."""
+    a=re.sub(r'(?i)[\s,.]*(#|\b(suite|ste|apt|rm|room|unit|bsmt|basement)\b|\b\d+\s*(st|nd|rd|th)?\s*(fl|floor)\b|\b(fl|floor)\b).*$','',a).strip(' .,')
+    a=re.sub(r'(?i)(\d)(st|nd|rd|th)\b(?=\s*\.?\s*(st|ave|rd|dr|pl|road|street|avenue|drive|place))',r'\1',a)
+    a=re.sub(r'(?i)(\d)(ave|st|rd|dr|pl)\b',r'\1 \2',a)
+    for p,w in KAB:a=re.sub('(?i)'+p,w,a)
+    return re.sub(r'\s+',' ',re.sub(r'(?i)(\d)(st|nd|rd|th)\b',r'\1',a)).strip(' .,')
+if os.path.exists(D+'kcmusa/ny.json'):
+    for num,nm,ad in json.load(open(D+'kcmusa/ny.json',encoding='utf-8')):
+        nm=nm.strip()
+        if not re.search(r'교회|성당|CHURCH|채플|CHAPEL',nm.upper()):skipped['Korean church directory: not a church by name (mission agency, prayer house, school, shelter)']+=1;continue
+        if re.search(r'기도원|신학|선교회|협의회|연합회|노회|총회|방송|신문|서점|학교|센터|재단|수양관',nm):skipped['Korean church directory: not a church by name (mission agency, prayer house, school, shelter)']+=1;continue
+        if re.search(r'여호와의\s*증인|몰몬|통일교|신천지|안상홍|하나님의\s*교회 세계|구원파|JEHOVAH|LATTER.DAY',nm.upper()):skipped['Korean church directory: left out under the scope rules']+=1;continue
+        m=re.match(r'\s*(.*?),\s*([^,]+),\s*(?:NY|New York)\.?,?\s*(\d{5})',ad or '')
+        if not m or not re.match(r'\d',m.group(1)) or re.search(r'(?i)p\.?\s*o\.?\s*box',m.group(1)):skipped['Korean church directory: no usable street address']+=1;continue
+        g,tr=next(((g,t) for pat,g,t in KFAM if re.search(pat,nm.upper())),('Family not stated','Cannot tell from name'))
+        add('Korean church directory (community-kept list; denomination not stated by the list)',g,tr,'directory:Korean church directory (kcmusa.org)','https://kcmusa.org/bbs/board.php?bo_table=mn08_01&wr_id='+str(num),
+            nm,kstreet(m.group(1)),m.group(2),m.group(3),None,None,'','','Korean','','')
 with open('phase2/directories_v0.csv','w',newline='',encoding='utf-8') as fh:
     w=csv.DictWriter(fh,fieldnames=list(rows[0]));w.writeheader();w.writerows(rows)
 C=collections.Counter

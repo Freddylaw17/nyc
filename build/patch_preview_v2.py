@@ -97,4 +97,5 @@ rep('''(c.L.length?'<dt>Languages</dt><dd>'+esc(c.L.join(', '))+'</dd>':'')''','
 exec(open('build/patch_align_london.py',encoding='utf-8').read())   # version 1.1: closer to the London page, on New York data
 exec(open('build/patch_schools.py',encoding='utf-8').read())        # version 1.2: Christian schools and seminaries layer
 exec(open('build/patch_housing.py',encoding='utf-8').read())        # version 1.3: new housing from building records
+exec(open('build/patch_seo.py',encoding='utf-8').read())            # version 1.4: second community directory, name rules, sharing tags and dataset description
 open('build/preview_v2_template.html','w',encoding='utf-8').write(t);print('template written',len(t))

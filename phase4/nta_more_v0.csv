@@ -1,6 +1,6 @@
 nta2020,nta_name,borough,residential,under_18_pct,under_18_pct_moe,under_18_reliability,aged_65_plus_pct,aged_65_plus_pct_moe,aged_65_plus_reliability,renter_households_pct,renter_households_pct_moe,renter_households_reliability,homes_2020,net_homes_2021_2025,homes_permitted_not_complete,net_homes_2021_2025_per_100,homes_permitted_per_100,homes_in_new_buildings_2021_2025,net_homes_from_alterations_2021_2025,homes_demolished_2021_2025,new_buildings_20_plus_homes_2021_2025,pct_new_building_homes_in_50_plus_buildings,listed_churches,one_record_places,listed_per_10k,listed_plus_one_record_per_10k,church_count_class
 BK0101,Greenpoint,Brooklyn,1,13.3,1.3,high,9.2,1.1,high,82.0,2.3,high,20381,6215,1185,30.5,5.8,5969,309,63,32,90,13,1,3.3,3.6,between or depends on the count
-BK0102,Williamsburg,Brooklyn,1,20.0,1.7,high,6.8,1.1,high,83.8,2.3,high,32444,2668,1226,8.2,3.8,2182,522,36,20,70,14,3,2.2,2.6,between or depends on the count
+BK0102,Williamsburg,Brooklyn,1,20.0,1.7,high,6.8,1.1,high,83.8,2.3,high,32444,2668,1226,8.2,3.8,2182,522,36,20,70,13,4,2.0,2.6,between or depends on the count
 BK0103,South Williamsburg,Brooklyn,1,49.0,1.0,high,9.0,1.3,high,80.5,3.3,high,12251,822,218,6.7,1.8,837,-7,8,11,68,2,2,0.4,0.8,low on both
 BK0104,East Williamsburg,Brooklyn,1,14.5,2.0,high,13.3,1.4,high,86.8,1.8,high,24898,1957,987,7.9,4.0,1691,357,91,16,63,11,8,2.1,3.6,between or depends on the count
 BK0201,Brooklyn Heights,Brooklyn,1,15.8,2.4,high,18.1,2.1,high,52.3,5.1,high,13810,223,871,1.6,6.3,178,53,8,2,99,9,1,3.6,4.0,between or depends on the count
@@ -8,30 +8,30 @@ BK0202,Downtown Brooklyn-DUMBO-Boerum Hill,Brooklyn,1,16.2,1.9,high,9.2,1.1,high
 BK0203,Fort Greene,Brooklyn,1,15.7,1.8,high,14.1,1.5,high,79.7,2.3,high,16146,4513,225,28.0,1.4,4187,341,15,15,98,7,3,2.1,3.0,between or depends on the count
 BK0204,Clinton Hill,Brooklyn,1,14.7,1.8,high,12.2,1.7,high,61.6,3.4,high,14400,948,176,6.6,1.2,862,104,18,9,63,13,4,4.5,5.9,high on both
 BK0261,Brooklyn Navy Yard,Brooklyn,0,,,,,,,,,,2,-1,0,,,0,-1,0,0,,0,0,,,
-BK0301,Bedford-Stuyvesant (West),Brooklyn,1,25.6,1.5,high,7.2,0.8,high,81.9,2.1,high,35840,3303,691,9.2,1.9,2967,438,102,32,66,39,15,4.4,6.1,high on both
-BK0302,Bedford-Stuyvesant (East),Brooklyn,1,19.3,1.4,high,12.8,1.0,high,74.1,1.9,high,36783,2752,634,7.5,1.7,1936,851,35,18,70,51,30,6.0,9.6,high on both
-BK0401,Bushwick (West),Brooklyn,1,12.9,1.3,high,7.4,1.1,high,88.8,1.9,high,23507,1231,523,5.2,2.2,962,281,12,12,49,16,9,2.7,4.3,between or depends on the count
+BK0301,Bedford-Stuyvesant (West),Brooklyn,1,25.6,1.5,high,7.2,0.8,high,81.9,2.1,high,35840,3303,691,9.2,1.9,2967,438,102,32,66,40,15,4.5,6.2,high on both
+BK0302,Bedford-Stuyvesant (East),Brooklyn,1,19.3,1.4,high,12.8,1.0,high,74.1,1.9,high,36783,2752,634,7.5,1.7,1936,851,35,18,70,50,30,5.9,9.5,high on both
+BK0401,Bushwick (West),Brooklyn,1,12.9,1.3,high,7.4,1.1,high,88.8,1.9,high,23507,1231,523,5.2,2.2,962,281,12,12,49,14,10,2.4,4.1,between or depends on the count
 BK0402,Bushwick (East),Brooklyn,1,15.4,1.7,high,12.9,1.3,high,80.0,2.7,high,23784,1490,341,6.3,1.4,1170,348,28,11,35,21,7,3.4,4.5,between or depends on the count
 BK0471,The Evergreens Cemetery,Brooklyn,0,,,,,,,,,,1,0,0,,,0,0,0,0,,0,0,,,
 BK0501,Cypress Hills,Brooklyn,1,23.4,1.9,high,13.8,1.5,high,67.8,3.8,high,13936,1599,613,11.5,4.4,1606,10,17,7,95,12,7,2.8,4.4,between or depends on the count
-BK0502,East New York (North),Brooklyn,1,24.7,2.0,high,14.7,1.5,high,71.4,2.9,high,14766,2494,482,16.9,3.3,2361,181,48,17,89,37,20,8.6,13.3,high on both
+BK0502,East New York (North),Brooklyn,1,24.7,2.0,high,14.7,1.5,high,71.4,2.9,high,14766,2494,482,16.9,3.3,2361,181,48,17,89,35,22,8.2,13.3,high on both
 BK0503,East New York-New Lots,Brooklyn,1,23.7,2.0,high,15.6,1.4,high,74.8,3.2,high,20387,357,181,1.8,0.9,249,112,4,4,29,17,8,3.2,4.7,between or depends on the count
 BK0504,Spring Creek-Starrett City,Brooklyn,1,19.5,3.4,high,29.0,3.3,high,90.8,3.0,high,8251,1478,1753,17.9,21.2,1478,0,0,4,73,1,0,0.6,0.6,low on both
 BK0505,East New York-City Line,Brooklyn,1,27.5,2.5,high,12.5,1.5,high,81.2,3.5,high,15597,807,252,5.2,1.6,815,6,14,5,95,6,9,1.3,3.3,between or depends on the count
 BK0571,Highland Park-Cypress Hills Cemeteries (South),Brooklyn,0,,,,,,,,,,1,0,0,,,0,0,0,0,,0,0,,,
 BK0601,Carroll Gardens-Cobble Hill-Gowanus-Red Hook,Brooklyn,1,21.3,1.7,high,12.8,1.1,high,69.0,1.8,high,27657,2873,5191,10.4,18.8,2963,-42,48,19,88,16,2,2.7,3.0,between or depends on the count
-BK0602,Park Slope,Brooklyn,1,19.9,1.4,high,13.1,1.1,high,56.9,2.4,high,27020,1261,560,4.7,2.1,1445,-120,64,9,83,21,0,3.7,3.7,between or depends on the count
+BK0602,Park Slope,Brooklyn,1,19.9,1.4,high,13.1,1.1,high,56.9,2.4,high,27020,1261,560,4.7,2.1,1445,-120,64,9,83,22,0,3.8,3.8,between or depends on the count
 BK0701,Windsor Terrace-South Slope,Brooklyn,1,21.3,1.9,high,15.1,1.9,high,55.2,5.4,high,10752,478,314,4.4,2.9,463,24,9,1,81,9,1,3.8,4.2,between or depends on the count
 BK0702,Sunset Park (West),Brooklyn,1,23.1,1.7,high,12.0,1.0,high,72.6,3.3,high,18619,738,381,4.0,2.0,685,88,35,7,64,25,2,4.6,5.0,high on both
 BK0703,Sunset Park (Central),Brooklyn,1,24.6,1.6,high,13.9,1.3,high,73.5,3.1,high,16563,312,587,1.9,3.5,138,197,23,1,55,16,3,2.9,3.4,between or depends on the count
 BK0771,Green-Wood Cemetery,Brooklyn,0,,,,,,,,,,5,0,0,,,0,0,0,0,,0,0,,,
-BK0801,Prospect Heights,Brooklyn,1,18.2,2.5,high,12.3,1.8,high,64.3,3.2,high,11454,1370,1168,12.0,10.2,1331,52,13,5,92,10,1,4.3,4.7,between or depends on the count
-BK0802,Crown Heights (North),Brooklyn,1,18.8,1.4,high,12.8,1.1,high,84.6,1.5,high,38277,2157,442,5.6,1.2,1800,393,36,15,70,32,24,3.8,6.6,high on both
+BK0801,Prospect Heights,Brooklyn,1,18.2,2.5,high,12.3,1.8,high,64.3,3.2,high,11454,1370,1168,12.0,10.2,1331,52,13,5,92,8,3,3.4,4.7,between or depends on the count
+BK0802,Crown Heights (North),Brooklyn,1,18.8,1.4,high,12.8,1.1,high,84.6,1.5,high,38277,2157,442,5.6,1.2,1800,393,36,15,70,30,25,3.5,6.4,between or depends on the count
 BK0891,Lincoln Terrace Park,Brooklyn,0,,,,,,,,,,0,0,0,,,0,0,0,0,,0,0,,,
-BK0901,Crown Heights (South),Brooklyn,1,22.0,1.9,high,15.6,1.3,high,82.8,2.5,high,19762,1993,343,10.1,1.7,1948,64,19,14,92,16,4,3.2,4.0,between or depends on the count
+BK0901,Crown Heights (South),Brooklyn,1,22.0,1.9,high,15.6,1.3,high,82.8,2.5,high,19762,1993,343,10.1,1.7,1948,64,19,14,92,15,5,3.0,4.0,between or depends on the count
 BK0902,Prospect Lefferts Gardens-Wingate,Brooklyn,1,17.8,1.7,high,17.5,1.5,high,77.0,2.1,high,21109,637,692,3.0,3.3,603,73,39,8,9,14,11,2.8,5.0,between or depends on the count
 BK1001,Bay Ridge,Brooklyn,1,19.7,1.1,high,19.6,0.9,high,63.3,1.9,high,38534,80,20,0.2,0.1,86,4,10,1,,26,2,3.0,3.2,between or depends on the count
-BK1002,Dyker Heights,Brooklyn,1,20.7,1.5,high,19.8,1.3,high,49.6,3.2,high,16230,221,13,1.4,0.1,209,25,13,1,70,8,0,1.7,1.7,between or depends on the count
+BK1002,Dyker Heights,Brooklyn,1,20.7,1.5,high,19.8,1.3,high,49.6,3.2,high,16230,221,13,1.4,0.1,209,25,13,1,70,8,1,1.7,1.9,between or depends on the count
 BK1061,Fort Hamilton,Brooklyn,0,33.6,5.9,high,1.4,2.1,low,90.8,13.9,high,280,0,0,,,0,0,0,0,,0,0,,,
 BK1091,Dyker Beach Park,Brooklyn,0,,,,,,,,,,1,0,0,,,0,0,0,0,,0,0,,,
 BK1101,Bensonhurst,Brooklyn,1,21.7,1.1,high,16.8,0.8,high,68.8,2.3,high,36889,237,37,0.6,0.1,171,74,8,1,0,12,4,1.1,1.5,low on both
@@ -42,25 +42,25 @@ BK1202,Borough Park,Brooklyn,1,46.7,3.1,high,9.8,0.6,high,70.8,2.4,high,25521,27
 BK1203,Kensington,Brooklyn,1,23.7,1.7,high,13.4,1.3,high,66.5,3.0,high,14804,205,74,1.4,0.5,218,1,14,5,35,1,0,0.2,0.2,low on both
 BK1204,Mapleton-Midwood (West),Brooklyn,1,35.3,1.4,high,15.4,1.2,high,58.9,3.7,high,12878,96,65,0.7,0.5,184,-43,45,2,0,2,1,0.5,0.8,low on both
 BK1301,Gravesend (South),Brooklyn,1,21.7,2.5,high,23.2,1.8,high,63.2,3.6,high,12099,42,113,0.3,0.9,48,1,7,0,,0,0,0.0,0.0,low on both
-BK1302,Coney Island-Sea Gate,Brooklyn,1,22.8,2.0,high,27.9,1.3,high,73.9,1.3,high,21867,1895,892,8.7,4.1,1918,2,25,7,99,11,3,2.2,2.8,between or depends on the count
+BK1302,Coney Island-Sea Gate,Brooklyn,1,22.8,2.0,high,27.9,1.3,high,73.9,1.3,high,21867,1895,892,8.7,4.1,1918,2,25,7,99,9,5,1.8,2.8,between or depends on the count
 BK1303,Brighton Beach,Brooklyn,1,15.6,1.7,high,27.7,2.3,high,77.8,3.1,high,14854,124,97,0.8,0.7,146,10,32,3,0,0,0,0.0,0.0,low on both
 BK1391,Calvert Vaux Park,Brooklyn,0,,,,,,,,,,0,0,0,,,0,0,0,0,,0,0,,,
-BK1401,Flatbush,Brooklyn,1,18.8,1.5,high,12.5,1.0,high,86.7,1.6,high,26383,1946,235,7.4,0.9,1854,121,29,22,73,30,8,4.5,5.7,high on both
+BK1401,Flatbush,Brooklyn,1,18.8,1.5,high,12.5,1.0,high,86.7,1.6,high,26383,1946,235,7.4,0.9,1854,121,29,22,73,28,9,4.2,5.6,high on both
 BK1402,Flatbush (West)-Ditmas Park-Parkville,Brooklyn,1,21.5,1.8,high,16.9,1.5,high,67.8,2.8,high,15952,352,126,2.2,0.8,357,4,9,7,53,3,2,0.7,1.2,low on both
 BK1403,Midwood,Brooklyn,1,24.6,1.7,high,20.3,1.3,high,68.7,2.7,high,19397,489,5,2.5,0.0,458,37,6,10,39,6,1,1.1,1.3,low on both
 BK1501,Gravesend (East)-Homecrest,Brooklyn,1,26.4,1.4,high,16.6,0.9,high,63.2,2.5,high,19681,3,66,0.0,0.3,157,-44,110,2,0,7,1,1.3,1.5,low on both
 BK1502,Madison,Brooklyn,1,21.4,1.5,high,22.6,1.4,high,56.2,2.8,high,16183,235,156,1.5,1.0,246,1,12,5,22,2,0,0.5,0.5,low on both
 BK1503,Sheepshead Bay-Manhattan Beach-Gerritsen Beach,Brooklyn,1,19.6,1.5,high,24.2,1.1,high,48.6,2.4,high,28707,333,317,1.2,1.1,364,2,33,6,16,8,3,1.2,1.6,low on both
-BK1601,Ocean Hill,Brooklyn,1,19.7,2.2,high,14.1,1.6,high,80.1,3.0,high,15304,1350,96,8.8,0.6,1208,156,14,13,61,29,21,7.6,13.2,high on both
-BK1602,Brownsville,Brooklyn,1,25.1,2.3,high,13.3,1.5,high,86.2,2.2,high,21765,2468,1006,11.3,4.6,2304,171,7,17,87,24,14,4.0,6.3,high on both
+BK1601,Ocean Hill,Brooklyn,1,19.7,2.2,high,14.1,1.6,high,80.1,3.0,high,15304,1350,96,8.8,0.6,1208,156,14,13,61,27,23,7.1,13.2,high on both
+BK1602,Brownsville,Brooklyn,1,25.1,2.3,high,13.3,1.5,high,86.2,2.2,high,21765,2468,1006,11.3,4.6,2304,171,7,17,87,24,12,4.0,6.0,high on both
 BK1701,East Flatbush-Erasmus,Brooklyn,1,17.8,2.0,high,15.5,1.4,high,82.1,3.0,high,19105,2364,565,12.4,3.0,2116,316,68,33,53,22,7,4.6,6.1,high on both
-BK1702,East Flatbush-Farragut,Brooklyn,1,17.2,1.7,high,22.1,1.3,high,51.7,3.7,high,12609,874,131,6.9,1.0,911,17,54,12,28,22,4,6.4,7.6,high on both
+BK1702,East Flatbush-Farragut,Brooklyn,1,17.2,1.7,high,22.1,1.3,high,51.7,3.7,high,12609,874,131,6.9,1.0,911,17,54,12,28,21,5,6.1,7.6,high on both
 BK1703,East Flatbush-Rugby,Brooklyn,1,18.8,1.7,high,20.3,1.3,high,61.6,3.2,high,15791,134,58,0.8,0.4,85,55,6,2,,33,10,7.7,10.1,high on both
-BK1704,East Flatbush-Remsen Village,Brooklyn,1,19.5,2.6,high,18.0,1.5,high,79.3,4.3,high,15430,97,106,0.6,0.7,10,91,4,0,,14,4,3.6,4.6,between or depends on the count
+BK1704,East Flatbush-Remsen Village,Brooklyn,1,19.5,2.6,high,18.0,1.5,high,79.3,4.3,high,15430,97,106,0.6,0.7,10,91,4,0,,13,5,3.3,4.6,between or depends on the count
 BK1771,Holy Cross Cemetery,Brooklyn,0,,,,,,,,,,9,0,0,,,0,0,0,0,,0,1,,,
 BK1801,Flatlands,Brooklyn,1,20.2,1.3,high,20.5,1.0,high,39.6,2.5,high,23740,106,76,0.4,0.3,97,18,9,1,,15,5,2.2,3.0,between or depends on the count
 BK1802,Marine Park-Mill Basin-Bergen Beach,Brooklyn,1,23.2,1.8,high,22.6,1.6,high,26.8,3.0,high,17623,41,13,0.2,0.1,44,2,5,0,,4,0,0.9,0.9,low on both
-BK1803,Canarsie,Brooklyn,1,20.6,1.2,high,20.4,0.8,high,48.2,2.3,high,31020,37,230,0.1,0.7,34,8,5,0,,24,6,2.7,3.3,between or depends on the count
+BK1803,Canarsie,Brooklyn,1,20.6,1.2,high,20.4,0.8,high,48.2,2.3,high,31020,37,230,0.1,0.7,34,8,5,0,,23,7,2.6,3.3,between or depends on the count
 BK1891,Marine Park-Plumb Island,Brooklyn,0,,,,,,,,,,1,0,0,,,0,0,0,0,,0,0,,,
 BK1892,McGuire Fields,Brooklyn,0,,,,,,,,,,3,0,0,,,0,0,0,0,,0,0,,,
 BK1893,Canarsie Park & Pier,Brooklyn,0,,,,,,,,,,3,0,0,,,0,0,0,0,,0,0,,,
@@ -73,7 +73,7 @@ BX0102,Melrose,Bronx,1,27.9,3.0,high,12.8,1.7,high,92.3,2.7,high,15481,1159,606,
 BX0201,Hunts Point,Bronx,1,24.6,3.9,high,14.4,2.7,high,91.1,5.0,high,5238,462,547,8.8,10.4,397,68,3,4,87,5,2,3.3,4.6,between or depends on the count
 BX0202,Longwood,Bronx,1,28.0,2.2,high,12.3,1.4,high,90.8,2.7,high,14417,896,503,6.2,3.5,806,114,24,6,70,11,6,2.7,4.2,between or depends on the count
 BX0291,North & South Brother Islands,Bronx,0,,,,,,,,,,0,0,0,,,0,0,0,0,,0,0,,,
-BX0301,Morrisania,Bronx,1,26.6,2.9,high,8.0,1.3,high,91.5,2.4,high,14048,1239,268,8.8,1.9,1224,26,11,11,79,24,11,6.4,9.3,high on both
+BX0301,Morrisania,Bronx,1,26.6,2.9,high,8.0,1.3,high,91.5,2.4,high,14048,1239,268,8.8,1.9,1224,26,11,11,79,24,10,6.4,9.0,high on both
 BX0302,Claremont Village-Claremont (East),Bronx,1,31.0,3.8,high,12.3,2.6,medium,97.8,2.3,high,8098,124,56,1.5,0.7,59,65,0,2,,11,2,4.5,5.3,high on both
 BX0303,Crotona Park East,Bronx,1,27.2,2.7,high,12.8,2.3,high,91.1,2.4,high,11641,1078,808,9.3,6.9,915,185,22,15,66,14,8,4.6,7.3,high on both
 BX0391,Crotona Park,Bronx,0,,,,,,,,,,36,0,0,,,0,0,0,0,,0,0,,,
@@ -83,24 +83,24 @@ BX0403,Mount Eden-Claremont (West),Bronx,1,26.0,2.1,high,12.3,1.6,high,95.7,1.6,
 BX0491,Yankee Stadium-Macombs Dam Park,Bronx,0,,,,,,,,,,0,0,0,,,0,0,0,0,,0,0,,,
 BX0492,Claremont Park,Bronx,0,,,,,,,,,,2,0,0,,,0,0,0,0,,0,0,,,
 BX0501,University Heights (South)-Morris Heights,Bronx,1,27.1,2.4,high,10.6,1.3,high,93.0,1.6,high,19536,1715,884,8.8,4.5,1314,431,30,13,76,8,4,1.5,2.2,between or depends on the count
-BX0502,Mount Hope,Bronx,1,26.6,2.6,high,10.0,1.6,high,96.7,1.8,high,16783,2738,1237,16.3,7.4,2473,372,107,38,73,14,9,2.9,4.7,between or depends on the count
+BX0502,Mount Hope,Bronx,1,26.6,2.6,high,10.0,1.6,high,96.7,1.8,high,16783,2738,1237,16.3,7.4,2473,372,107,38,73,13,10,2.6,4.7,between or depends on the count
 BX0503,Fordham Heights,Bronx,1,27.3,2.6,high,7.5,1.3,high,98.3,1.5,high,10627,727,104,6.8,1.0,740,15,28,11,68,7,3,2.2,3.1,between or depends on the count
 BX0601,West Farms,Bronx,1,29.7,3.4,high,13.4,2.3,high,95.0,2.4,high,7847,971,183,12.4,2.3,1209,11,249,13,83,4,1,2.0,2.5,between or depends on the count
 BX0602,Tremont,Bronx,1,27.1,2.5,high,12.5,1.6,high,93.1,2.6,high,11939,1462,1662,12.2,13.9,1360,152,50,24,44,18,9,5.6,8.4,high on both
-BX0603,Belmont,Bronx,1,21.3,2.5,high,11.3,1.9,high,97.8,7.1,high,12658,1041,903,8.2,7.1,945,134,38,13,58,9,6,2.5,4.2,between or depends on the count
-BX0701,University Heights (North)-Fordham,Bronx,1,22.6,2.1,high,13.8,1.7,high,91.7,2.0,high,15889,877,285,5.5,1.8,754,138,15,13,52,9,4,1.9,2.8,between or depends on the count
-BX0702,Bedford Park,Bronx,1,24.1,1.9,high,13.1,1.3,high,91.6,2.0,high,21029,2585,1334,12.3,6.3,2649,62,126,41,68,10,1,1.8,2.0,between or depends on the count
+BX0603,Belmont,Bronx,1,21.3,2.5,high,11.3,1.9,high,97.8,7.1,high,12658,1041,903,8.2,7.1,945,134,38,13,58,9,5,2.5,3.9,between or depends on the count
+BX0701,University Heights (North)-Fordham,Bronx,1,22.6,2.1,high,13.8,1.7,high,91.7,2.0,high,15889,877,285,5.5,1.8,754,138,15,13,52,8,5,1.7,2.8,between or depends on the count
+BX0702,Bedford Park,Bronx,1,24.1,1.9,high,13.1,1.3,high,91.6,2.0,high,21029,2585,1334,12.3,6.3,2649,62,126,41,68,10,2,1.8,2.2,between or depends on the count
 BX0703,Norwood,Bronx,1,24.6,2.1,high,10.2,1.7,high,94.3,1.9,high,15908,423,82,2.7,0.5,381,65,23,5,73,3,1,0.7,0.9,low on both
 BX0801,Kingsbridge Heights-Van Cortlandt Village,Bronx,1,23.3,2.6,high,16.6,2.1,high,82.9,1.4,high,13638,630,270,4.6,2.0,353,306,29,8,0,5,1,1.4,1.7,low on both
 BX0802,Kingsbridge-Marble Hill,Bronx,1,22.9,3.0,high,14.3,1.9,high,81.8,3.6,high,9495,247,596,2.6,6.3,259,2,14,4,44,5,0,2.2,2.2,between or depends on the count
 BX0803,Riverdale-Spuyten Duyvil,Bronx,1,19.9,1.8,high,28.8,1.6,high,39.0,3.0,high,21812,509,313,2.3,1.4,435,75,1,7,69,4,0,0.8,0.8,low on both
-BX0901,Soundview-Bruckner-Bronx River,Bronx,1,26.4,1.6,high,12.4,1.0,high,86.4,2.0,high,26112,1107,256,4.2,1.0,876,242,11,3,89,12,5,1.6,2.3,between or depends on the count
-BX0902,Soundview-Clason Point,Bronx,1,21.7,2.7,high,18.2,2.2,high,71.5,4.6,high,13558,361,258,2.7,1.9,347,21,7,3,44,9,1,2.4,2.7,between or depends on the count
+BX0901,Soundview-Bruckner-Bronx River,Bronx,1,26.4,1.6,high,12.4,1.0,high,86.4,2.0,high,26112,1107,256,4.2,1.0,876,242,11,3,89,12,6,1.6,2.4,between or depends on the count
+BX0902,Soundview-Clason Point,Bronx,1,21.7,2.7,high,18.2,2.2,high,71.5,4.6,high,13558,361,258,2.7,1.9,347,21,7,3,44,8,2,2.1,2.7,between or depends on the count
 BX0903,Castle Hill-Unionport,Bronx,1,21.7,1.9,high,17.4,2.0,high,67.5,3.3,high,14321,46,48,0.3,0.3,43,9,6,0,,7,2,1.7,2.2,between or depends on the count
 BX0904,Parkchester,Bronx,1,23.4,2.7,high,15.4,1.7,high,74.8,4.0,high,14007,362,-3,2.6,-0.0,360,8,6,5,75,4,0,1.2,1.2,low on both
 BX0991,Soundview Park,Bronx,0,9.5,28.1,low,0.0,13.3,,,,,2,0,1124,,,0,0,0,0,,0,0,,,
 BX1001,Westchester Square,Bronx,1,25.4,2.6,high,14.1,1.8,high,77.5,4.2,high,5704,208,14,3.6,0.2,196,13,1,3,57,4,1,2.3,2.9,between or depends on the count
-BX1002,Throgs Neck-Schuylerville,Bronx,1,22.9,1.9,high,15.6,1.2,high,50.4,3.2,high,18770,61,34,0.3,0.2,66,15,20,1,,8,4,1.7,2.5,between or depends on the count
+BX1002,Throgs Neck-Schuylerville,Bronx,1,22.9,1.9,high,15.6,1.2,high,50.4,3.2,high,18770,61,34,0.3,0.2,66,15,20,1,,9,4,1.9,2.7,between or depends on the count
 BX1003,Pelham Bay-Country Club-City Island,Bronx,1,19.7,2.4,high,19.8,1.8,high,55.4,4.2,high,12920,268,240,2.1,1.9,270,15,17,5,65,8,1,2.7,3.1,between or depends on the count
 BX1004,Co-op City,Bronx,1,17.9,3.1,high,27.3,2.5,high,56.7,4.5,high,17921,0,8,0.0,0.0,0,1,1,0,,4,0,1.1,1.1,low on both
 BX1071,Hart Island,Bronx,0,,,,,,,,,,0,0,0,,,0,0,0,0,,0,0,,,
@@ -111,7 +111,7 @@ BX1103,Pelham Gardens,Bronx,1,20.8,2.5,high,20.6,1.2,high,44.5,4.9,high,9951,65,
 BX1104,Allerton,Bronx,1,24.1,2.1,high,16.6,1.9,high,83.6,3.2,high,13899,597,326,4.3,2.3,531,98,32,12,30,8,0,2.3,2.3,between or depends on the count
 BX1161,Hutchinson Metro Center,Bronx,0,0.0,3.7,,31.6,19.2,low,,,,24,-3,182,,,0,0,3,0,,1,0,,,
 BX1201,Williamsbridge-Olinville,Bronx,1,25.1,1.5,high,14.4,0.9,high,69.4,2.3,high,22867,1617,356,7.1,1.6,1300,363,46,18,52,25,15,4.1,6.5,high on both
-BX1202,Eastchester-Edenwald-Baychester,Bronx,1,23.9,2.0,high,16.1,1.5,high,55.8,3.6,high,18388,115,159,0.6,0.9,98,39,22,1,,15,7,2.9,4.3,between or depends on the count
+BX1202,Eastchester-Edenwald-Baychester,Bronx,1,23.9,2.0,high,16.1,1.5,high,55.8,3.6,high,18388,115,159,0.6,0.9,98,39,22,1,,14,8,2.7,4.3,between or depends on the count
 BX1203,Wakefield-Woodlawn,Bronx,1,19.4,1.7,high,17.7,1.4,high,54.4,3.8,high,18601,824,400,4.4,2.2,703,139,18,8,84,12,4,2.5,3.4,between or depends on the count
 BX1271,Woodlawn Cemetery,Bronx,0,,,,,,,,,,0,0,0,,,0,0,0,0,,0,0,,,
 BX2691,Van Cortlandt Park,Bronx,0,,,,,,,,,,72,0,0,,,0,0,0,0,,0,0,,,
@@ -121,62 +121,62 @@ MN0101,Financial District-Battery Park City,Manhattan,1,13.7,1.9,high,8.1,1.5,hi
 MN0102,Tribeca-Civic Center,Manhattan,1,17.5,2.4,high,13.6,3.0,medium,59.9,2.6,high,11994,41,97,0.3,0.8,12,39,10,0,,4,1,1.6,2.0,between or depends on the count
 MN0191,The Battery-Governors Island-Ellis Island-Liberty Island,Manhattan,0,,,,,,,,,,26,-29,21,,,4,-33,0,0,,0,1,,,
 MN0201,SoHo-Little Italy-Hudson Square,Manhattan,1,9.4,2.2,medium,17.9,2.3,high,77.3,4.9,high,14571,384,123,2.6,0.8,358,58,32,5,65,6,2,2.6,3.4,between or depends on the count
-MN0202,Greenwich Village,Manhattan,1,7.9,1.2,high,17.6,2.0,high,59.4,3.4,high,20097,129,17,0.6,0.1,218,-69,20,2,73,6,0,1.8,1.8,between or depends on the count
+MN0202,Greenwich Village,Manhattan,1,7.9,1.2,high,17.6,2.0,high,59.4,3.4,high,20097,129,17,0.6,0.1,218,-69,20,2,73,7,0,2.0,2.0,between or depends on the count
 MN0203,West Village,Manhattan,1,8.9,1.5,high,16.8,2.0,high,69.9,3.4,high,23750,-17,81,-0.1,0.3,78,-85,10,1,,10,2,2.9,3.4,between or depends on the count
-MN0301,Chinatown-Two Bridges,Manhattan,1,13.8,2.4,high,25.7,3.1,high,89.1,10.3,high,20056,-19,2141,-0.1,10.7,25,-40,4,0,,24,2,5.6,6.1,high on both
+MN0301,Chinatown-Two Bridges,Manhattan,1,13.8,2.4,high,25.7,3.1,high,89.1,10.3,high,20056,-19,2141,-0.1,10.7,25,-40,4,0,,24,1,5.6,5.9,high on both
 MN0302,Lower East Side,Manhattan,1,13.6,1.8,high,22.3,2.0,high,74.8,2.5,high,24328,1267,320,5.2,1.3,1248,35,16,10,92,13,1,2.6,2.8,between or depends on the count
 MN0303,East Village,Manhattan,1,8.3,1.0,high,14.7,1.4,high,84.8,1.8,high,38205,498,227,1.3,0.6,496,42,40,9,47,24,11,3.4,4.9,between or depends on the count
 MN0401,Chelsea-Hudson Yards,Manhattan,1,9.0,1.4,high,15.9,1.6,high,74.4,1.9,high,43842,3571,367,8.1,0.8,3603,48,80,15,95,10,2,1.4,1.7,low on both
-MN0402,Hell's Kitchen,Manhattan,1,7.3,1.2,high,16.6,2.5,high,84.2,2.2,high,39047,1352,619,3.5,1.6,1232,120,0,7,93,12,0,2.0,2.0,between or depends on the count
-MN0501,Midtown South-Flatiron-Union Square,Manhattan,1,8.1,1.3,high,12.1,1.6,high,70.4,3.3,high,19679,1028,533,5.2,2.7,1046,2,20,7,89,8,0,2.4,2.4,between or depends on the count
+MN0402,Hell's Kitchen,Manhattan,1,7.3,1.2,high,16.6,2.5,high,84.2,2.2,high,39047,1352,619,3.5,1.6,1232,120,0,7,93,11,1,1.8,2.0,between or depends on the count
+MN0501,Midtown South-Flatiron-Union Square,Manhattan,1,8.1,1.3,high,12.1,1.6,high,70.4,3.3,high,19679,1028,533,5.2,2.7,1046,2,20,7,89,9,0,2.7,2.7,between or depends on the count
 MN0502,Midtown-Times Square,Manhattan,1,6.6,1.6,medium,21.8,2.6,high,72.6,2.5,high,19914,431,3896,2.2,19.6,212,219,0,2,93,14,1,5.5,5.9,high on both
 MN0601,Stuyvesant Town-Peter Cooper Village,Manhattan,1,12.8,3.2,medium,18.6,3.4,high,100.0,0.0,high,11291,1,0,0.0,0.0,0,1,0,0,,0,0,0.0,0.0,low on both
 MN0602,Gramercy,Manhattan,1,9.5,2.5,medium,15.3,2.1,high,58.8,4.5,high,17885,375,203,2.1,1.1,387,35,47,5,94,8,2,2.8,3.5,between or depends on the count
-MN0603,Murray Hill-Kips Bay,Manhattan,1,8.2,1.6,medium,17.5,2.6,high,73.7,2.6,high,40838,536,2669,1.3,6.5,664,-55,73,7,87,12,2,1.9,2.2,between or depends on the count
+MN0603,Murray Hill-Kips Bay,Manhattan,1,8.2,1.6,medium,17.5,2.6,high,73.7,2.6,high,40838,536,2669,1.3,6.5,664,-55,73,7,87,13,2,2.0,2.4,between or depends on the count
 MN0604,East Midtown-Turtle Bay,Manhattan,1,10.4,1.7,high,27.7,3.0,high,52.9,3.6,high,32087,1223,2616,3.8,8.2,756,570,103,7,92,5,0,1.1,1.1,low on both
 MN0661,United Nations,Manhattan,0,,,,,,,,,,0,0,0,,,0,0,0,0,,0,0,,,
 MN0701,Upper West Side-Lincoln Square,Manhattan,1,15.0,1.8,high,20.1,1.8,high,62.1,2.5,high,44545,484,120,1.1,0.3,375,109,0,3,95,12,0,1.7,1.7,between or depends on the count
 MN0702,Upper West Side (Central),Manhattan,1,16.2,1.7,high,23.0,1.2,high,63.6,2.8,high,56787,61,-21,0.1,-0.0,490,-293,136,7,72,22,2,2.2,2.4,between or depends on the count
 MN0703,Upper West Side-Manhattan Valley,Manhattan,1,14.1,2.0,high,23.0,1.7,high,71.3,2.3,high,26533,290,65,1.1,0.2,282,8,0,2,99,13,2,2.5,2.9,between or depends on the count
 MN0801,Upper East Side-Lenox Hill-Roosevelt Island,Manhattan,1,14.8,1.6,high,19.3,1.7,high,69.7,2.4,high,52289,662,151,1.3,0.3,903,41,282,7,87,9,2,1.1,1.3,low on both
-MN0802,Upper East Side-Carnegie Hill,Manhattan,1,16.4,1.4,high,30.2,1.4,high,42.0,2.8,high,37551,54,137,0.1,0.4,238,-113,71,4,45,18,6,2.9,3.8,between or depends on the count
+MN0802,Upper East Side-Carnegie Hill,Manhattan,1,16.4,1.4,high,30.2,1.4,high,42.0,2.8,high,37551,54,137,0.1,0.4,238,-113,71,4,45,17,7,2.7,3.8,between or depends on the count
 MN0803,Upper East Side-Yorkville,Manhattan,1,11.7,1.3,high,22.8,1.7,high,69.7,2.7,high,49082,519,682,1.1,1.4,621,1,103,8,90,9,3,1.1,1.4,low on both
-MN0901,Morningside Heights,Manhattan,1,9.2,1.5,high,16.9,2.0,high,77.4,4.1,high,15046,522,1,3.5,0.0,514,8,0,4,97,10,1,2.6,2.8,between or depends on the count
+MN0901,Morningside Heights,Manhattan,1,9.2,1.5,high,16.9,2.0,high,77.4,4.1,high,15046,522,1,3.5,0.0,514,8,0,4,97,11,1,2.8,3.1,between or depends on the count
 MN0902,Manhattanville-West Harlem,Manhattan,1,19.0,3.2,high,13.3,2.1,high,91.7,2.7,high,8864,549,91,6.2,1.0,527,22,0,2,93,4,3,1.8,3.2,between or depends on the count
 MN0903,Hamilton Heights-Sugar Hill,Manhattan,1,15.7,2.0,high,14.5,1.7,high,84.4,2.7,high,20990,376,195,1.8,0.9,258,120,2,2,92,15,7,3.0,4.5,between or depends on the count
-MN1001,Harlem (South),Manhattan,1,17.6,1.8,high,10.9,1.3,high,77.0,1.5,high,22076,1222,555,5.5,2.5,1222,8,8,11,86,26,10,5.5,7.6,high on both
-MN1002,Harlem (North),Manhattan,1,20.1,1.7,high,13.4,1.2,high,87.4,1.6,high,39553,425,1134,1.1,2.9,376,97,48,8,28,32,27,3.8,7.1,high on both
-MN1101,East Harlem (South),Manhattan,1,19.7,1.7,high,17.2,2.2,high,92.5,2.3,high,26386,1094,166,4.1,0.6,1105,27,38,8,91,14,4,2.3,3.0,between or depends on the count
+MN1001,Harlem (South),Manhattan,1,17.6,1.8,high,10.9,1.3,high,77.0,1.5,high,22076,1222,555,5.5,2.5,1222,8,8,11,86,24,11,5.1,7.4,high on both
+MN1002,Harlem (North),Manhattan,1,20.1,1.7,high,13.4,1.2,high,87.4,1.6,high,39553,425,1134,1.1,2.9,376,97,48,8,28,31,28,3.7,7.1,high on both
+MN1101,East Harlem (South),Manhattan,1,19.7,1.7,high,17.2,2.2,high,92.5,2.3,high,26386,1094,166,4.1,0.6,1105,27,38,8,91,13,5,2.2,3.0,between or depends on the count
 MN1102,East Harlem (North),Manhattan,1,20.0,1.9,high,14.2,1.4,high,90.3,1.9,high,28324,1309,2067,4.6,7.3,1191,157,39,10,84,19,13,2.9,4.9,between or depends on the count
 MN1191,Randall's Island,Manhattan,0,1.9,1.7,low,8.1,4.1,low,,,,28,0,0,,,0,0,0,0,,0,0,,,
-MN1201,Washington Heights (South),Manhattan,1,15.2,1.5,high,18.5,1.6,high,92.8,1.6,high,28457,64,274,0.2,1.0,55,30,21,1,,16,10,2.2,3.6,between or depends on the count
+MN1201,Washington Heights (South),Manhattan,1,15.2,1.5,high,18.5,1.6,high,92.8,1.6,high,28457,64,274,0.2,1.0,55,30,21,1,,15,11,2.1,3.6,between or depends on the count
 MN1202,Washington Heights (North),Manhattan,1,16.4,1.6,high,17.1,1.4,high,80.9,1.4,high,30550,567,134,1.9,0.4,566,1,0,5,95,10,4,1.4,1.9,low on both
 MN1203,Inwood,Manhattan,1,17.2,2.3,high,16.7,1.4,high,88.6,2.3,high,15712,1938,100,12.3,0.6,1930,8,0,8,99,5,2,1.4,1.9,low on both
 MN1291,Highbridge Park,Manhattan,0,,,,,,,,,,0,0,0,,,0,0,0,0,,0,0,,,
 MN1292,Inwood Hill Park,Manhattan,0,0.0,107.7,,15.4,114.2,low,,,,3,0,0,,,0,0,0,0,,0,0,,,
 MN6491,Central Park,Manhattan,0,,,,,,,,,,5,0,0,,,0,0,0,0,,0,0,,,
-QN0101,Astoria (North)-Ditmars-Steinway,Queens,1,17.3,1.7,high,13.7,1.1,high,71.4,2.5,high,22958,329,336,1.4,1.5,290,51,12,4,22,8,1,1.6,1.8,between or depends on the count
+QN0101,Astoria (North)-Ditmars-Steinway,Queens,1,17.3,1.7,high,13.7,1.1,high,71.4,2.5,high,22958,329,336,1.4,1.5,290,51,12,4,22,8,1,1.6,1.8,low on both
 QN0102,Old Astoria-Hallets Point,Queens,1,14.8,2.1,high,12.6,2.6,medium,79.9,3.7,high,8297,2881,638,34.7,7.7,2770,133,22,29,77,4,2,2.1,3.2,between or depends on the count
-QN0103,Astoria (Central),Queens,1,11.7,1.5,high,12.7,1.3,high,88.6,1.7,high,26720,955,234,3.6,0.9,956,61,62,16,28,17,1,3.3,3.4,between or depends on the count
+QN0103,Astoria (Central),Queens,1,11.7,1.5,high,12.7,1.3,high,88.6,1.7,high,26720,955,234,3.6,0.9,956,61,62,16,28,18,1,3.4,3.6,between or depends on the count
 QN0104,Astoria (East)-Woodside (North),Queens,1,16.4,1.7,high,13.6,1.2,high,78.3,1.6,high,17659,686,117,3.9,0.7,671,41,26,5,74,8,0,2.1,2.1,between or depends on the count
-QN0105,Queensbridge-Ravenswood-Dutch Kills,Queens,1,16.5,2.0,high,13.4,1.5,high,86.2,2.4,high,14903,3370,1306,22.6,8.8,3204,186,20,24,89,8,3,2.4,3.3,between or depends on the count
+QN0105,Queensbridge-Ravenswood-Dutch Kills,Queens,1,16.5,2.0,high,13.4,1.5,high,86.2,2.4,high,14903,3370,1306,22.6,8.8,3204,186,20,24,89,7,4,2.1,3.3,between or depends on the count
 QN0151,Rikers Island,Bronx,0,0.0,0.5,,3.1,5.3,low,,,,1,0,0,,,0,0,0,0,,0,0,,,
 QN0161,Sunnyside Yards (North),Queens,0,0.0,4.1,,0.0,4.1,,100.0,0.0,high,7,0,0,,,0,0,0,0,,2,0,,,
 QN0171,St. Michael's Cemetery,Queens,0,,,,,,,,,,2,0,0,,,0,0,0,0,,0,0,,,
 QN0191,Astoria Park,Queens,0,,,,,,,,,,0,0,0,,,0,0,0,0,,0,0,,,
-QN0201,Long Island City-Hunters Point,Queens,1,14.9,2.5,high,5.1,1.4,medium,78.8,2.6,high,19084,10348,1617,54.2,8.5,10358,23,33,33,96,5,0,1.6,1.6,between or depends on the count
-QN0202,Sunnyside,Queens,1,16.4,1.5,high,13.6,1.4,high,78.8,2.1,high,22424,439,210,2.0,0.9,436,18,15,7,52,14,6,2.7,3.8,between or depends on the count
-QN0203,Woodside,Queens,1,16.8,1.7,high,18.1,1.5,high,69.7,3.3,high,19183,810,549,4.2,2.9,809,17,16,6,77,24,6,4.5,5.6,high on both
+QN0201,Long Island City-Hunters Point,Queens,1,14.9,2.5,high,5.1,1.4,medium,78.8,2.6,high,19084,10348,1617,54.2,8.5,10358,23,33,33,96,6,0,1.9,1.9,between or depends on the count
+QN0202,Sunnyside,Queens,1,16.4,1.5,high,13.6,1.4,high,78.8,2.1,high,22424,439,210,2.0,0.9,436,18,15,7,52,14,5,2.7,3.6,between or depends on the count
+QN0203,Woodside,Queens,1,16.8,1.7,high,18.1,1.5,high,69.7,3.3,high,19183,810,549,4.2,2.9,809,17,16,6,77,28,5,5.3,6.2,high on both
 QN0261,Sunnyside Yards (South),Queens,0,,,,,,,,,,5,0,185,,,0,0,0,0,,0,0,,,
 QN0271,Calvary & Mount Zion Cemeteries,Queens,0,,,,,,,,,,0,0,0,,,0,0,0,0,,0,0,,,
-QN0301,Jackson Heights,Queens,1,19.1,1.5,high,17.4,1.1,high,60.1,2.6,high,37428,401,18,1.1,0.0,375,28,2,5,67,9,0,0.9,0.9,low on both
-QN0302,East Elmhurst,Queens,1,19.9,1.9,high,14.8,1.9,high,54.7,4.1,high,9940,295,66,3.0,0.7,274,25,4,3,39,9,1,2.7,3.0,between or depends on the count
-QN0303,North Corona,Queens,1,27.0,1.8,high,8.4,1.4,high,79.0,3.1,high,11544,278,408,2.4,3.5,290,10,22,4,0,27,3,6.2,6.9,high on both
-QN0401,Elmhurst,Queens,1,21.1,1.2,high,13.9,1.0,high,74.1,1.8,high,35849,1147,328,3.2,0.9,1118,59,30,10,70,28,2,2.6,2.8,between or depends on the count
+QN0301,Jackson Heights,Queens,1,19.1,1.5,high,17.4,1.1,high,60.1,2.6,high,37428,401,18,1.1,0.0,375,28,2,5,67,8,1,0.8,0.9,low on both
+QN0302,East Elmhurst,Queens,1,19.9,1.9,high,14.8,1.9,high,54.7,4.1,high,9940,295,66,3.0,0.7,274,25,4,3,39,10,1,3.0,3.3,between or depends on the count
+QN0303,North Corona,Queens,1,27.0,1.8,high,8.4,1.4,high,79.0,3.1,high,11544,278,408,2.4,3.5,290,10,22,4,0,26,4,6.0,6.9,high on both
+QN0401,Elmhurst,Queens,1,21.1,1.2,high,13.9,1.0,high,74.1,1.8,high,35849,1147,328,3.2,0.9,1118,59,30,10,70,31,2,2.9,3.1,between or depends on the count
 QN0402,Corona,Queens,1,23.6,1.9,high,14.2,1.2,high,75.5,2.9,high,22216,283,132,1.3,0.6,286,23,26,1,0,16,4,2.2,2.7,between or depends on the count
-QN0501,Maspeth,Queens,1,20.0,1.5,high,16.8,1.1,high,44.6,2.7,high,16304,56,48,0.3,0.3,44,20,8,0,,7,0,1.6,1.6,between or depends on the count
+QN0501,Maspeth,Queens,1,20.0,1.5,high,16.8,1.1,high,44.6,2.7,high,16304,56,48,0.3,0.3,44,20,8,0,,8,0,1.8,1.8,between or depends on the count
 QN0502,Ridgewood,Queens,1,17.3,1.3,high,11.4,1.0,high,79.4,1.9,high,26014,430,59,1.7,0.2,364,73,7,4,53,26,7,3.9,5.0,high on both
-QN0503,Glendale,Queens,1,21.4,1.7,high,16.4,1.5,high,49.5,3.7,high,13556,74,18,0.5,0.1,68,14,8,1,,13,1,3.7,4.0,between or depends on the count
+QN0503,Glendale,Queens,1,21.4,1.7,high,16.4,1.5,high,49.5,3.7,high,13556,74,18,0.5,0.1,68,14,8,1,,12,2,3.4,4.0,between or depends on the count
 QN0504,Middle Village,Queens,1,18.4,1.4,high,24.2,1.9,high,40.7,3.1,high,14062,37,38,0.3,0.3,23,21,7,0,,8,1,2.3,2.6,between or depends on the count
 QN0571,Mount Olivet & All Faiths Cemeteries,Queens,0,,,,,,,,,,2,0,0,,,0,0,0,0,,0,0,,,
 QN0572,Middle Village Cemetery,Queens,0,,,,,,,,,,0,0,0,,,0,0,0,0,,0,0,,,
@@ -184,18 +184,18 @@ QN0573,St. John Cemetery,Queens,0,,,,,,,,,,1,0,0,,,0,0,0,0,,0,0,,,
 QN0574,Highland Park-Cypress Hills Cemeteries (North),Queens,0,0.0,116.7,,0.0,116.7,,0.0,350.0,,7,0,0,,,0,0,0,0,,0,0,,,
 QN0601,Rego Park,Queens,1,19.4,2.3,high,22.1,1.8,high,54.5,3.8,high,13767,639,30,4.6,0.2,606,41,8,7,80,6,1,2.0,2.3,between or depends on the count
 QN0602,Forest Hills,Queens,1,19.1,1.3,high,21.0,1.1,high,51.7,2.0,high,42353,1223,531,2.9,1.3,1191,60,28,9,95,9,2,1.0,1.2,low on both
-QN0701,College Point,Queens,1,21.3,2.3,high,21.7,2.2,high,46.3,4.4,high,11071,81,149,0.7,1.3,91,23,33,0,,12,2,3.6,4.2,between or depends on the count
-QN0702,Whitestone-Beechhurst,Queens,1,17.7,2.3,high,25.0,2.1,high,27.6,4.2,high,11200,99,79,0.9,0.7,99,33,33,0,,13,0,4.6,4.6,between or depends on the count
-QN0703,Bay Terrace-Clearview,Queens,1,15.3,2.4,high,30.3,1.1,high,20.8,3.5,high,11248,58,153,0.5,1.4,48,23,13,0,,2,0,0.9,0.9,low on both
-QN0704,Murray Hill-Broadway Flushing,Queens,1,16.3,1.5,high,22.1,1.4,high,49.5,3.6,high,21511,551,116,2.6,0.5,555,44,48,7,55,27,2,4.7,5.1,high on both
-QN0705,East Flushing,Queens,1,14.9,1.4,high,26.2,2.0,high,56.3,4.4,high,12089,310,126,2.6,1.0,319,34,43,3,17,27,3,7.8,8.6,high on both
+QN0701,College Point,Queens,1,21.3,2.3,high,21.7,2.2,high,46.3,4.4,high,11071,81,149,0.7,1.3,91,23,33,0,,16,2,4.8,5.4,high on both
+QN0702,Whitestone-Beechhurst,Queens,1,17.7,2.3,high,25.0,2.1,high,27.6,4.2,high,11200,99,79,0.9,0.7,99,33,33,0,,14,0,4.9,4.9,high on both
+QN0703,Bay Terrace-Clearview,Queens,1,15.3,2.4,high,30.3,1.1,high,20.8,3.5,high,11248,58,153,0.5,1.4,48,23,13,0,,4,0,1.7,1.7,between or depends on the count
+QN0704,Murray Hill-Broadway Flushing,Queens,1,16.3,1.5,high,22.1,1.4,high,49.5,3.6,high,21511,551,116,2.6,0.5,555,44,48,7,55,53,2,9.2,9.6,high on both
+QN0705,East Flushing,Queens,1,14.9,1.4,high,26.2,2.0,high,56.3,4.4,high,12089,310,126,2.6,1.0,319,34,43,3,17,35,3,10.1,10.9,high on both
 QN0706,Queensboro Hill,Queens,1,22.3,2.3,high,18.1,2.7,high,47.0,6.6,high,7558,152,38,2.0,0.5,54,118,20,0,,6,0,2.5,2.5,between or depends on the count
-QN0707,Flushing-Willets Point,Queens,1,12.3,1.4,high,24.1,1.6,high,69.1,2.9,high,28551,1662,1267,5.8,4.4,1536,164,38,19,63,43,7,6.2,7.2,high on both
+QN0707,Flushing-Willets Point,Queens,1,12.3,1.4,high,24.1,1.6,high,69.1,2.9,high,28551,1662,1267,5.8,4.4,1536,164,38,19,63,49,7,7.0,8.0,high on both
 QN0761,Fort Totten,Queens,0,,,,,,,,,,0,-24,0,,,0,0,24,0,,0,1,,,
 QN0791,Kissena Park,Queens,0,,,,,,,,,,1,0,0,,,0,0,0,0,,0,0,,,
 QN0801,Kew Gardens Hills,Queens,1,25.3,2.6,high,18.2,1.6,high,46.8,4.6,high,13714,144,36,1.1,0.3,127,25,8,3,62,4,0,1.1,1.1,low on both
-QN0802,Pomonok-Electchester-Hillcrest,Queens,1,18.2,2.1,high,18.9,1.9,high,52.7,3.9,high,12653,408,58,3.2,0.5,162,260,14,2,58,8,1,2.2,2.5,between or depends on the count
-QN0803,Fresh Meadows-Utopia,Queens,1,20.2,2.5,high,20.1,1.7,high,53.5,4.9,high,8415,32,31,0.4,0.4,38,8,14,0,,2,3,0.9,2.1,between or depends on the count
+QN0802,Pomonok-Electchester-Hillcrest,Queens,1,18.2,2.1,high,18.9,1.9,high,52.7,3.9,high,12653,408,58,3.2,0.5,162,260,14,2,58,11,1,3.1,3.4,between or depends on the count
+QN0803,Fresh Meadows-Utopia,Queens,1,20.2,2.5,high,20.1,1.7,high,53.5,4.9,high,8415,32,31,0.4,0.4,38,8,14,0,,5,3,2.1,3.4,between or depends on the count
 QN0804,Jamaica Estates-Holliswood,Queens,1,17.6,2.4,high,22.2,2.1,high,48.0,4.3,high,9000,134,89,1.5,1.0,128,12,6,1,79,3,1,1.3,1.7,low on both
 QN0805,Jamaica Hills-Briarwood,Queens,1,18.5,2.0,high,18.9,1.8,high,57.3,4.9,high,14435,375,22,2.6,0.2,310,70,5,5,47,7,0,1.8,1.8,between or depends on the count
 QN0871,Mount Hebron & Cedar Grove Cemeteries,Queens,0,,,,,,,,,,1,0,0,,,0,0,0,0,,0,0,,,
@@ -203,32 +203,32 @@ QN0891,Cunningham Park,Queens,0,,,,,,,,,,0,0,0,,,0,0,0,0,,0,0,,,
 QN0901,Kew Gardens,Queens,1,20.1,2.4,high,18.6,2.5,high,54.1,3.5,high,11299,269,199,2.4,1.8,260,15,6,6,41,2,0,0.8,0.8,low on both
 QN0902,Richmond Hill,Queens,1,21.4,2.0,high,15.9,1.5,high,52.2,3.9,high,10835,28,78,0.3,0.7,12,19,3,0,,17,2,5.0,5.6,high on both
 QN0903,South Richmond Hill,Queens,1,18.6,1.5,high,14.8,1.6,high,44.5,5.5,high,7202,103,114,1.4,1.6,106,12,15,1,55,9,2,3.7,4.6,between or depends on the count
-QN0904,Ozone Park (North),Queens,1,22.0,1.8,high,13.8,1.8,high,53.6,4.3,high,8146,64,33,0.8,0.4,60,12,8,1,,6,3,2.2,3.3,between or depends on the count
+QN0904,Ozone Park (North),Queens,1,22.0,1.8,high,13.8,1.8,high,53.6,4.3,high,8146,64,33,0.8,0.4,60,12,8,1,,7,2,2.6,3.3,between or depends on the count
 QN0905,Woodhaven,Queens,1,19.4,1.6,high,14.6,1.1,high,45.5,4.2,high,13139,32,14,0.2,0.1,18,14,0,0,,13,1,3.1,3.3,between or depends on the count
-QN1001,South Ozone Park,Queens,1,17.9,1.1,high,17.9,1.1,high,30.7,2.5,high,24391,133,94,0.5,0.4,56,101,24,0,,23,10,2.9,4.1,between or depends on the count
+QN1001,South Ozone Park,Queens,1,17.9,1.1,high,17.9,1.1,high,30.7,2.5,high,24391,133,94,0.5,0.4,56,101,24,0,,23,9,2.9,4.0,between or depends on the count
 QN1002,Ozone Park,Queens,1,22.5,2.2,high,15.9,2.1,high,39.1,4.2,high,7745,63,39,0.8,0.5,62,5,4,0,,0,1,0.0,0.4,low on both
 QN1003,Howard Beach-Lindenwood,Queens,1,24.2,3.0,high,24.1,2.1,high,26.9,3.5,high,11372,14,11,0.1,0.1,11,11,8,0,,3,1,1.1,1.5,low on both
 QN1091,Spring Creek Park,Queens,0,,,,,,,,,,0,0,0,,,0,0,0,0,,0,0,,,
-QN1101,Auburndale,Queens,1,18.9,1.9,high,22.1,1.8,high,32.7,3.0,high,13045,85,76,0.7,0.6,64,34,13,0,,14,5,3.9,5.3,high on both
-QN1102,Bayside,Queens,1,20.0,1.6,high,20.3,1.2,high,36.1,2.8,high,13486,117,99,0.9,0.7,122,40,45,0,0,26,2,7.3,7.9,high on both
-QN1103,Douglaston-Little Neck,Queens,1,15.9,2.0,high,26.9,1.9,high,25.5,4.9,high,10360,168,42,1.6,0.4,157,28,17,2,34,11,0,4.4,4.4,between or depends on the count
-QN1104,Oakland Gardens-Hollis Hills,Queens,1,21.2,3.4,high,23.8,2.2,high,28.6,4.1,high,10546,65,37,0.6,0.4,51,31,17,0,,10,0,4.0,4.0,between or depends on the count
+QN1101,Auburndale,Queens,1,18.9,1.9,high,22.1,1.8,high,32.7,3.0,high,13045,85,76,0.7,0.6,64,34,13,0,,19,5,5.3,6.6,high on both
+QN1102,Bayside,Queens,1,20.0,1.6,high,20.3,1.2,high,36.1,2.8,high,13486,117,99,0.9,0.7,122,40,45,0,0,35,1,9.8,10.1,high on both
+QN1103,Douglaston-Little Neck,Queens,1,15.9,2.0,high,26.9,1.9,high,25.5,4.9,high,10360,168,42,1.6,0.4,157,28,17,2,34,18,0,7.1,7.1,high on both
+QN1104,Oakland Gardens-Hollis Hills,Queens,1,21.2,3.4,high,23.8,2.2,high,28.6,4.1,high,10546,65,37,0.6,0.4,51,31,17,0,,11,0,4.4,4.4,between or depends on the count
 QN1191,Alley Pond Park,Queens,0,1.1,15.8,low,35.9,32.3,low,,,,2,0,0,,,0,0,0,0,,0,0,,,
 QN1201,Jamaica,Queens,1,22.8,1.5,high,14.9,1.5,high,79.9,2.9,high,20038,5330,1750,26.6,8.7,5312,65,47,25,95,27,9,4.4,5.9,high on both
-QN1202,South Jamaica,Queens,1,24.8,1.5,high,12.8,1.1,high,53.6,3.3,high,14301,122,93,0.9,0.7,93,42,13,0,,51,13,11.5,14.4,high on both
-QN1203,Baisley Park,Queens,1,22.6,1.4,high,14.4,1.2,high,37.8,3.2,high,13445,450,85,3.3,0.6,52,415,17,0,,18,7,4.2,5.8,high on both
-QN1204,Springfield Gardens (North)-Rochdale Village,Queens,1,21.9,2.3,high,16.7,1.5,high,63.2,4.6,high,12637,118,37,0.9,0.3,61,63,6,0,,4,7,1.2,3.3,between or depends on the count
+QN1202,South Jamaica,Queens,1,24.8,1.5,high,12.8,1.1,high,53.6,3.3,high,14301,122,93,0.9,0.7,93,42,13,0,,50,14,11.3,14.4,high on both
+QN1203,Baisley Park,Queens,1,22.6,1.4,high,14.4,1.2,high,37.8,3.2,high,13445,450,85,3.3,0.6,52,415,17,0,,17,8,3.9,5.8,high on both
+QN1204,Springfield Gardens (North)-Rochdale Village,Queens,1,21.9,2.3,high,16.7,1.5,high,63.2,4.6,high,12637,118,37,0.9,0.3,61,63,6,0,,3,8,0.9,3.3,between or depends on the count
 QN1205,St. Albans,Queens,1,20.6,1.3,high,16.3,0.9,high,26.8,2.5,high,16719,105,50,0.6,0.3,43,67,5,0,,25,18,4.8,8.3,high on both
 QN1206,Hollis,Queens,1,19.6,1.9,high,18.1,1.6,high,49.0,4.0,high,7493,55,47,0.7,0.6,42,22,9,0,,8,9,3.3,6.9,between or depends on the count
 QN1301,Glen Oaks-Floral Park-New Hyde Park,Queens,1,14.1,2.1,high,36.3,2.6,high,24.3,4.4,high,9858,14,163,0.1,1.7,20,3,9,0,,3,0,1.3,1.3,low on both
-QN1302,Bellerose,Queens,1,14.7,2.1,high,25.2,2.7,high,30.2,4.6,high,8933,10,22,0.1,0.2,5,10,5,0,,7,1,2.6,3.0,between or depends on the count
+QN1302,Bellerose,Queens,1,14.7,2.1,high,25.2,2.7,high,30.2,4.6,high,8933,10,22,0.1,0.2,5,10,5,0,,8,1,3.0,3.4,between or depends on the count
 QN1303,Queens Village,Queens,1,16.7,1.4,high,21.4,1.5,high,27.6,3.1,high,16752,50,26,0.3,0.2,33,25,8,0,,30,8,5.5,7.0,high on both
 QN1304,Cambria Heights,Queens,1,18.0,2.4,high,24.0,1.4,high,14.6,3.0,medium,6363,0,3,0.0,0.0,2,0,2,0,,9,3,4.7,6.3,high on both
 QN1305,Laurelton,Queens,1,19.8,1.7,high,18.4,1.1,high,20.3,2.9,high,8745,30,44,0.3,0.5,13,18,1,0,,17,5,6.5,8.4,high on both
 QN1306,Springfield Gardens (South)-Brookville,Queens,1,20.4,2.4,high,12.7,1.4,high,36.6,4.7,high,7049,113,65,1.6,0.9,47,75,9,0,,5,3,2.2,3.5,between or depends on the count
 QN1307,Rosedale,Queens,1,20.9,2.8,high,16.9,1.7,high,33.1,5.6,high,8709,63,36,0.7,0.4,7,60,4,0,,8,0,3.0,3.0,between or depends on the count
 QN1371,Montefiore Cemetery,Queens,0,,,,,,,,,,1,0,0,,,0,0,0,0,,0,0,,,
-QN1401,Far Rockaway-Bayswater,Queens,1,28.5,2.0,high,17.3,1.1,high,71.3,3.1,high,20308,2633,1757,13.0,8.7,2662,-2,27,17,93,13,9,2.2,3.8,between or depends on the count
+QN1401,Far Rockaway-Bayswater,Queens,1,28.5,2.0,high,17.3,1.1,high,71.3,3.1,high,20308,2633,1757,13.0,8.7,2662,-2,27,17,93,14,8,2.4,3.8,between or depends on the count
 QN1402,Rockaway Beach-Arverne-Edgemere,Queens,1,26.2,2.2,high,16.2,1.5,high,66.2,3.6,high,15924,875,722,5.5,4.5,901,0,26,5,78,13,7,3.1,4.8,between or depends on the count
 QN1403,Breezy Point-Belle Harbor-Rockaway Park-Broad Channel,Queens,1,21.2,2.2,high,23.2,1.2,high,35.2,3.3,high,11731,66,91,0.6,0.8,104,6,44,0,0,2,4,0.8,2.5,between or depends on the count
 QN1491,Rockaway Community Park,Queens,0,,,,,,,,,,3,0,0,,,0,0,0,0,,0,0,,,
@@ -239,12 +239,12 @@ QN8381,John F. Kennedy International Airport,Queens,0,,,,,,,,,,2,0,0,,,0,0,0,0,,
 QN8491,Jamaica Bay (East),Queens,0,,,,,,,,,,0,0,0,,,0,0,0,0,,0,0,,,
 QN8492,Jacob Riis Park-Fort Tilden-Breezy Point Tip,Queens,0,0.0,58.3,,33.3,79.9,low,55.6,139.8,low,14,0,0,,,0,0,0,0,,0,0,,,
 SI0101,St. George-New Brighton,Staten Island,1,23.6,3.1,high,15.1,1.6,high,62.6,4.8,high,8430,226,23,2.7,0.3,234,4,12,2,81,9,3,4.4,5.8,high on both
-SI0102,Tompkinsville-Stapleton-Clifton-Fox Hills,Staten Island,1,21.3,2.7,high,13.9,2.0,high,64.3,3.4,high,6801,309,172,4.5,2.5,304,10,5,1,89,13,7,6.8,10.5,high on both
+SI0102,Tompkinsville-Stapleton-Clifton-Fox Hills,Staten Island,1,21.3,2.7,high,13.9,2.0,high,64.3,3.4,high,6801,309,172,4.5,2.5,304,10,5,1,89,11,9,5.8,10.5,high on both
 SI0103,Rosebank-Shore Acres-Park Hill,Staten Island,1,17.5,2.4,high,15.9,1.8,high,43.7,4.7,high,9257,187,60,2.0,0.6,200,3,16,1,52,2,1,0.8,1.2,low on both
 SI0104,West New Brighton-Silver Lake-Grymes Hill,Staten Island,1,22.6,1.8,high,14.9,1.1,high,44.2,3.1,high,13931,78,35,0.6,0.3,95,1,18,0,,9,4,2.4,3.5,between or depends on the count
 SI0105,Westerleigh-Castleton Corners,Staten Island,1,21.8,2.2,high,17.3,1.6,high,25.6,3.7,high,12046,81,37,0.7,0.3,106,8,33,0,0,15,1,4.8,5.1,high on both
 SI0106,Port Richmond,Staten Island,1,25.1,2.6,high,11.3,1.5,high,47.9,6.9,high,7391,96,89,1.3,1.2,97,18,19,1,,22,6,9.7,12.4,high on both
-SI0107,Mariner's Harbor-Arlington-Graniteville,Staten Island,1,21.9,2.0,high,14.7,1.6,high,35.7,4.2,high,11207,65,60,0.6,0.5,92,0,27,0,,10,4,3.0,4.2,between or depends on the count
+SI0107,Mariner's Harbor-Arlington-Graniteville,Staten Island,1,21.9,2.0,high,14.7,1.6,high,35.7,4.2,high,11207,65,60,0.6,0.5,92,0,27,0,,11,3,3.3,4.2,between or depends on the count
 SI0191,Snug Harbor,Staten Island,0,0.0,35.0,,42.5,39.8,low,19.0,19.7,low,3,0,0,,,0,0,0,0,,0,0,,,
 SI0201,Grasmere-Arrochar-South Beach-Dongan Hills,Staten Island,1,18.1,1.7,high,19.8,1.5,high,38.5,3.5,high,13492,174,68,1.3,0.5,193,30,49,0,0,5,2,1.4,1.9,low on both
 SI0202,New Dorp-Midland Beach,Staten Island,1,23.6,2.4,high,16.4,1.6,high,31.5,4.2,high,10822,78,108,0.7,1.0,127,15,64,0,0,6,1,2.1,2.4,between or depends on the count
@@ -252,10 +252,10 @@ SI0203,Todt Hill-Emerson Hill-Lighthouse Hill-Manor Heights,Staten Island,1,25.7
 SI0204,New Springville-Willowbrook-Bulls Head-Travis,Staten Island,1,19.1,1.7,high,19.0,1.1,high,26.6,3.3,high,16117,83,30,0.5,0.2,95,2,14,0,,9,1,2.1,2.3,between or depends on the count
 SI0291,Freshkills Park (North),Staten Island,0,,,,,,,,,,8,0,0,,,0,0,0,0,,0,0,,,
 SI0301,Oakwood-Richmondtown,Staten Island,1,19.4,2.4,high,21.9,2.5,high,32.9,5.2,high,8568,51,10,0.6,0.1,60,8,17,0,,4,1,1.8,2.2,between or depends on the count
-SI0302,Great Kills-Eltingville,Staten Island,1,20.0,1.4,high,17.9,1.1,high,17.8,2.6,high,21100,238,83,1.1,0.4,285,15,62,0,0,9,0,1.6,1.6,between or depends on the count
+SI0302,Great Kills-Eltingville,Staten Island,1,20.0,1.4,high,17.9,1.1,high,17.8,2.6,high,21100,238,83,1.1,0.4,285,15,62,0,0,11,0,2.0,2.0,between or depends on the count
 SI0303,Arden Heights-Rossville,Staten Island,1,20.9,2.2,high,17.0,1.7,high,15.8,4.0,medium,11193,109,18,1.0,0.2,119,2,12,0,0,4,0,1.3,1.3,low on both
 SI0304,Annadale-Huguenot-Prince's Bay-Woodrow,Staten Island,1,24.2,2.2,high,17.2,1.3,high,23.6,4.1,high,15428,333,200,2.2,1.3,408,15,90,0,0,10,3,2.5,3.2,between or depends on the count
-SI0305,Tottenville-Charleston,Staten Island,1,21.7,3.7,high,14.6,1.7,high,19.5,7.4,medium,6327,244,75,3.9,1.2,252,19,27,0,0,11,0,6.8,6.8,high on both
+SI0305,Tottenville-Charleston,Staten Island,1,21.7,3.7,high,14.6,1.7,high,19.5,7.4,medium,6327,244,75,3.9,1.2,252,19,27,0,0,10,1,6.2,6.8,high on both
 SI0391,Freshkills Park (South),Staten Island,0,0.0,37.8,,0.0,37.8,,60.0,68.1,low,29,0,0,,,0,0,0,0,,0,0,,,
 SI9561,Fort Wadsworth,Staten Island,0,36.3,20.0,low,2.0,3.7,low,100.0,0.0,high,225,0,0,,,0,0,0,0,,0,0,,,
 SI9591,Hoffman & Swinburne Islands,Staten Island,0,,,,,,,,,,0,0,0,,,0,0,0,0,,0,0,,,

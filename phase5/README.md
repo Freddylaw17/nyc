@@ -149,3 +149,9 @@ in both directions: a "yes" resting on a listing site can be stale, and "cannot 
 (about 20 rows, usually the next door on the same lot) were not counted as errors.
 Place ids (P…) are now derived from lot, ZIP and name, so they no longer change when directories are added; the sample file keeps the ids of the
 build it was drawn from.
+
+## Second check (version 1.4, 16 December 2026): drawn, not finished
+The nine errors above were traced to cause and the build changed (see `../preview/README.md`, version 1.4). A fresh sample of 100 two-record rows
+was drawn from the rows as they now stand: `../phase3/website_check_sample_v3.csv`, seed 20261217. The acceptance rule is the same: place or name
+wrong in fewer than 5 of 100. The check stopped after 21 rows when the web-search allowance of the working session ran out; none of those 21 was
+found wrong, but most rest on listing sites and 21 rows cannot carry a rate. **Threshold 3 is therefore still not shown to be met.**

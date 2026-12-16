@@ -1,0 +1,101 @@
+sample_id,cong_id,name,address,zip,borough,family_in_draft,evidence_in_draft,name_source
+1,P21CCC4,True Worship Church,874 Crescent Street,11208,Brooklyn,Independent – affiliation not stated,tax roll; IRS registration,IRS registration
+2,PEFB19F,Power of Faith Ministry International,3619 Church Avenue,11203,Brooklyn,Independent evangelical,tax roll; OpenStreetMap; IRS registration; Buildings filing,OpenStreetMap
+3,P885A1C,Iglesia Mision Asamblea Pentecostal,260 Stagg Street,11206,Brooklyn,Pentecostal,tax roll; IRS registration; Buildings filing,IRS registration
+4,PA3CB47,Rhema House of Prayer & Deliverance,815 Castleton Avenue,10310,Staten Island,Pentecostal,tax roll; OpenStreetMap; Buildings filing,OpenStreetMap
+5,P16CFFC,Wayside Baptist Church,1720 Broadway,11207,Brooklyn,Baptist,tax roll; IRS registration,IRS registration
+6,P78FB59,Shiloh Church,779 Henderson Avenue,10310,Staten Island,Methodist,tax roll; OpenStreetMap; IRS registration,OpenStreetMap
+7,P9BFB70,Full Gospel Assembly,131 Sullivan Place,11225,Brooklyn,Pentecostal,tax roll; OpenStreetMap,OpenStreetMap
+8,P49799D,Staten Island Church of Christ,200 Hopkins Avenue,10306,Staten Island,Churches of Christ & Disciples,tax roll; OpenStreetMap,OpenStreetMap
+9,P0FEBF7,Trinity Methodist Episcopal Church,1142 Eastern Parkway,11213,Brooklyn,Methodist,tax roll; IRS registration,IRS registration
+10,P8661A3,New Jerusalem Worship Center,122-05 Smith Street,11434,Queens,Pentecostal,tax roll; OpenStreetMap; Buildings filing,OpenStreetMap
+11,P11AD0C,Tabernacle of Praise,1274 Utica Avenue,11203,Brooklyn,Pentecostal,tax roll; IRS registration,IRS registration
+12,P1D0729,Long Island City Gospel Church INC,12-11 40 Avenue,11101,Queens,Independent evangelical,tax roll; IRS registration; Buildings filing,IRS registration
+13,P98BAD1,Saint Paul's United Methodist Church,3714 Avenue D,11203,Brooklyn,Methodist,tax roll; OpenStreetMap; Buildings filing,OpenStreetMap
+14,PD3086D,Olivet Gospel Assembly Church,3904 Dyre Avenue,10466,Bronx,Independent evangelical,tax roll; IRS registration; Buildings filing,IRS registration
+15,PA1A2AC,Emmanuel Bapt Chur Corp,3711 White Plains Road,10467,Bronx,Baptist,tax roll; Buildings filing,tax roll owner name
+16,PD83EFD,Full Gospel Assembly,836 Franklin Avenue,11225,Brooklyn,Pentecostal,tax roll; OpenStreetMap,OpenStreetMap
+17,PE638C7,Church of God Woodycrest Avenue,923 Woodycrest Avenue,10452,Bronx,Pentecostal,tax roll; OpenStreetMap; Buildings filing,OpenStreetMap
+18,P714EDD,Assembly of Christian Church,118 Wilson Avenue,11221,Brooklyn,Pentecostal,tax roll; Buildings filing,tax roll owner name
+19,PD7350E,Good Shepherd Baptist Church,2050 Nostrand Avenue,11210,Brooklyn,Baptist,tax roll; OpenStreetMap; IRS registration; Buildings filing,OpenStreetMap
+20,P6175D5,Gospel Trumpet Church of God,3642 Laconia Avenue,10469,Bronx,Pentecostal,tax roll; IRS registration; Buildings filing,IRS registration
+21,P2F0D1E,Wakefield Grace United Methodist Church,,10470,Bronx,Methodist,OpenStreetMap; Buildings filing,OpenStreetMap
+22,PA33E02,Salem Missionary Baptist Church,140-03 Farmers Boulevard,11434,Queens,Baptist,tax roll; IRS registration,IRS registration
+23,PBF4FF9,Cathedral of Allen African Methodist Episcopal Church,110-31 Merrick Blvd,11433,Queens,Methodist,tax roll; OpenStreetMap; Buildings filing,OpenStreetMap
+24,P02C229,City View Baptist Church,1143 Flatbush Avenue,11226,Brooklyn,Baptist,tax roll; OpenStreetMap,OpenStreetMap
+25,P68C32B,Triumphant Church of God,699 Ralph Avenue,11212,Brooklyn,Pentecostal,tax roll; OpenStreetMap,OpenStreetMap
+26,P656732,Mount Sinai Seventh Day Adventist Church,217-10 93 Avenue,11428,Queens,Adventist,tax roll; OpenStreetMap,OpenStreetMap
+27,P4ED4F6,Bright Morning Star Christ Church,,11358,Queens,Family not stated,OpenStreetMap; IRS registration,OpenStreetMap
+28,P4C74D1,Grace Baptist Church of Christ,235 New Jersey Avenue,11207,Brooklyn,Churches of Christ & Disciples,tax roll; IRS registration,IRS registration
+29,P8F2A23,Universal Church of God,109-34 Guy R Brewer Blvd,11433,Queens,Pentecostal,tax roll; OpenStreetMap; IRS registration,OpenStreetMap
+30,PF27D11,Church of Christ Ghana INC,2910 Barnes Avenue,10467,Bronx,Churches of Christ & Disciples,tax roll; IRS registration; Buildings filing,IRS registration
+31,P298338,The Glorious Church of God in Christ,238 Hamilton Avenue,10301,Staten Island,Pentecostal,tax roll; OpenStreetMap,OpenStreetMap
+32,PED43DE,St. Volodymyr Orthodox Cathedral,160 West 82 Street,10024,Manhattan,Orthodox,tax roll; OpenStreetMap,OpenStreetMap
+33,P6415D0,Pentecostal Gospel Tabernacle,5407 Church Avenue,11203,Brooklyn,Pentecostal,tax roll; OpenStreetMap,OpenStreetMap
+34,P0F0127,Russian Orthodox Church of the Annunciation,42-69 147 Street,11355,Queens,Orthodox,tax roll; OpenStreetMap,OpenStreetMap
+35,P2BE066,The Manna Presbyterian Church of New York,43-01 170 Street,11358,Queens,Presbyterian & Reformed,tax roll; OpenStreetMap; IRS registration,OpenStreetMap
+36,PBEB7E0,Nazareth Holiness Church of Deliverance,162-08 Tuskegee Airmen Way,11433,Queens,Pentecostal,tax roll; OpenStreetMap; IRS registration,OpenStreetMap
+37,P62D683,Mount Ararat Baptist Church,425 Howard Avenue,11233,Brooklyn,Baptist,tax roll; OpenStreetMap; IRS registration,OpenStreetMap
+38,PE38A6B,Annunciation of the Blessed Virgin Mary Church,171-21 Underhill Avenue,11365,Queens,Family not stated,tax roll; OpenStreetMap,OpenStreetMap
+39,PE706B4,Church of God of Prophecy,1243 Bushwick Avenue,11221,Brooklyn,Pentecostal,tax roll; OpenStreetMap; Buildings filing,OpenStreetMap
+40,P21B2D4,Abyssinian Baptist Church,132 West 138 Street,10030,Manhattan,Baptist,tax roll; OpenStreetMap; IRS registration; Buildings filing,OpenStreetMap
+41,P7D1288,Christ International Mission,450 East 172 Street,10457,Bronx,Independent evangelical,tax roll; Buildings filing,tax roll owner name
+42,PA80AB7,Centro Cristiano de Restauracion y Avivamiento,,11214,Brooklyn,Pentecostal,OpenStreetMap; IRS registration,OpenStreetMap
+43,P069483,Rock of Holiness Deliverance Church,2096 Nostrand Avenue,11210,Brooklyn,Pentecostal,tax roll; OpenStreetMap; IRS registration,OpenStreetMap
+44,PD44C7B,Second Tabernacle Baptist Church,411 East 145 Street,10454,Bronx,Baptist,tax roll; Buildings filing,tax roll owner name
+45,P215B19,Bethelship Norwegian United Methodist Church,5523 4 Avenue,11220,Brooklyn,Methodist,tax roll; OpenStreetMap,OpenStreetMap
+46,PEF7933,Triumphant Full Gospel Assembly INC,4013 Church Avenue,11203,Brooklyn,Pentecostal,tax roll; IRS registration; Buildings filing,IRS registration
+47,PEEF818,Ii Spanish Pentecostal Church,98 5 Avenue,11217,Brooklyn,Pentecostal,tax roll; Buildings filing,tax roll owner name
+48,P88EA65,Iglesia Adventista del Séptimo Día de Bay Ridge,5322 4 Avenue,11220,Brooklyn,Adventist,tax roll; OpenStreetMap; IRS registration,OpenStreetMap
+49,PFEB3E5,Faith Gospel Assembly Church,783 Rutland Road,11203,Brooklyn,Baptist,tax roll; OpenStreetMap; Buildings filing,OpenStreetMap
+50,P9BC0BA,Central Baptist Church,1078 Lafayette Avenue,11221,Brooklyn,Baptist,tax roll; OpenStreetMap; IRS registration; Buildings filing,OpenStreetMap
+51,PDB19F3,Carolina Baptist Church,5233 Broadway,10463,Manhattan,Baptist,tax roll; IRS registration; Buildings filing,IRS registration
+52,P1670CB,Clarkson Avenue Church of God,1083 Clarkson Avenue,11212,Brooklyn,Pentecostal,tax roll; OpenStreetMap,OpenStreetMap
+53,PB5A72E,Mision Cristiana Rehoboth,1712 Garfield Street,10460,Bronx,Independent evangelical,tax roll; IRS registration,IRS registration
+54,PA8A5B6,Fellowship Baptist Church Of Coney Island,2929 West 20 Street,11224,Brooklyn,Baptist,tax roll; OpenStreetMap; Buildings filing,OpenStreetMap
+55,PD2DBCB,Church of God of the First Born Seven Day,21 Covert Street,11207,Brooklyn,Pentecostal,tax roll; OpenStreetMap,OpenStreetMap
+56,PB4D896,Jamaica Assembly of God,139-37 88 Avenue,11435,Queens,Pentecostal,tax roll; IRS registration; Buildings filing,IRS registration
+57,PFB7C90,Local Christian Assembly,94-08 70 Avenue,11375,Queens,Independent – affiliation not stated,tax roll; IRS registration; Buildings filing,IRS registration
+58,P10B301,Centro Cristiano Edificadores de Naciones,947 Castleton Avenue,10310,Staten Island,Independent evangelical,tax roll; OpenStreetMap; Buildings filing,OpenStreetMap
+59,PC816FE,Prince of Peace Missionary Baptist Church,194-10 109 Road,11412,Queens,Baptist,tax roll; IRS registration,IRS registration
+60,P524DDD,Life Light Apostolic Church,728 Clarkson Avenue,11203,Brooklyn,Pentecostal,tax roll; OpenStreetMap; IRS registration,OpenStreetMap
+61,PA8B14E,The Universal Church,2251 Bedford Avenue,11226,Brooklyn,Pentecostal,tax roll; Buildings filing,tax roll owner name
+62,P9A8A4E,Greater Mount Sinai Church,169 Thomas S Boyland St,11233,Brooklyn,Pentecostal,tax roll; OpenStreetMap,OpenStreetMap
+63,PE098F8,Living Hope Christian Church,240-08 Braddock Avenue,11426,Queens,Independent evangelical,tax roll; OpenStreetMap,OpenStreetMap
+64,P6B50E6,First Korean Presbyterian Church,37-59 60 Street,11377,Queens,Presbyterian & Reformed,tax roll; OpenStreetMap,OpenStreetMap
+65,PED0859,Alpha Missionary Baptist Church,32-12 99 Street,11369,Queens,Baptist,tax roll; OpenStreetMap,OpenStreetMap
+66,P6B87C6,Church/Gd Queens(India),222-59 Sabre Street,11428,Queens,Independent – affiliation not stated,tax roll; Buildings filing,tax roll owner name
+67,PCD792A,Iglesia De Dios Pentecostal,1345 Jerome Avenue,10452,Bronx,Pentecostal,tax roll; OpenStreetMap; Buildings filing,OpenStreetMap
+68,P975E65,Iglesia Cristiana Sin,71 Himrod Street,11221,Brooklyn,Independent evangelical,tax roll; Buildings filing,tax roll owner name
+69,PD57295,Mount Horeb Baptist Church,109-22 34 Avenue,11368,Queens,Baptist,tax roll; OpenStreetMap; IRS registration,OpenStreetMap
+70,P5A23C5,Calvary Cathedral of Praise,58 Caton Place,11218,Brooklyn,Pentecostal,tax roll; OpenStreetMap,OpenStreetMap
+71,PEC7AD0,Belarusan Autocephalous Orthodox Church,403 Atlantic Avenue,11217,Brooklyn,Orthodox,tax roll; OpenStreetMap; IRS registration,OpenStreetMap
+72,P1627A2,First Church of Latter Rain,564 Albany Avenue,11203,Brooklyn,Independent – affiliation not stated,tax roll; Buildings filing,tax roll owner name
+73,P4C3A1B,Armenian Church of the Holy Martyrs,209-15 Horace Harding Expwy,11364,Queens,Orthodox,tax roll; OpenStreetMap; Buildings filing,OpenStreetMap
+74,PCA9C06,Harvest Fields Community Church,2626 East Tremont Avenue,10461,Bronx,Pentecostal,tax roll; OpenStreetMap; IRS registration,OpenStreetMap
+75,P74430C,Ephesus Seventh Day Adventist Church,261 Lenox Avenue,10027,Manhattan,Adventist,tax roll; OpenStreetMap; Buildings filing,OpenStreetMap
+76,P1D5D47,Church of Open Doorsame,1374 Bedford Avenue,11216,Brooklyn,Independent – affiliation not stated,tax roll; Buildings filing,tax roll owner name
+77,P27499B,Stuyvesant Heights Christian Church,69 Mac Donough Street,11216,Brooklyn,Independent evangelical,tax roll; OpenStreetMap,OpenStreetMap
+78,PEC7727,Pentecostal Church of God Sun of Justice INC,443 Glenmore Avenue,11207,Brooklyn,Pentecostal,tax roll; IRS registration; Buildings filing,IRS registration
+79,PBB894D,Greenwood Baptist Church,461 6 Street,11215,Brooklyn,Baptist,tax roll; OpenStreetMap; IRS registration; Buildings filing,OpenStreetMap
+80,P50CDAA,Eternal Sacred Order of C&S Church Mount,161-28 Mathias Avenue,11433,Queens,Independent – affiliation not stated,tax roll; Buildings filing,tax roll owner name
+81,P1BA5C2,Love Oasis Christian Center,94-26 Hollis Court Blvd,11428,Queens,Independent evangelical,tax roll; OpenStreetMap; IRS registration,OpenStreetMap
+82,P0E81AF,Morrisania Baptist Church,551 East 169 Street,10456,Bronx,Baptist,tax roll; IRS registration,IRS registration
+83,P073A76,Pilgrims Union International True Church of God,799 Blake Avenue,11207,Brooklyn,Pentecostal,tax roll; IRS registration,IRS registration
+84,PFAE1E6,Second Disciples of Christ Church,595 East 169 Street,10456,Bronx,Churches of Christ & Disciples,tax roll; OpenStreetMap,OpenStreetMap
+85,P4A712A,Bethany Christian Church,131 East 103 Street,10029,Manhattan,Pentecostal,tax roll; OpenStreetMap; IRS registration,OpenStreetMap
+86,P0B903E,St. Luke Cathedral,133-21 232 Street,11413,Queens,Baptist,tax roll; OpenStreetMap,OpenStreetMap
+87,P149221,Church of God of Prophecy,127-01 Foch Boulevard,11420,Queens,Pentecostal,tax roll; OpenStreetMap; Buildings filing,OpenStreetMap
+88,PFAF1A2,City Tabernacle of Seventh-day Adventists,564 West 150 Street,10031,Manhattan,Adventist,tax roll; OpenStreetMap,OpenStreetMap
+89,PA7DC80,Christian Universal Baptist Church,102-12 Northern Boulevard,11368,Queens,Baptist,tax roll; OpenStreetMap; Buildings filing,OpenStreetMap
+90,P9DD7C4,Resurrection Power and Living Bread,4132 Park Avenue,10457,Bronx,Family not stated,tax roll; IRS registration; Buildings filing,IRS registration
+91,P74BF0B,St. Frances de Chantal Church,2900 Harding Avenue,10465,Bronx,Family not stated,tax roll; OpenStreetMap,OpenStreetMap
+92,PA578F3,Concord Baptist Church of Christ,833 Marcy Avenue,11216,Brooklyn,Churches of Christ & Disciples,tax roll; OpenStreetMap; IRS registration,OpenStreetMap
+93,P4A7F34,St. Peters Deliverance Ministries,,10459,Bronx,Pentecostal,OpenStreetMap; IRS registration; Buildings filing,OpenStreetMap
+94,P490A49,Antioch Baptist Church,828 Greene Avenue,11221,Brooklyn,Baptist,tax roll; OpenStreetMap,OpenStreetMap
+95,P84A851,Mt Hebron Baptist Church,732 East 233 Street,10466,Bronx,Baptist,tax roll; IRS registration; Buildings filing,IRS registration
+96,P7E5B47,Bethlehem Church of God In Christ,,11693,Queens,Pentecostal,OpenStreetMap; IRS registration,OpenStreetMap
+97,P3461B2,New Covenant Church,104-26 Astoria Boulevard,11369,Queens,Pentecostal,tax roll; OpenStreetMap; IRS registration,OpenStreetMap
+98,PD18E5C,East New York Weleyan Church,817 Livonia Avenue,11207,Brooklyn,Independent – affiliation not stated,tax roll; Buildings filing,tax roll owner name
+99,PB6EC3A,Baptist Church of The Redeemer,,11226,Brooklyn,Baptist,OpenStreetMap; IRS registration,OpenStreetMap
+100,PCB1FFA,Saint Philip's Baptist Church,77 Bennett Street,10302,Staten Island,Baptist,tax roll; OpenStreetMap,OpenStreetMap
