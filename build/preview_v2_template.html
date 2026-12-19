@@ -75,7 +75,12 @@ select{width:100%;border:1px solid var(--line);background:var(--panel);border-ra
 .sidetog{position:absolute;left:0;top:50%;transform:translateY(-50%);z-index:650;background:var(--panel);border:1px solid var(--line);border-left:0;border-radius:0 10px 10px 0;padding:14px 5px;font-weight:600;font-size:var(--fs-1);cursor:pointer;box-shadow:var(--shadow);writing-mode:vertical-rl}
 .wlegend{position:absolute;left:14px;bottom:60px;z-index:500;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px;box-shadow:var(--shadow);width:min(320px,calc(100% - 28px));font-size:13px}
 .wlegend h3{font:600 14px var(--f-body);margin:0;display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.wlegend h3 .wacts{display:flex;align-items:center;gap:6px;flex:none}
 .wlegend h3 button{border:1.5px solid var(--accent);color:var(--accent);background:var(--panel);border-radius:999px;padding:2px 10px;font-size:12px;font-weight:600;cursor:pointer}
+.wlegend h3 button.woff{border:1px solid var(--line);color:var(--muted);width:24px;height:24px;padding:0;display:inline-flex;align-items:center;justify-content:center;font-size:14px;line-height:1}
+.wlegend h3 button.woff:hover,.wlegend h3 button.woff:focus-visible{border-color:var(--ink);color:var(--ink);background:var(--soft)}
+.wlegend .hlbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:4px;font-size:12px;color:var(--muted)}
+.wlegend .hlx{border:0;background:none;padding:0;color:var(--accent);font:600 12px var(--f-body);cursor:pointer;text-decoration:underline;flex:none}
 .wlegend .sub{color:var(--muted);font-size:12px;margin-bottom:8px}
 .ramp{display:flex;height:24px;border:1px solid var(--line);border-radius:3px;overflow:hidden;margin:8px 0 4px}
 .ramp button{flex:1;border:0;padding:0;cursor:pointer}.ramp button.off{opacity:.25}
@@ -278,13 +283,14 @@ function recolour(){vals=[];if(S.m!='none'){if(S.unit=='bor')vals=BORO.map(b=>BV
   $('#wmnote').textContent=S.m=='none'?'':MEAS[S.m][2]+(S.m!='svi'&&S.m!='lots'&&S.m!='pop'?'. Survey estimates: tap an area for the margin of error.':'')}
 function legend(){const el=$('#wlegend');const dark=S.dot=='dark'||(S.dot=='auto'&&S.m!='none');
   const keys='<div class="keys">'+(dark?'<span><i style="background:#17192a"></i>church shown</span>':Object.keys(DEN).map(k=>'<span><i style="background:'+DEN[k][1]+'"></i>'+DEN[k][0]+'</span>').join(''))+'<span><i class="sq" style="background:#d4d7de"></i>park, airport, cemetery</span>'+(S.m!='none'?'<span><i class="sq" style="background:#f4f2ec"></i>too uncertain to show</span>':'')+'</div>';
-  if(S.m=='none'){el.innerHTML='<h3><span>Churches shown, by family</span><button data-go="w">Change</button></h3><div class="sub">No area colours</div>'+keys;return}
+  if(S.m=='none'){el.innerHTML='<h3><span>Churches shown, by family</span><button data-go="w">Choose</button></h3><div class="sub">No area colours</div>'+keys;return}
   const n=breaks.length+1,cl=cols();
-  el.innerHTML='<h3><span>'+esc(MEAS[S.m][0])+'</span><button data-go="w">Change</button></h3><div class="sub">Area colours</div>'+
+  el.innerHTML='<h3><span>'+esc(MEAS[S.m][0])+'</span><span class="wacts"><button data-go="w">Change</button><button type="button" class="woff" data-off="1" title="Turn off area colours" aria-label="Turn off area colours">×</button></span></h3><div class="sub">Area colours</div>'+
    '<div class="seg2"><button data-u="nta" aria-pressed="'+(S.unit=='nta')+'">197 neighbourhoods</button><button data-u="bor" aria-pressed="'+(S.unit=='bor')+'">5 boroughs</button></div>'+
-   '<div style="margin-top:8px">Darker areas have a <b>higher</b> figure.</div><div class="ramp">'+cl.map((c,i)=>'<button style="background:'+c+'" class="'+(S.cls!=null&&S.cls!=i?'off':'')+'" data-c="'+i+'" aria-label="Highlight group '+(i+1)+' of '+n+'"></button>').join('')+'</div>'+
+   '<div style="margin-top:8px">Darker areas have a <b>higher</b> figure.</div><div class="ramp">'+cl.map((c,i)=>'<button style="background:'+c+'" class="'+(S.cls!=null&&S.cls!=i?'off':'')+'" aria-pressed="'+(S.cls===i)+'" data-c="'+i+'" aria-label="Highlight group '+(i+1)+' of '+n+'"></button>').join('')+'</div>'+
    '<div class="ends"><span><b>Lowest</b> · under '+fmt(S.m,breaks[0]??vals[0])+'</span><span>'+fmt(S.m,breaks[breaks.length-1]??vals[vals.length-1])+' or more · <b>Highest</b></span></div>'+
-   '<div class="hint">Click a colour to highlight areas. '+(S.unit=='nta'?'Eight equal groups of neighbourhoods.':'Borough figures are residents-weighted means.')+'</div>'+keys}
+   '<div class="hlbar"><span>'+(S.cls!=null?'Highlighted · click again to clear':'Click a colour to highlight; click again to clear.')+'</span>'+(S.cls!=null?'<button type="button" class="hlx" data-hlx="1">Show all</button>':'')+'</div>'+
+   '<div class="hint">'+(S.unit=='nta'?'Eight equal groups of neighbourhoods.':'Borough figures are residents-weighted means.')+'</div>'+keys}
 
 /* ---------- cards */
 function near(c){if(c.la==null)return[];return D.cong.filter(o=>o!==c&&o.la!=null).map(o=>[Math.hypot((o.la-c.la)*111320,(o.lo-c.lo)*84400),o]).sort((a,b)=>a[0]-b[0]).slice(0,5)}
@@ -353,7 +359,7 @@ function setView(v){S.view=v;$$('.views button').forEach(b=>b.setAttribute('aria
 function setPane(p){$$('.uxtab').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p==p));['c','w','x'].forEach(k=>$('#pane-'+k).hidden=k!=p)}
 $$('.views button').forEach(b=>b.onclick=()=>setView(b.dataset.v));$$('.uxtab').forEach(b=>b.onclick=()=>setPane(b.dataset.p));
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(!g)return;e.preventDefault();const k=g.dataset.go;if(k=='about')setView('about');else{$('#app').classList.remove('noside');setPane(k);map.invalidateSize()}});
-$('#wlegend').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.u){S.unit=b.dataset.u;$('#wunit').value=S.unit;S.cls=null;recolour();hash()}else if(b.dataset.c!=null){const c=+b.dataset.c;S.cls=S.cls===c?null:c;ntaLayer.setStyle(ntaStyle);legend()}});
+$('#wlegend').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.off){S.m='none';$('#wm').value='none';S.cls=null;recolour();hash()}else if(b.dataset.hlx){S.cls=null;ntaLayer.setStyle(ntaStyle);legend()}else if(b.dataset.u){S.unit=b.dataset.u;$('#wunit').value=S.unit;S.cls=null;recolour();hash()}else if(b.dataset.c!=null){const c=+b.dataset.c;S.cls=S.cls===c?null:c;ntaLayer.setStyle(ntaStyle);legend()}});
 function dseg(){$('#fd').innerHTML='<option value="">All families</option>'+Object.keys(DEN).map(k=>'<option value="'+k+'">'+esc(DEN[k][0])+' ('+D.cong.filter(c=>c.g==k).length+')</option>').join('');$('#fd').value=S.den;$('#ft').value=S.tier}
 $('#fb').innerHTML='<option value="">Any</option>'+BORO.map(b=>'<option>'+b+'</option>').join('');
 const allL={};D.cong.forEach(c=>c.L.forEach(l=>allL[l]=(allL[l]||0)+1));$('#fl').innerHTML='<option value="">Any</option>'+Object.entries(allL).sort((a,b)=>b[1]-a[1]).map(([l,n])=>'<option value="'+esc(l)+'">'+esc(l)+' ('+n+')</option>').join('');
